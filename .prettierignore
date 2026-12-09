@@ -1,0 +1,6 @@
+.next
+node_modules
+pnpm-lock.yaml
+.velite
+# MDX content is author-edited; Prettier's MDX formatter mangles JSX comments
+content/**/*.mdx

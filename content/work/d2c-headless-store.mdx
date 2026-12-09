@@ -1,0 +1,64 @@
+---
+title: A headless storefront that made a D2C brand twice as fast on mobile
+client: Sample Apparel Brand
+sample: true
+summary: Rebuilt a slow Shopify theme as a headless Next.js storefront with a CMS for campaigns — mobile conversion up and page loads under one second.
+industry: retail-d2c
+services: [websites, ui-ux-design]
+year: 2025
+duration: 8 weeks
+region: India & UAE
+stack: [Next.js, Shopify Storefront API, Sanity, Vercel, Razorpay]
+metrics:
+  - value: "0.9s"
+    label: mobile page load
+  - value: "+32%"
+    label: mobile conversion rate
+  - value: "98"
+    label: Lighthouse performance
+cover: storefront
+featured: false
+beforeAfter:
+  - label: Mobile page load
+    before: 5.2s
+    after: 0.9s
+  - label: Time to launch a campaign
+    before: 1 week
+    after: An afternoon
+timeline:
+  - { phase: Discovery, start: 0, weeks: 1 }
+  - { phase: Design, start: 1, weeks: 2 }
+  - { phase: Build & migrate, start: 2, weeks: 5 }
+  - { phase: Launch, start: 7, weeks: 1 }
+order: 3
+---
+
+<Callout title="Sample case study">
+  This is placeholder content. Replace it with a real project before launch. Numbers are
+  illustrative.
+</Callout>
+
+## The challenge
+
+A heavily customised theme and a dozen apps had made the store slow — over five seconds to load
+on a mid-range phone. Every campaign launch required a developer.
+
+## What we built
+
+- **Headless storefront** on Next.js, reading products and checkout from Shopify.
+- **Campaign pages in Sanity**, so the marketing team launches drops without engineering.
+- **Performance budget** enforced in CI: every pull request is checked against Core Web Vitals.
+
+```ts title="lib/shopify.ts"
+// Products are fetched at build time and revalidated on change via webhook
+export async function getProduct(handle: string) {
+  "use cache"
+  cacheTag(`product:${handle}`)
+  return shopify.request(PRODUCT_QUERY, { variables: { handle } })
+}
+```
+
+## The result
+
+Pages load in under a second on mobile, conversion rose by a third, and campaigns that took a
+week now ship in an afternoon.

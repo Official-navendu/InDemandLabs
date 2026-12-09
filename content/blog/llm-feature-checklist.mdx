@@ -1,0 +1,51 @@
+---
+title: "Shipping your first LLM feature: a production checklist"
+description: The checks we run before any AI feature reaches real users — evaluation, guardrails, cost controls and monitoring.
+date: 2026-09-28
+category: ai
+tags: [ai, llm, production]
+---
+
+A demo that works on five examples is not a feature. Before an LLM-powered feature reaches real
+users, we work through this checklist.
+
+## 1. Define what "good" means
+
+Write down 30–100 real inputs with the output you'd accept. This becomes your **evaluation set**
+— the only reliable way to know whether a prompt or model change made things better or worse.
+
+## 2. Ground it in your data
+
+Most hallucinations come from asking a model to answer from memory. Retrieve the relevant
+documents, pass them in, and require the answer to cite them.
+
+## 3. Constrain the output
+
+If your code consumes the output, ask for structured data and validate it:
+
+```ts
+const Summary = z.object({
+  sentiment: z.enum(["positive", "neutral", "negative"]),
+  topics: z.array(z.string()).max(5),
+  needsHuman: z.boolean(),
+})
+
+const result = Summary.safeParse(JSON.parse(modelOutput))
+if (!result.success) return fallbackToHuman(ticket)
+```
+
+## 4. Add guardrails
+
+- Redact personal data you don't need to send.
+- Refuse or route to a human when confidence is low.
+- Rate-limit per user and set hard monthly spend caps.
+
+## 5. Watch it in production
+
+Log inputs, outputs, latency and cost (with privacy in mind). Review a sample every week and
+add surprising failures to your evaluation set.
+
+<Callout title="Need a second pair of eyes?">
+  We run short AI readiness reviews for teams shipping their first LLM feature. [Talk to
+  us](/contact?service=ai-automation).
+</Callout>

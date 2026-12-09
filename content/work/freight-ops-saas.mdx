@@ -1,0 +1,77 @@
+---
+title: A dispatch platform that cut quoting time from hours to minutes
+client: Sample Logistics Co.
+sample: true
+summary: A multi-tenant SaaS for mid-size freight brokers — load board, automated quoting with AI document extraction, and a carrier portal — launched in 14 weeks.
+industry: logistics
+services: [web-apps-saas, ai-automation, cloud-devops]
+year: 2026
+duration: 14 weeks
+region: North America
+stack: [Next.js, NestJS, PostgreSQL, Redis, OpenAI, AWS]
+metrics:
+  - value: "85%"
+    label: faster quote turnaround
+  - value: "3×"
+    label: loads handled per dispatcher
+  - value: "14 wks"
+    label: from kickoff to launch
+cover: dashboard
+featured: true
+beforeAfter:
+  - label: Time to quote a load
+    before: 2–3 hours
+    after: 6 minutes
+  - label: Loads per dispatcher, per day
+    before: "12"
+    after: "36"
+  - label: Rate confirmations retyped by hand
+    before: Every one
+    after: Low-confidence fields only
+timeline:
+  - { phase: Discovery, start: 0, weeks: 1 }
+  - { phase: Design, start: 1, weeks: 3 }
+  - { phase: Build, start: 3, weeks: 9 }
+  - { phase: Migration & launch, start: 12, weeks: 2 }
+order: 1
+---
+
+<Callout title="Sample case study">
+  This is placeholder content that shows how a case study page works. Replace it with a real project
+  — or delete this file — before launch. Numbers above are illustrative.
+</Callout>
+
+## The challenge
+
+The client's dispatchers were quoting loads by hand: reading rate confirmations from email
+attachments, retyping them into spreadsheets, and calling carriers one by one. Quotes took
+hours, errors were common, and growth meant hiring more dispatchers.
+
+## What we built
+
+We ran a one-week discovery with dispatchers and finance, then designed a platform around the
+three jobs that consumed most of their day.
+
+- **Load board** — every open load, its status and margin in one real-time view.
+- **AI document intake** — rate confirmations and bills of lading are parsed automatically,
+  with low-confidence fields highlighted for a human to confirm.
+- **Carrier portal** — carriers accept loads, upload documents and track payments themselves.
+
+## How we delivered
+
+Two-week sprints with a demo every Friday. Dispatchers used the staging environment from week
+four, so feedback shaped the product long before launch. We migrated three years of
+historical loads and ran both systems in parallel for a week before switching over.
+
+<Stats
+  items={[
+    { value: "1 wk", label: "Discovery" },
+    { value: "6", label: "Sprints" },
+    { value: "99.9%", label: "Uptime since launch" },
+  ]}
+/>
+
+## The result
+
+Quotes that took hours now take minutes, dispatchers handle three times as many loads, and
+the team has a roadmap for a customer-facing tracking app — built on the same platform.

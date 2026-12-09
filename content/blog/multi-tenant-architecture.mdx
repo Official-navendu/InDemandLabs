@@ -1,0 +1,45 @@
+---
+title: "Multi-tenant SaaS architecture: three patterns and when to use each"
+description: Shared tables, schema per tenant or database per tenant — the trade-offs in isolation, cost and complexity, explained plainly.
+date: 2026-08-14
+category: engineering
+tags: [saas, architecture, postgres]
+---
+
+Every SaaS product has to decide how customers' data is kept apart. The choice is hard to
+change later, so it's worth five minutes of thought now.
+
+## Pattern 1: Shared tables with a tenant ID
+
+Every row carries a `tenant_id`, and every query filters by it. In PostgreSQL, **row-level
+security** enforces the filter in the database itself:
+
+```sql
+alter table projects enable row level security;
+
+create policy tenant_isolation on projects
+  using (tenant_id = current_setting('app.tenant_id')::uuid);
+```
+
+**Choose it when:** you have many small customers and want the simplest operations.
+It's the right default for most MVPs.
+
+## Pattern 2: Schema per tenant
+
+Each customer gets their own schema in a shared database. Isolation is stronger and
+per-customer customisation is easier, but migrations must run across every schema.
+
+**Choose it when:** you have tens to hundreds of mid-size customers with some custom needs.
+
+## Pattern 3: Database per tenant
+
+Each customer gets a dedicated database. Maximum isolation, per-customer backups and data
+residency — at the highest operational cost.
+
+**Choose it when:** enterprise customers or regulators require hard isolation.
+
+## Our default
+
+Start with shared tables and row-level security, design your code so the tenant is always
+explicit, and you can move your largest customers to dedicated databases later without a
+rewrite.
