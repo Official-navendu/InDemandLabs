@@ -17,11 +17,11 @@ export function PlannerWindow() {
           }
           intro="Pick a project type and scope to see how a typical build is phased, who's on the team and what it usually costs."
         />
-        <div className="theme-ink mt-12 overflow-hidden rounded-[2rem] border border-[#1C4A3D] shadow-[0_50px_100px_-50px_rgb(10_38_32/0.8)]">
-          <div className="flex items-center gap-2 border-b border-[#1C4A3D] px-5 py-3.5">
-            <span className="size-3 rounded-full bg-[#D9B45A]/70" />
-            <span className="size-3 rounded-full bg-[#8FE0BF]/70" />
-            <span className="size-3 rounded-full bg-[#0F6B52]" />
+        <div className="theme-ink mt-12 overflow-hidden rounded-[2rem] shadow-[0_50px_100px_-50px_rgb(var(--shade-ink)/0.9)]">
+          <div className="flex items-center gap-2 border-b px-5 py-3.5">
+            <span className="size-3 rounded-full bg-[#ff5f57]" />
+            <span className="size-3 rounded-full bg-[#febc2e]" />
+            <span className="size-3 rounded-full bg-[#28c840]" />
             <span className="mx-auto rounded-full bg-white/[0.06] px-4 py-1 font-mono text-xs text-muted-foreground">
               planner.indemandlabs.com
             </span>

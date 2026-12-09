@@ -19,7 +19,7 @@ const fonts = Promise.all([
 
 const INK = "#0A2620"
 const PAPER = "#F7F5EE"
-const SIGNAL = "#F0C75E"
+const SIGNAL = "#0F6B52"
 const MUTED = "#B4C4BC"
 
 export async function renderOgImage({
@@ -46,7 +46,7 @@ export async function renderOgImage({
         color: PAPER,
         padding: "64px 72px",
         backgroundImage:
-          "linear-gradient(to right, #1C4A3D 1px, transparent 1px), linear-gradient(to bottom, #1C4A3D 1px, transparent 1px)",
+          "linear-gradient(to right, #123A30 1px, transparent 1px), linear-gradient(to bottom, #123A30 1px, transparent 1px)",
         backgroundSize: "60px 60px",
       }}
     >
@@ -64,13 +64,13 @@ export async function renderOgImage({
                 <stop offset="1" stopColor="#0F6B52" />
               </linearGradient>
               <linearGradient id="og-bot" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#0A2620" />
-                <stop offset=".45" stopColor="#0B4A3A" />
-                <stop offset="1" stopColor="#0F6B52" />
+                <stop offset="0" stopColor="#B9820F" />
+                <stop offset=".35" stopColor="#DFA62A" />
+                <stop offset="1" stopColor="#F5C945" />
               </linearGradient>
             </defs>
             <circle cx="9.5" cy="7.3" r="4.2" fill="url(#og-dot)" />
-            <rect x="4.8" y="13.5" width="9" height="22.5" rx="4.5" fill="#FFFFFF" />
+            <rect x="4.8" y="13.5" width="9" height="22.5" rx="4.5" fill={PAPER} />
             <path
               d="M30.59 17L15.5 27.4V37.7L35.42 24A4.25 4.25 0 0 0 30.59 17Z"
               fill="url(#og-bot)"
@@ -85,7 +85,7 @@ export async function renderOgImage({
               InDemand
             </span>
             <span
-              style={{ fontFamily: "Jakarta", fontSize: 34, letterSpacing: -1.5, color: "#8FE0BF" }}
+              style={{ fontFamily: "Jakarta", fontSize: 34, letterSpacing: -1.5, color: "#F0C75E" }}
             >
               Labs
             </span>

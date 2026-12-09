@@ -33,8 +33,12 @@ export function ChallengeVsSolutionSplit({
       <div className="container-page">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-bold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
+            {title}
+          </h2>
+          {intro && (
+            <p className="mt-3 text-base leading-relaxed text-[#4F5D57] md:text-lg">{intro}</p>
+          )}
         </div>
 
         <RevealBlock className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch">
@@ -63,16 +67,18 @@ export function ChallengeVsSolutionSplit({
                 <Layers aria-hidden className="size-4" />
                 InDemandLabs Approach
               </span>
-              <h3 className="mt-3 text-xl font-bold text-[#F7F5EE] md:text-2xl">
-                {solutionTitle}
-              </h3>
+              <h3 className="mt-3 text-xl font-bold text-[#F7F5EE] md:text-2xl">{solutionTitle}</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#B4C4BC]">{solutionSummary}</p>
             </div>
 
             <ul className="mt-6 space-y-2.5 border-t border-[#1C4A3D] pt-5">
               {solutionPillars.map((p) => (
                 <li key={p} className="flex items-start gap-2.5 text-sm text-[#F7F5EE]">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#8FE0BF]" strokeWidth={2.5} />
+                  <Check
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0 text-[#8FE0BF]"
+                    strokeWidth={2.5}
+                  />
                   <span>{p}</span>
                 </li>
               ))}
@@ -113,8 +119,12 @@ export function WorkflowPipelineDiagram({
             <Workflow aria-hidden className="size-4" />
             {eyebrow}
           </p>
-          <h2 className="mt-2 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          <h2 className="mt-2 text-[2.1rem] leading-[1.08] font-bold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
+            {title}
+          </h2>
+          {intro && (
+            <p className="mt-3 text-base leading-relaxed text-[#4F5D57] md:text-lg">{intro}</p>
+          )}
         </div>
 
         <RevealBlock className="mt-10 rounded-[1.75rem] border border-[#1C4A3D] bg-[#0A2620] p-6 text-[#F7F5EE] md:p-8">
@@ -126,10 +136,7 @@ export function WorkflowPipelineDiagram({
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   {idx < steps.length - 1 && (
-                    <ArrowRight
-                      aria-hidden
-                      className="hidden size-4 text-[#8FE0BF]/70 md:block"
-                    />
+                    <ArrowRight aria-hidden className="hidden size-4 text-[#8FE0BF]/70 md:block" />
                   )}
                 </div>
                 <p className="mt-3 font-mono text-[0.65rem] tracking-wider text-[#8FE0BF] uppercase">
@@ -187,12 +194,18 @@ export function MultiDeviceComposition({
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
-          <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{description}</p>
+          <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-bold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
+            {title}
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#4F5D57] md:text-lg">{description}</p>
           <ul className="mt-6 space-y-2.5">
             {highlights.map((h) => (
               <li key={h} className="flex items-start gap-2.5 text-sm font-medium text-[#0A2620]">
-                <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
+                <Check
+                  aria-hidden
+                  className="mt-0.5 size-4 shrink-0 text-[#0F6B52]"
+                  strokeWidth={2.5}
+                />
                 <span>{h}</span>
               </li>
             ))}
@@ -282,10 +295,15 @@ export function AnimatedProcessTimeline({
       <div className="container-page">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 id={id} className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">
+          <h2
+            id={id}
+            className="mt-3 text-[2.1rem] leading-[1.08] font-bold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]"
+          >
             {title}
           </h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          {intro && (
+            <p className="mt-3 text-base leading-relaxed text-[#4F5D57] md:text-lg">{intro}</p>
+          )}
         </div>
 
         <RevealBlock className="mt-12">
@@ -299,7 +317,7 @@ export function AnimatedProcessTimeline({
                   <span className="inline-flex size-8 items-center justify-center rounded-full bg-[#0F6B52] font-mono text-xs font-bold text-white">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="h-px flex-1 bg-[#E7E2D4] ml-3" />
+                  <span className="ml-3 h-px flex-1 bg-[#E7E2D4]" />
                 </div>
                 <h3 className="mt-4 text-base font-bold text-[#0A2620]">{step.name}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{step.detail}</p>

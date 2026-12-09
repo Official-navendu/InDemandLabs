@@ -79,7 +79,7 @@ export function organizationSchema(): WithContext<Organization> {
     "@id": organizationId,
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/logo.svg"),
     description: siteConfig.description,
     email: contact.email,
     address: { "@type": "PostalAddress", addressCountry: address.country },
@@ -198,7 +198,7 @@ export function jobPostingSchema(role: {
       "@type": "Organization",
       name: siteConfig.name,
       sameAs: siteConfig.url,
-      logo: absoluteUrl("/logo.png"),
+      logo: absoluteUrl("/logo.svg"),
     },
     ...(role.remote === "Remote"
       ? {

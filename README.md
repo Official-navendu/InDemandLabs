@@ -143,17 +143,17 @@ a role (its URL then 404s). Each role emits JobPosting structured data for Googl
 Set these in **Vercel → Project → Settings → Environment Variables** (Production, and Preview if
 you want the form to work on previews). See [`.env.example`](.env.example).
 
-| Variable                       | Required             | Notes                                                              |
-| ------------------------------ | -------------------- | ------------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL`         | yes                  | `https://indemandlabs.com` — canonical URLs, sitemap, OG images    |
-| `RESEND_API_KEY`               | yes                  | Contact form email delivery (server-only)                          |
-| `CONTACT_TO_EMAIL`             | yes                  | Inbox that receives enquiries                                      |
+| Variable                       | Required             | Notes                                                             |
+| ------------------------------ | -------------------- | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`         | yes                  | `https://indemandlabs.com` — canonical URLs, sitemap, OG images   |
+| `RESEND_API_KEY`               | yes                  | Contact form email delivery (server-only)                         |
+| `CONTACT_TO_EMAIL`             | yes                  | Inbox that receives enquiries                                     |
 | `CONTACT_FROM_EMAIL`           | yes                  | e.g. `InDemand Labs <website@indemandlabs.com>` (verified domain) |
-| `UPSTASH_REDIS_REST_URL`       | strongly recommended | Shared rate limiting across serverless instances                   |
-| `UPSTASH_REDIS_REST_TOKEN`     | strongly recommended |                                                                    |
-| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | optional             | `indemandlabs.com` — cookieless analytics, no banner needed        |
-| `NEXT_PUBLIC_GA_ID`            | optional             | `G-XXXXXXXXXX` — enables GA4 **and** the cookie-consent banner     |
-| `NEXT_PUBLIC_BOOKING_URL`      | optional             | Your Cal.com / Calendly link                                       |
+| `UPSTASH_REDIS_REST_URL`       | strongly recommended | Shared rate limiting across serverless instances                  |
+| `UPSTASH_REDIS_REST_TOKEN`     | strongly recommended |                                                                   |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | optional             | `indemandlabs.com` — cookieless analytics, no banner needed       |
+| `NEXT_PUBLIC_GA_ID`            | optional             | `G-XXXXXXXXXX` — enables GA4 **and** the cookie-consent banner    |
+| `NEXT_PUBLIC_BOOKING_URL`      | optional             | Your Cal.com / Calendly link                                      |
 
 `NEXT_PUBLIC_*` values are embedded at build time — redeploy after changing them. Never put secrets
 in `NEXT_PUBLIC_*` variables.

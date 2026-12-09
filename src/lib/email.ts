@@ -124,7 +124,7 @@ export function renderAutoReply(data: Pick<ContactData, "name" | "service">) {
   ].join("\n")
   const html = `
   <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0A2620;max-width:560px;font-size:15px;line-height:1.6">
-    <div style="height:4px;border-radius:4px;background:linear-gradient(115deg,#0B4A3A,#0F6B52,#D4A537);margin-bottom:24px"></div>
+    <div style="height:4px;border-radius:4px;background:linear-gradient(90deg,#0B4A3A,#0F6B52,#D4A537);margin-bottom:24px"></div>
     <p style="margin:0 0 16px">${escapeHtml(greeting)}</p>
     <p style="margin:0 0 20px">Thanks for getting in touch with ${escapeHtml(siteConfig.name)}. We've received your enquiry about <strong>${escapeHtml(service)}</strong>.</p>
     <p style="margin:0 0 10px;font-weight:700">What happens next</p>
@@ -136,7 +136,7 @@ export function renderAutoReply(data: Pick<ContactData, "name" | "service">) {
         )
         .join("")}
     </table>
-    <p style="margin:0 0 24px"><a href="${escapeHtml(bookingUrl)}" style="display:inline-block;background:#0F6B52;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Book a 30-min call</a></p>
+    <p style="margin:0 0 24px"><a href="${escapeHtml(bookingUrl)}" style="display:inline-block;background:#0F6B52;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Book a 30-min call</a></p>
     <p style="margin:0 0 20px;color:#4F5D57">If you need to add anything, just reply to this email or write to <a href="mailto:${escapeHtml(email)}" style="color:#0B5440">${escapeHtml(email)}</a>.</p>
     <p style="margin:0">The ${escapeHtml(siteConfig.name)} team<br><a href="${escapeHtml(siteConfig.url)}" style="color:#0B5440">${escapeHtml(siteConfig.url.replace(/^https?:\/\//, ""))}</a></p>
   </div>`

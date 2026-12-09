@@ -4,9 +4,24 @@ import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react"
-import { Breadcrumbs, AccentText } from "@/components/sections/page-hero"
+import { AccentText } from "@/components/sections/page-hero"
+import { JsonLd } from "@/components/seo/json-ld"
+import { breadcrumbSchema } from "@/lib/seo"
 import { RevealBlock } from "@/components/motion/reveal"
 import type { FlagshipIndustryPageData } from "@/data/flagship-industry-types"
+
+/** Breadcrumb structured data for search results (the visible trail was removed). */
+function IndustryCrumbData({ slug, name }: { slug: string; name: string }) {
+  return (
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Industries", path: "/industries" },
+        { name, path: `/industries/${slug}` },
+      ])}
+    />
+  )
+}
 
 export type HeroMockupCard = {
   badge: string
@@ -37,7 +52,7 @@ function HeroCtaGroup({ slug, dark = false }: { slug: string; dark?: boolean }) 
     <div className="mt-7 flex flex-wrap items-center gap-3.5">
       <Link
         href={`/contact?industry=${slug}`}
-        className="inline-flex items-center gap-2 rounded-full bg-[#0F6B52] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#0B4A3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A537]"
+        className="inline-flex items-center gap-2 rounded-full bg-[#0F6B52] px-6 py-3.5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0B4A3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A537]"
       >
         Book a Consultation
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -46,8 +61,8 @@ function HeroCtaGroup({ slug, dark = false }: { slug: string; dark?: boolean }) 
         href={`/contact?industry=${slug}&intent=project`}
         className={
           dark
-            ? "inline-flex items-center gap-2 rounded-full border border-[#2A5E4E] bg-[#0F3329] px-6 py-3.5 text-[15px] font-semibold text-[#F7F5EE] transition-colors hover:border-[#D4A537] hover:text-[#F0C75E]"
-            : "inline-flex items-center gap-2 rounded-full border border-[#D6CFBB] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0A2620] transition-colors hover:border-[#0F6B52] hover:text-[#0F6B52]"
+            ? "inline-flex items-center gap-2 rounded-full border border-[#2A5E4E] bg-[#0F3329] px-6 py-3.5 text-[0.9375rem] font-semibold text-[#F7F5EE] transition-colors hover:border-[#D4A537] hover:text-[#F0C75E]"
+            : "inline-flex items-center gap-2 rounded-full border border-[#D6CFBB] bg-white px-6 py-3.5 text-[0.9375rem] font-semibold text-[#0A2620] transition-colors hover:border-[#0F6B52] hover:text-[#0F6B52]"
         }
       >
         Discuss Your Project
@@ -75,27 +90,33 @@ function MockupSurface({
     >
       <div className="flex items-center justify-between gap-3">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.12em] uppercase ${
             dark ? "bg-[#164336] text-[#F0C75E]" : "bg-[#E6F1EA] text-[#0B5440]"
           }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#D4A537]" />
           {card.badge}
         </span>
-        <span className={`text-[11px] font-medium ${dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}`}>
+        <span
+          className={`text-[0.6875rem] font-medium ${dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}`}
+        >
           Illustrative UI
         </span>
       </div>
-      <p className={`mt-3 text-[16px] font-bold leading-snug ${dark ? "text-[#F7F5EE]" : "text-[#0A2620]"}`}>
+      <p
+        className={`mt-3 text-base leading-snug font-bold ${dark ? "text-[#F7F5EE]" : "text-[#0A2620]"}`}
+      >
         {card.title}
       </p>
-      <p className={`mt-1 text-[13px] ${dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}`}>{card.subtitle}</p>
+      <p className={`mt-1 text-[0.8125rem] ${dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}`}>
+        {card.subtitle}
+      </p>
       <div className="mt-4 space-y-2.5">
         {card.rows.map((row) => (
           <div
             key={row.label}
-            className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-[13px] ${
-              dark ? "bg-[#071C17] border border-[#1C4A3D]" : "bg-[#FAF8F2] border border-[#E7E2D4]"
+            className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-[0.8125rem] ${
+              dark ? "border border-[#1C4A3D] bg-[#071C17]" : "border border-[#E7E2D4] bg-[#FAF8F2]"
             }`}
           >
             <span className={dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}>{row.label}</span>
@@ -104,7 +125,7 @@ function MockupSurface({
                 row.tone === "gold"
                   ? dark
                     ? "text-[#F0C75E]"
-                    : "text-[#9A6F10]"
+                    : "text-[#80600F]"
                   : row.tone === "emerald"
                     ? dark
                       ? "text-[#8FE0BF]"
@@ -120,7 +141,9 @@ function MockupSurface({
         ))}
       </div>
       {card.footerNote && (
-        <p className={`mt-3 text-[11px] ${dark ? "text-[#9AA59F]" : "text-[#4F5D57]"}`}>{card.footerNote}</p>
+        <p className={`mt-3 text-[0.6875rem] ${dark ? "text-[#9AA59F]" : "text-[#4F5D57]"}`}>
+          {card.footerNote}
+        </p>
       )}
     </div>
   )
@@ -148,36 +171,20 @@ export function SplitHeroWithFloatingUI({
           : "relative overflow-hidden border-b border-[#E7E2D4] bg-[#FAF8F2] text-[#0A2620]"
       }
     >
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-20 lg:pt-32">
-        <div className={darkTheme ? "[&_a]:text-[#B4C4BC] [&_li]:text-[#B4C4BC]" : ""}>
-          <Breadcrumbs
-            items={[
-              { name: "Industries", path: "/industries" },
-              { name: data.name, path: `/industries/${data.slug}` },
-            ]}
-          />
-        </div>
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-8 lg:px-10 lg:pt-20 lg:pb-20">
+        <IndustryCrumbData slug={data.slug} name={data.name} />
 
-        <div className="mt-6 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <span
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] ${
-                darkTheme
-                  ? "border-[#2A5E4E] bg-[#0F3329] text-[#F0C75E]"
-                  : "border-[#D6CFBB] bg-[#E6F1EA] text-[#0B5440]"
-              }`}
-            >
-              {data.name}
-            </span>
             <h1
-              className={`mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight sm:text-[44px] lg:text-[50px] ${
+              className={`text-[2.5rem] leading-[1.04] font-extrabold sm:text-[3.25rem] lg:text-[3.9rem] ${
                 darkTheme ? "text-[#F7F5EE]" : "text-[#0A2620]"
               }`}
             >
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
             </h1>
             <p
-              className={`mt-5 max-w-xl text-[16px] leading-[1.65] sm:text-[17px] ${
+              className={`mt-5 max-w-xl text-base leading-relaxed md:text-lg ${
                 darkTheme ? "text-[#B4C4BC]" : "text-[#4F5D57]"
               }`}
             >
@@ -203,11 +210,12 @@ export function SplitHeroWithFloatingUI({
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background: "linear-gradient(180deg, rgba(10,38,32,0.05) 0%, rgba(10,38,32,0.45) 100%)",
+                  background:
+                    "linear-gradient(180deg, rgba(10,38,32,0.05) 0%, rgba(10,38,32,0.45) 100%)",
                 }}
               />
             </div>
-            <div className="relative z-10 mx-4 -mt-14 sm:mx-0 sm:ml-auto sm:mr-6 sm:max-w-sm">
+            <div className="relative z-10 mx-4 -mt-14 sm:mx-0 sm:mr-6 sm:ml-auto sm:max-w-sm">
               <MockupSurface card={mockup} dark={darkTheme} />
             </div>
           </div>
@@ -231,14 +239,7 @@ export function FullBleedOverlayHero({
 }) {
   return (
     <section className="relative min-h-[600px] overflow-hidden border-b border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE]">
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
+      <Image src={imageSrc} alt={imageAlt} fill priority sizes="100vw" className="object-cover" />
       <div
         className="absolute inset-0"
         style={{
@@ -247,25 +248,15 @@ export function FullBleedOverlayHero({
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-20 lg:pt-36">
-        <div className="[&_a]:text-[#CFE3D7] [&_li]:text-[#CFE3D7]">
-          <Breadcrumbs
-            items={[
-              { name: "Industries", path: "/industries" },
-              { name: data.name, path: `/industries/${data.slug}` },
-            ]}
-          />
-        </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16 pb-16 sm:px-8 lg:px-10 lg:pt-24 lg:pb-20">
+        <IndustryCrumbData slug={data.slug} name={data.name} />
 
-        <div className="mt-8 grid items-end gap-10 lg:grid-cols-12">
+        <div className="grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2A5E4E] bg-[#0F3329]/90 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F0C75E]">
-              {data.name}
-            </span>
-            <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#F7F5EE] sm:text-[46px] lg:text-[52px]">
+            <h1 className="text-[2.5rem] leading-[1.04] font-extrabold text-[#F7F5EE] sm:text-[3.25rem] lg:text-[3.9rem]">
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
             </h1>
-            <p className="mt-5 max-w-2xl text-[16px] leading-[1.65] text-[#E2EFE7] sm:text-[17px]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#E2EFE7] md:text-lg">
               {data.hero.description}
             </p>
             <HeroCtaGroup slug={data.slug} dark />
@@ -296,25 +287,15 @@ export function DeepEmeraldCommandHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE]">
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-20 lg:pt-32">
-        <div className="[&_a]:text-[#B4C4BC] [&_li]:text-[#B4C4BC]">
-          <Breadcrumbs
-            items={[
-              { name: "Industries", path: "/industries" },
-              { name: data.name, path: `/industries/${data.slug}` },
-            ]}
-          />
-        </div>
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-8 lg:px-10 lg:pt-20 lg:pb-20">
+        <IndustryCrumbData slug={data.slug} name={data.name} />
 
-        <div className="mt-8 grid items-start gap-10 lg:grid-cols-12">
+        <div className="grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2A5E4E] bg-[#0F3329] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F0C75E]">
-              {data.name}
-            </span>
-            <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#F7F5EE] sm:text-[44px] lg:text-[50px]">
+            <h1 className="text-[2.5rem] leading-[1.04] font-extrabold text-[#F7F5EE] sm:text-[3.25rem] lg:text-[3.9rem]">
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
             </h1>
-            <p className="mt-5 max-w-xl text-[16px] leading-[1.65] text-[#B4C4BC] sm:text-[17px]">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B4C4BC] md:text-lg">
               {data.hero.description}
             </p>
             <HeroCtaGroup slug={data.slug} dark />
@@ -323,7 +304,7 @@ export function DeepEmeraldCommandHero({
               {highlights.slice(0, 3).map((item) => (
                 <div
                   key={item}
-                  className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] px-3.5 py-3 text-[13px] font-medium text-[#E2EFE7]"
+                  className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] px-3.5 py-3 text-[0.8125rem] font-medium text-[#E2EFE7]"
                 >
                   {item}
                 </div>
@@ -364,25 +345,19 @@ export function WideCanvasOverlapHero({
 }) {
   return (
     <section className="border-b border-[#E7E2D4] bg-[#FAF8F2] text-[#0A2620]">
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pt-32">
-        <Breadcrumbs
-          items={[
-            { name: "Industries", path: "/industries" },
-            { name: data.name, path: `/industries/${data.slug}` },
-          ]}
-        />
+      <div className="mx-auto max-w-7xl px-6 pt-14 pb-16 sm:px-8 lg:px-10 lg:pt-20">
+        <IndustryCrumbData slug={data.slug} name={data.name} />
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D6CFBB] bg-[#E6F1EA] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0B5440]">
-              {data.name}
-            </span>
-            <h1 className="mt-4 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#0A2620] sm:text-[46px] lg:text-[52px]">
+            <h1 className="text-[2.5rem] leading-[1.04] font-extrabold text-[#0A2620] sm:text-[3.25rem] lg:text-[3.9rem]">
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
             </h1>
           </div>
           <div className="lg:col-span-4">
-            <p className="text-[15.5px] leading-[1.65] text-[#4F5D57]">{data.hero.description}</p>
+            <p className="text-base leading-relaxed text-[#4F5D57] md:text-lg">
+              {data.hero.description}
+            </p>
             <HeroCtaGroup slug={data.slug} />
           </div>
         </div>
@@ -398,7 +373,7 @@ export function WideCanvasOverlapHero({
               className="object-cover"
             />
           </div>
-          <div className="relative z-10 mx-4 -mt-16 sm:mx-0 sm:ml-auto sm:mr-8 sm:max-w-md">
+          <div className="relative z-10 mx-4 -mt-16 sm:mx-0 sm:mr-8 sm:ml-auto sm:max-w-md">
             <MockupSurface card={mockup} />
           </div>
         </div>
@@ -447,10 +422,10 @@ export function AsymmetricImageSplit({
         <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-[#D6CFBB] bg-white px-4 py-3 shadow-sm sm:absolute sm:bottom-4 sm:left-4 sm:mt-0">
           <span className="h-2.5 w-2.5 rounded-full bg-[#0F6B52]" />
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F5D57]">
+            <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-[#4F5D57] uppercase">
               {overlayCard.label}
             </p>
-            <p className="text-[13px] font-bold text-[#0A2620]">{overlayCard.value}</p>
+            <p className="text-[0.8125rem] font-bold text-[#0A2620]">{overlayCard.value}</p>
           </div>
         </div>
       )}
@@ -459,13 +434,13 @@ export function AsymmetricImageSplit({
 
   const copyCol = (
     <div className="lg:col-span-6">
-      <span className="inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F6B52]">
+      <span className="inline-block text-[0.75rem] font-semibold tracking-[0.14em] text-[#0F6B52] uppercase">
         {eyebrow}
       </span>
-      <h2 className="mt-3 text-[28px] font-extrabold leading-[1.2] text-[#0A2620] sm:text-[34px]">
+      <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-extrabold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
         {title}
       </h2>
-      <p className="mt-4 text-[16px] leading-[1.65] text-[#4F5D57]">{description}</p>
+      <p className="mt-4 text-base leading-relaxed text-[#4F5D57] md:text-lg">{description}</p>
       <div className="mt-6 space-y-4">
         {bullets.map((item) => (
           <div
@@ -474,8 +449,8 @@ export function AsymmetricImageSplit({
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0F6B52]" aria-hidden="true" />
             <div>
-              <h3 className="text-[16px] font-bold text-[#0A2620]">{item.title}</h3>
-              <p className="mt-1 text-[14px] leading-[1.55] text-[#4F5D57]">{item.detail}</p>
+              <h3 className="text-base font-bold text-[#0A2620]">{item.title}</h3>
+              <p className="mt-1 text-[0.875rem] leading-[1.55] text-[#4F5D57]">{item.detail}</p>
             </div>
           </div>
         ))}
@@ -528,13 +503,7 @@ export function FullBleedVisualBand({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-[#1C4A3D] bg-[#0A2620] py-16 text-[#F7F5EE] lg:py-24">
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        fill
-        sizes="100vw"
-        className="object-cover opacity-35"
-      />
+      <Image src={imageSrc} alt={imageAlt} fill sizes="100vw" className="object-cover opacity-35" />
       <div
         className="absolute inset-0"
         style={{
@@ -544,18 +513,20 @@ export function FullBleedVisualBand({
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F0C75E]">
+            <span className="text-[0.75rem] font-semibold tracking-[0.14em] text-[#F0C75E] uppercase">
               {eyebrow}
             </span>
-            <h2 className="mt-3 text-[28px] font-extrabold leading-[1.2] text-[#F7F5EE] sm:text-[36px]">
+            <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-extrabold text-[#F7F5EE] md:text-[2.7rem] lg:text-[3.1rem]">
               {title}
             </h2>
-            <p className="mt-4 max-w-2xl text-[16px] leading-[1.65] text-[#CFE3D7]">{description}</p>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#CFE3D7] md:text-lg">
+              {description}
+            </p>
           </div>
           <div className="rounded-3xl border border-[#2A5E4E] bg-[#0F3329]/95 p-6 lg:col-span-5">
             <ul className="space-y-3">
               {points.map((pt) => (
-                <li key={pt} className="flex items-start gap-3 text-[14.5px] text-[#E2EFE7]">
+                <li key={pt} className="flex items-start gap-3 text-[0.90625rem] text-[#E2EFE7]">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#D4A537]" />
                   <span>{pt}</span>
                 </li>
@@ -563,7 +534,7 @@ export function FullBleedVisualBand({
             </ul>
             <Link
               href={ctaHref}
-              className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-[#F0C75E] transition-colors hover:text-white"
+              className="mt-6 inline-flex items-center gap-2 text-[0.875rem] font-semibold text-[#F0C75E] transition-colors hover:text-white"
             >
               {ctaLabel}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -598,13 +569,13 @@ export function InteractiveHorizontalJourney({
     <section className={`border-b border-[#E7E2D4] py-16 lg:py-20 ${bg}`}>
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="max-w-3xl">
-          <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F6B52]">
+          <span className="text-[0.75rem] font-semibold tracking-[0.14em] text-[#0F6B52] uppercase">
             {eyebrow}
           </span>
-          <h2 className="mt-2 text-[28px] font-extrabold leading-[1.2] text-[#0A2620] sm:text-[34px]">
+          <h2 className="mt-2 text-[2.1rem] leading-[1.08] font-extrabold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
             {title}
           </h2>
-          <p className="mt-3 text-[16px] leading-[1.65] text-[#4F5D57]">{intro}</p>
+          <p className="mt-3 text-base leading-relaxed text-[#4F5D57] md:text-lg">{intro}</p>
         </div>
 
         <div
@@ -628,13 +599,13 @@ export function InteractiveHorizontalJourney({
                 }`}
               >
                 <span
-                  className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
+                  className={`text-[0.6875rem] font-bold tracking-[0.14em] uppercase ${
                     active ? "text-[#F0C75E]" : "text-[#0F6B52]"
                   }`}
                 >
                   0{idx + 1} · {st.stage}
                 </span>
-                <p className="mt-1.5 text-[15px] font-bold leading-snug">{st.headline}</p>
+                <p className="mt-1.5 text-[0.9375rem] leading-snug font-bold">{st.headline}</p>
               </button>
             )
           })}
@@ -646,24 +617,30 @@ export function InteractiveHorizontalJourney({
             className="mt-6 grid gap-6 rounded-3xl border border-[#E7E2D4] bg-white p-6 shadow-sm lg:grid-cols-12 lg:p-8"
           >
             <div className="lg:col-span-7">
-              <span className="inline-block rounded-full bg-[#E6F1EA] px-3 py-1 text-[12px] font-semibold text-[#0B5440]">
+              <span className="inline-block rounded-full bg-[#E6F1EA] px-3 py-1 text-[0.75rem] font-semibold text-[#0B5440]">
                 {current.stage}
               </span>
-              <h3 className="mt-3 text-[22px] font-bold text-[#0A2620]">{current.headline}</h3>
-              <p className="mt-2.5 text-[15.5px] leading-[1.65] text-[#4F5D57]">{current.detail}</p>
+              <h3 className="mt-3 text-[1.375rem] font-bold text-[#0A2620]">{current.headline}</h3>
+              <p className="mt-2.5 text-base leading-relaxed text-[#4F5D57] md:text-lg">
+                {current.detail}
+              </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
               <div className="rounded-2xl border border-[#E7E2D4] bg-[#FAF8F2] p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F5D57]">
+                <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-[#4F5D57] uppercase">
                   Primary Digital Touchpoint
                 </p>
-                <p className="mt-1 text-[14.5px] font-semibold text-[#0A2620]">{current.touchpoint}</p>
+                <p className="mt-1 text-[0.90625rem] font-semibold text-[#0A2620]">
+                  {current.touchpoint}
+                </p>
               </div>
               <div className="rounded-2xl border border-[#D3E6DB] bg-[#E6F1EA] p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B5440]">
+                <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-[#0B5440] uppercase">
                   Operational Outcome
                 </p>
-                <p className="mt-1 text-[14.5px] font-semibold text-[#0A2620]">{current.outcome}</p>
+                <p className="mt-1 text-[0.90625rem] font-semibold text-[#0A2620]">
+                  {current.outcome}
+                </p>
               </div>
             </div>
           </div>
@@ -695,16 +672,18 @@ export function AssistantConversationPreview({
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F0C75E]">
+            <span className="inline-flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.14em] text-[#F0C75E] uppercase">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               {eyebrow}
             </span>
-            <h2 className="mt-3 text-[28px] font-extrabold leading-[1.2] text-[#F7F5EE] sm:text-[34px]">
+            <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-extrabold text-[#F7F5EE] md:text-[2.7rem] lg:text-[3.1rem]">
               {title}
             </h2>
-            <p className="mt-4 text-[15.5px] leading-[1.65] text-[#B4C4BC]">{description}</p>
+            <p className="mt-4 text-base leading-relaxed text-[#B4C4BC] md:text-lg">
+              {description}
+            </p>
             {guardrailNote && (
-              <p className="mt-4 rounded-xl border border-[#2A5E4E] bg-[#0F3329] p-3.5 text-[13px] leading-relaxed text-[#CFE3D7]">
+              <p className="mt-4 rounded-xl border border-[#2A5E4E] bg-[#0F3329] p-3.5 text-[0.8125rem] leading-relaxed text-[#CFE3D7]">
                 {guardrailNote}
               </p>
             )}
@@ -716,7 +695,7 @@ export function AssistantConversationPreview({
                     key={sc.id}
                     type="button"
                     onClick={() => setSelectedId(sc.id)}
-                    className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
+                    className={`rounded-full border px-4 py-2 text-[0.8125rem] font-semibold transition-colors ${
                       isSelected
                         ? "border-[#D4A537] bg-[#0F6B52] text-white"
                         : "border-[#2A5E4E] bg-[#0F3329] text-[#B4C4BC] hover:border-[#8FE0BF] hover:text-white"
@@ -732,21 +711,21 @@ export function AssistantConversationPreview({
           {active && (
             <div className="rounded-3xl border border-[#1C4A3D] bg-[#0F3329] p-6 shadow-xl lg:col-span-7 lg:p-8">
               <div className="flex items-center justify-between border-b border-[#1C4A3D] pb-4">
-                <span className="text-[13px] font-bold text-[#F7F5EE]">
+                <span className="text-[0.8125rem] font-bold text-[#F7F5EE]">
                   Illustrative Assistant Workflow
                 </span>
-                <span className="rounded-full bg-[#164336] px-3 py-1 text-[11px] font-semibold text-[#F0C75E]">
+                <span className="rounded-full bg-[#164336] px-3 py-1 text-[0.6875rem] font-semibold text-[#F0C75E]">
                   Simulated Preview
                 </span>
               </div>
               <div className="mt-5 space-y-4">
-                <div className="ml-auto max-w-lg rounded-2xl rounded-br-sm border border-[#2A5E4E] bg-[#164336] px-4 py-3 text-[14.5px] text-[#F7F5EE]">
+                <div className="ml-auto max-w-lg rounded-2xl rounded-br-sm border border-[#2A5E4E] bg-[#164336] px-4 py-3 text-[0.90625rem] text-[#F7F5EE]">
                   {active.userPrompt}
                 </div>
-                <div className="max-w-xl rounded-2xl rounded-bl-sm border border-[#1C4A3D] bg-[#071C17] px-4 py-3.5 text-[14.5px] leading-relaxed text-[#E2EFE7]">
+                <div className="max-w-xl rounded-2xl rounded-bl-sm border border-[#1C4A3D] bg-[#071C17] px-4 py-3.5 text-[0.90625rem] leading-relaxed text-[#E2EFE7]">
                   {active.assistantReply}
                 </div>
-                <div className="flex items-center gap-2.5 rounded-xl border border-[#2A5E4E]/70 bg-[#0A2620] px-4 py-2.5 text-[13px] text-[#8FE0BF]">
+                <div className="flex items-center gap-2.5 rounded-xl border border-[#2A5E4E]/70 bg-[#0A2620] px-4 py-2.5 text-[0.8125rem] text-[#8FE0BF]">
                   <span className="h-2 w-2 rounded-full bg-[#D4A537]" />
                   <span>{active.systemAction}</span>
                 </div>
@@ -786,13 +765,13 @@ export function AsymmetricBentoShowcase({
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0F6B52]">
+            <span className="text-[0.75rem] font-semibold tracking-[0.14em] text-[#0F6B52] uppercase">
               {eyebrow}
             </span>
-            <h2 className="mt-2 text-[28px] font-extrabold leading-[1.2] text-[#0A2620] sm:text-[34px]">
+            <h2 className="mt-2 text-[2.1rem] leading-[1.08] font-extrabold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
               {title}
             </h2>
-            <p className="mt-3 text-[16px] leading-[1.65] text-[#4F5D57]">{intro}</p>
+            <p className="mt-3 text-base leading-relaxed text-[#4F5D57] md:text-lg">{intro}</p>
           </div>
           {extraRightSlot}
         </div>
@@ -801,16 +780,16 @@ export function AsymmetricBentoShowcase({
           {lead && (
             <div className="flex flex-col justify-between rounded-3xl border border-[#1C4A3D] bg-[#0A2620] p-7 text-[#F7F5EE] lg:col-span-5">
               <div>
-                <span className="inline-block rounded-full bg-[#164336] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F0C75E]">
+                <span className="inline-block rounded-full bg-[#164336] px-3 py-1 text-[0.6875rem] font-semibold tracking-[0.12em] text-[#F0C75E] uppercase">
                   Core Capability
                 </span>
-                <h3 className="mt-4 text-[22px] font-bold leading-snug text-[#F7F5EE]">
+                <h3 className="mt-4 text-[1.375rem] leading-snug font-bold text-[#F7F5EE]">
                   {lead.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-[#B4C4BC]">{lead.detail}</p>
+                <p className="mt-3 text-[0.9375rem] leading-[1.65] text-[#B4C4BC]">{lead.detail}</p>
               </div>
               {featuredNote && (
-                <p className="mt-6 border-t border-[#1C4A3D] pt-4 text-[13px] text-[#8FE0BF]">
+                <p className="mt-6 border-t border-[#1C4A3D] pt-4 text-[0.8125rem] text-[#8FE0BF]">
                   {featuredNote}
                 </p>
               )}
@@ -823,8 +802,8 @@ export function AsymmetricBentoShowcase({
                 key={item.title}
                 className="rounded-3xl border border-[#E7E2D4] bg-white p-6 transition-colors hover:border-[#0F6B52]/40"
               >
-                <h3 className="text-[18px] font-bold text-[#0A2620]">{item.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4F5D57]">{item.detail}</p>
+                <h3 className="text-[1.125rem] font-bold text-[#0A2620]">{item.title}</h3>
+                <p className="mt-2 text-[0.90625rem] leading-[1.6] text-[#4F5D57]">{item.detail}</p>
               </div>
             ))}
           </div>

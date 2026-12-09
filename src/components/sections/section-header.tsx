@@ -2,7 +2,7 @@ import { Kicker } from "@/components/brand/kicker"
 import { cn } from "@/lib/utils"
 
 type Props = {
-  /** Kept for API compatibility with variant A; variant B doesn't number sections */
+  /** Optional section number; not shown in the current design */
   index?: string
   eyebrow: string
   title: React.ReactNode
@@ -32,13 +32,13 @@ export function SectionHeader({
       <Kicker tone={tone} className="mb-5">
         {eyebrow}
       </Kicker>
-      <h2 id={id} className="text-[1.75rem] leading-[1.2] sm:text-[2rem] lg:text-[2.5rem]">
+      <h2 id={id} className="text-[2.35rem] leading-[1.06] md:text-5xl lg:text-[3.4rem]">
         {title}
       </h2>
       {intro && (
         <p
           className={cn(
-            "mt-4 text-[0.95rem] leading-[1.65] text-muted-foreground md:text-[1.0625rem]",
+            "mt-5 text-lg leading-relaxed text-muted-foreground",
             center && "mx-auto max-w-2xl",
           )}
         >

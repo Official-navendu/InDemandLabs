@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site"
 export function CtaStrip() {
   return (
     <section aria-label="Start a project" className="container-page -mt-6 pb-20 md:-mt-10 md:pb-28">
-      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-5 rounded-[1.75rem] border border-border bg-surface px-6 py-6 text-center shadow-[0_24px_60px_-45px_rgb(10_38_32/0.22)] sm:flex-row sm:text-left md:px-10">
+      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-5 rounded-[1.75rem] border bg-surface px-6 py-6 text-center shadow-card sm:flex-row sm:text-left md:px-10">
         <div>
           <p className="text-xl font-bold md:text-2xl">Have a project in mind?</p>
           <p className="mt-1 text-muted-foreground">

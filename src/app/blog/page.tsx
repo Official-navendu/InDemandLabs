@@ -4,7 +4,6 @@ import Link from "next/link"
 
 import { CategoryNav, PostList, PostMeta } from "@/components/blog/post-list"
 import { CtaPanel } from "@/components/sections/cta-panel"
-import { ExploreEcosystemLinks } from "@/components/sections/explore-links"
 import { PageHero } from "@/components/sections/page-hero"
 import { getPosts } from "@/lib/content"
 import { pageMetadata } from "@/lib/seo"
@@ -41,7 +40,7 @@ export default function BlogPage() {
           <article className="theme-ink group mt-12 grid gap-8 rounded-lg p-8 md:grid-cols-12 md:p-12">
             <div className="md:col-span-8">
               <p className="eyebrow mb-5">Featured</p>
-              <h2 className="text-2xl leading-[1.2] md:text-[2.125rem]">
+              <h2 className="text-3xl leading-tight font-medium md:text-5xl">
                 <Link
                   href={`/blog/${featured.slug}`}
                   className="transition-colors hover:text-accent-text"
@@ -69,12 +68,6 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <ExploreEcosystemLinks
-        eyebrow="Related Capabilities"
-        title="Services & Industries We Write About"
-        surface="sand"
-      />
-
       <CtaPanel
         title={
           <>
@@ -82,8 +75,6 @@ export default function BlogPage() {
             <em className="font-normal">Talk to us.</em>
           </>
         }
-        primary={{ label: "Book a Consultation", href: "/book-consultation" }}
-        secondary={{ label: "Discuss Your Project", href: "/contact?intent=project" }}
       />
     </>
   )

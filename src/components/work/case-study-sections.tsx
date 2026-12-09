@@ -23,7 +23,7 @@ export function ResultsBand({ study }: { study: CaseStudy }) {
             className={cn("flex flex-col-reverse", i > 0 && "sm:border-l sm:pl-8")}
           >
             <dt className="mt-3 max-w-[16rem] text-muted-foreground">{m.label}</dt>
-            <dd className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] md:text-5xl">
+            <dd className="font-display text-6xl leading-none tracking-[-0.03em] md:text-7xl">
               {m.value}
             </dd>
           </div>
@@ -40,7 +40,7 @@ export function BeforeAfter({ study }: { study: CaseStudy }) {
     <section aria-labelledby="ba-title" className="bg-sunken py-16 md:py-24">
       <div className="container-page">
         <p className="eyebrow mb-4">What changed</p>
-        <h2 id="ba-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+        <h2 id="ba-title" className="text-4xl font-medium md:text-5xl">
           Before and after.
         </h2>
         <div className="mt-12 overflow-hidden rounded-lg border bg-surface">
@@ -84,7 +84,7 @@ export function DeliveryTimeline({ study }: { study: CaseStudy }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow mb-4">How it was delivered</p>
-          <h2 id="timeline-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+          <h2 id="timeline-title" className="text-4xl font-medium md:text-5xl">
             {total} weeks, start to launch.
           </h2>
         </div>

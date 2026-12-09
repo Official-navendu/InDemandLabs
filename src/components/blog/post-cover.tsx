@@ -11,8 +11,8 @@ function hash(s: string) {
   return h
 }
 
-const SIGNAL = "#0F6B52"
-const PAPER = "#FAF8F2"
+const SIGNAL = "var(--g2)"
+const PAPER = "#F6F3EE"
 
 function Pattern({ category, seed }: { category: string; seed: number }) {
   const r = (n: number) => ((seed >> n) & 7) / 7 // 0..1, stable per post
@@ -35,7 +35,7 @@ function Pattern({ category, seed }: { category: string; seed: number }) {
                 width="34"
                 height="34"
                 rx="3"
-                fill={hot ? SIGNAL : on ? PAPER : "none"}
+                style={{ fill: hot ? SIGNAL : on ? PAPER : "none" }}
                 stroke={PAPER}
                 strokeOpacity={hot || on ? 0 : 0.18}
               />
@@ -73,7 +73,7 @@ function Pattern({ category, seed }: { category: string; seed: number }) {
               cx={n.x}
               cy={n.y}
               r={i === 0 ? 14 : 6}
-              fill={i === 0 ? SIGNAL : PAPER}
+              style={{ fill: i === 0 ? SIGNAL : PAPER }}
             />
           ))}
         </g>
@@ -98,7 +98,7 @@ function Pattern({ category, seed }: { category: string; seed: number }) {
             width="140"
             height="140"
             rx="8"
-            fill={SIGNAL}
+            style={{ fill: SIGNAL }}
             fillOpacity="0.9"
           />
           <circle cx={270 + r(8) * 30} cy="140" r="40" fill={PAPER} />
@@ -119,7 +119,7 @@ function Pattern({ category, seed }: { category: string; seed: number }) {
                 width="30"
                 height={h}
                 rx="3"
-                fill={i === 7 ? SIGNAL : PAPER}
+                style={{ fill: i === 7 ? SIGNAL : PAPER }}
                 fillOpacity={i === 7 ? 1 : 0.2 + i * 0.08}
               />
             )
@@ -155,7 +155,7 @@ export function PostCover({
         <Pattern category={category} seed={hash(slug)} />
       </svg>
       {showLabel && (
-        <span className="absolute bottom-3 left-3 rounded-full bg-[#0A2620]/85 px-2.5 py-1 font-mono text-[0.7rem] text-[#FAF8F2] uppercase">
+        <span className="absolute bottom-3 left-3 rounded-full bg-[#0E1525]/80 px-2.5 py-1 font-mono text-[0.7rem] text-[#F6F3EE] uppercase">
           {label}
         </span>
       )}
@@ -176,7 +176,7 @@ export function AuthorAvatar({ name, className }: { name: string; className?: st
     <span
       aria-hidden
       className={cn(
-        "inline-grid size-11 shrink-0 place-items-center rounded-full bg-ink font-display text-base text-[#FAF8F2]",
+        "inline-grid size-11 shrink-0 place-items-center rounded-full bg-ink font-display text-base text-[#F6F3EE]",
         className,
       )}
     >

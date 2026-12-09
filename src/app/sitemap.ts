@@ -37,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getCaseStudies()
       .filter((c) => !c.sample)
       .map((c) => page(`/work/${c.slug}`, 0.7)),
-    page("/engagement", 0.8),
     page("/about", 0.6),
     page("/contact", 0.8),
     page("/blog", 0.7, "weekly", posts[0]?.date),
@@ -45,9 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((p) => page(`/blog/${p.slug}`, 0.6, "yearly", p.updated ?? p.date)),
     page("/careers", 0.5, "weekly"),
     ...getOpenRoles().map((r) => page(`/careers/${r.slug}`, 0.5, "weekly", r.datePosted)),
-    page("/terms-and-conditions", 0.2, "yearly"),
-    page("/privacy-policy", 0.2, "yearly"),
-    page("/cookie-policy", 0.2, "yearly"),
-    page("/responsible-ai-policy", 0.2, "yearly"),
+    page("/privacy", 0.2, "yearly"),
+    page("/terms", 0.2, "yearly"),
   ]
 }

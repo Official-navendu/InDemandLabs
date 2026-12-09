@@ -97,11 +97,32 @@ export type FlagshipIndustryPageData = {
 }
 
 export const defaultDeliverySteps = [
-  { name: "Discovery", detail: "Align on operational workflows, user roles, and regulatory or domain constraints." },
-  { name: "Strategy", detail: "Define system architecture, integration points, and phased delivery milestones." },
-  { name: "Design", detail: "Create intuitive wireframes and responsive interfaces tailored to real users." },
-  { name: "Development", detail: "Engineer clean frontend, mobile, backend, and AI automation layers." },
-  { name: "Integration", detail: "Connect securely with existing CRMs, calendars, payment systems, and APIs." },
-  { name: "Deployment", detail: "Launch with structured testing, monitoring, and access controls." },
-  { name: "Support", detail: "Provide ongoing maintenance, performance tuning, and iterative enhancements." },
+  {
+    name: "Discovery",
+    detail: "Align on operational workflows, user roles, and regulatory or domain constraints.",
+  },
+  {
+    name: "Strategy",
+    detail: "Define system architecture, integration points, and phased delivery milestones.",
+  },
+  {
+    name: "Design",
+    detail: "Create intuitive wireframes and responsive interfaces tailored to real users.",
+  },
+  {
+    name: "Development",
+    detail: "Engineer clean frontend, mobile, backend, and AI automation layers.",
+  },
+  {
+    name: "Integration",
+    detail: "Connect securely with existing CRMs, calendars, payment systems, and APIs.",
+  },
+  {
+    name: "Deployment",
+    detail: "Launch with structured testing, monitoring, and access controls.",
+  },
+  {
+    name: "Support",
+    detail: "Provide ongoing maintenance, performance tuning, and iterative enhancements.",
+  },
 ] as const

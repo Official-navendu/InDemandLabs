@@ -1,88 +1,55 @@
 /** Home page content. Edit copy here without touching components. */
 
-/** TODO: confirm these are policies you'll keep — they're specific on purpose. */
-export const proofPoints = [
-  { label: "Led by 5+ year engineers", detail: "The person on the first call writes the code" },
-  { label: "A demo every Friday", detail: "Live staging link from week one" },
-  { label: "Your repo from day one", detail: "Code, designs and docs in your GitHub" },
-  { label: "3–4 hours of overlap", detail: "Live time daily with US, UK, EU & AU" },
+/** Hero stats: promises, not past results. Keep each one true. */
+export const heroStats = [
+  { value: "Free", label: "First consultation" },
+  { value: "< 24h", label: "Reply from a senior engineer" },
+  { value: "10 days", label: "To your first working demo" },
+  { value: "100%", label: "Code and IP ownership, yours" },
 ]
 
 export const processSteps = [
   {
     name: "Discover",
+    receive: "A discovery report: where time and money are lost, ranked",
     duration: "1–2 weeks",
     summary: "Workshops to understand your users, goals and constraints.",
     outputs: ["Scope & user stories", "Architecture plan", "Fixed quote or team plan"],
   },
   {
     name: "Design",
+    receive: "A clickable prototype your team can try before we build",
     duration: "2–4 weeks",
     summary: "UX flows and UI designed in Figma, tested before we build.",
     outputs: ["User flows", "UI design system", "Clickable prototype"],
   },
   {
     name: "Build",
+    receive: "A working demo every week on a live staging link",
     duration: "4–12 weeks",
     summary: "Two-week sprints with a demo every week and a live staging link.",
     outputs: ["Sprint demos", "Staging environment", "Automated tests"],
   },
   {
     name: "Launch",
+    receive: "Your live product, plus code, docs and a handover session",
     duration: "1 week",
     summary: "Security, performance and accessibility checks, then go-live.",
     outputs: ["QA sign-off", "Production deploy", "Handover docs"],
   },
   {
     name: "Grow",
+    receive: "A monthly report and a roadmap of improvements",
     duration: "Ongoing",
     summary: "Monitoring, support and a roadmap of improvements.",
     outputs: ["Uptime monitoring", "Monthly releases", "Analytics reviews"],
   },
 ]
 
-/**
- * ⚠️ "from" prices are PLACEHOLDERS — replace with your real rates.
- */
-export const engagementModels = [
-  {
-    id: "fixed-price",
-    name: "Fixed-price project",
-    bestFor: "MVPs, websites and well-defined scopes",
-    billing: "Milestone-based payments",
-    from: { usd: "$2,500", inr: "₹1.5L" },
-    points: ["Fixed scope, cost and timeline", "Change requests priced upfront", "30-day warranty"],
-  },
-  {
-    id: "dedicated-team",
-    name: "Dedicated team",
-    bestFor: "ongoing product development and scale-ups",
-    billing: "Monthly, per engineer",
-    from: { usd: "$3,200/mo", inr: "₹2.4L/mo" },
-    points: [
-      "Full-time engineers on your roadmap",
-      "Scale up or down monthly",
-      "Your tools, your rituals",
-    ],
-  },
-  {
-    id: "support-retainer",
-    name: "Support retainer",
-    bestFor: "live products that need care and improvement",
-    billing: "Monthly hours bucket",
-    from: { usd: "$800/mo", inr: "₹60k/mo" },
-    points: [
-      "Guaranteed response times",
-      "Security updates & monitoring",
-      "Unused hours roll over",
-    ],
-  },
-]
-
 export const homeFaqs = [
   {
     q: "How much does a project cost?",
-    a: "It depends on scope. Marketing websites usually start around $2,500 (₹1.5 lakh) and SaaS MVPs typically range from $15,000 to $30,000. After a free discovery call we send a fixed quote or a team plan — no surprises.",
+    a: "It depends on scope: a marketing website and a multi-tenant SaaS platform are very different projects. After a free consultation we send a written fixed quote or a monthly team plan, so you know the cost before any work starts.",
   },
   {
     q: "How long does it take to build an MVP?",

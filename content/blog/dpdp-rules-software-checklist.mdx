@@ -1,0 +1,101 @@
+---
+title: "DPDP Rules: what to change in your software before May 2027"
+description: India's data protection rules are phasing in. A practical checklist for the apps, websites and CRMs that hold your customers' personal data.
+date: 2026-12-08
+category: guides
+tags: [dpdp, privacy, compliance, india]
+featured: true
+---
+
+India's **Digital Personal Data Protection (DPDP) Rules, 2025** were notified on 13 November
+2025, with obligations phased in rather than switched on all at once. Most of the substantive
+duties for businesses (the people the law calls _Data Fiduciaries_) apply **18 months after
+notification, around 13 May 2027**, and some provisions are already live.
+
+That sounds far away. It isn't, if your customer data sits in a website form, a booking app, a
+CRM, WhatsApp exports and a few spreadsheets. Changing consent flows, retention rules and access
+controls across all of those takes months, not weeks.
+
+<Callout title="This isn't legal advice">
+  This post explains what the rules mean for your software. Confirm your specific obligations
+  with a lawyer, and check MeitY's latest notifications: there have been reports of discussions
+  about shortening the timeline.
+</Callout>
+
+## The timeline, in plain terms
+
+- **13 November 2025** — Rules notified; some provisions take effect immediately.
+- **13 November 2026** — the provisions on registered **Consent Managers** come into force.
+- **Around 13 May 2027** — most remaining obligations, including consent notices, security
+  safeguards, breach reporting, erasure and the penalty provisions, apply.
+
+## What it means for your software
+
+### 1. Consent that is specific, recorded and reversible
+
+Every place you collect personal data (contact forms, sign-ups, checkout, lead ads, WhatsApp
+opt-ins) needs a clear notice: what you collect, why, and how to withdraw consent. In practice:
+
+- Replace "By using this site you agree…" with an explicit notice next to the form.
+- **Store a consent record**: who agreed, to which notice version, when, and through which channel.
+- Make **withdrawal as easy as giving consent**, and make sure withdrawal actually stops the
+  processing downstream (marketing lists, CRM automations, ad audiences).
+
+### 2. Know where personal data lives
+
+You can't protect or delete what you can't find. Build a simple **data map**: every system
+holding personal data, what fields, who can access them, and which vendors receive copies
+(email tools, analytics, payment providers, AI services).
+
+### 3. Collect less, keep it for less time
+
+Ask whether each field is needed. Then set **retention periods** and automate deletion: old
+leads, closed support tickets and abandoned sign-ups shouldn't live forever. Scheduled clean-up
+jobs are cheaper than manual reviews.
+
+### 4. Security safeguards you can show
+
+The rules expect "reasonable security safeguards". For most products that means:
+
+- Encryption in transit and at rest, with secrets kept out of code.
+- **Role-based access**, so staff see only what their job needs.
+- **Access logs** that record who viewed or exported personal data.
+- Tested backups, and a way to restore without exposing data.
+
+### 5. A breach plan before you need one
+
+Write down who decides, who informs the Data Protection Board and affected people, and how
+you'll find out what was exposed. Good logging is what makes that last step possible.
+
+### 6. Handle rights requests without heroics
+
+People can ask to access, correct or erase their data. Build a simple internal tool or admin
+screen to find a person across your systems, export their data and delete it, instead of
+searching five databases by hand every time.
+
+### 7. Check your vendors and AI tools
+
+If you send customer messages to an AI model, a WhatsApp provider or an analytics tool, they're
+processing personal data for you. Review what they store, where, and for how long, and redact
+fields the vendor doesn't need.
+
+## A sensible order of work
+
+1. **Now:** data map, consent notices on your highest-traffic forms, access control review.
+2. **Next quarter:** consent records, withdrawal flows, retention and automatic deletion.
+3. **Before May 2027:** rights-request tooling, breach runbook, vendor review, and a dry run.
+
+Doing it in this order means the riskiest gaps close first, and the work fits into normal
+release cycles instead of a last-minute scramble.
+
+<Callout title="Want a quick gap check?">
+  We review websites, apps and CRMs for DPDP readiness and fix the gaps in your codebase. [Talk
+  to us](/contact?service=web-apps-saas).
+</Callout>
+
+## Sources
+
+- [Taxmann: India's DPDP Act and Rules 2025 — timeline, obligations, enforcement](https://www.taxmann.com/post/blog/analysis-indias-dpdp-act-and-rules/)
+- [Grant Thornton Bharat: Businesses should prepare now for phased obligations](https://www.grantthornton.in/en/insights/articles/dpdp-act-businesses-should-prepare-now-for-phased-obligations/)
+- [Mondaq: DPDP Act and Rules 2025 — the 2026 compliance milestones](https://www.mondaq.com/dpdp-act-and-rules-2025-the-2026-compliance-milestones-businesses-cant-afford-to-miss/1830402)
+- [Business Today: Final DPDP Rules 2025 notified](https://www.businesstoday.in/tech-today/news/story/final-dpdp-rules-2025-notified-global-tech-platforms-to-face-stricter-obligations-higher-penalties-502827-2025-11-19)

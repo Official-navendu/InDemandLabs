@@ -18,11 +18,7 @@ import {
   LogisticsLayout,
   RetailD2CLayout,
 } from "./layouts-group-b"
-import {
-  IndustryCTA,
-  RelatedIndustries,
-  RelatedServices,
-} from "./industry-sections"
+import { IndustryCTA, RelatedIndustries, RelatedServices } from "./industry-sections"
 
 function IndustryBodyLayout({ data }: { data: FlagshipIndustryPageData }) {
   switch (data.slug) {

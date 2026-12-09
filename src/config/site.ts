@@ -13,7 +13,6 @@ export const siteConfig = {
   contact: {
     email: "info@indemandlabs.com",
     careersEmail: "careers@indemandlabs.com",
-    phone: "9315354029",
     whatsapp: "918434400184",
     whatsappDisplay: "+91 84344 00184",
     bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://cal.com/indemandlabs/intro",
@@ -23,12 +22,11 @@ export const siteConfig = {
     country: "IN",
     display: "India · Serving clients worldwide",
   },
+  // TODO: replace with real profiles
   socials: {
-    facebook: "https://www.facebook.com/indemandlabs",
     linkedin: "https://www.linkedin.com/company/indemandlabs",
-    instagram: "https://www.instagram.com/indemandlabs",
-    x: "https://x.com/indemandlabs",
     github: "https://github.com/indemandlabs",
+    x: "https://x.com/indemandlabs",
   },
 } as const
 

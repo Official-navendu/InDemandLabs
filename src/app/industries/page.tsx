@@ -41,7 +41,7 @@ export default function IndustriesPage() {
                 >
                   <span className="font-mono text-sm text-accent-text md:col-span-1">0{i + 1}</span>
                   <span className="md:col-span-5">
-                    <span className="block font-display text-2xl font-bold transition-colors group-hover:text-accent-text md:text-[1.75rem]">
+                    <span className="block font-display text-3xl transition-colors group-hover:text-accent-text md:text-4xl">
                       {ind.name}
                     </span>
                     <span className="mt-3 block text-muted-foreground">{d.headline}</span>

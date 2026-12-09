@@ -6,6 +6,7 @@ import { IconTile } from "@/components/brand/ai-visuals"
 import { serviceIcons } from "@/components/brand/service-icons"
 import { CtaPanel } from "@/components/sections/cta-panel"
 import { PageHero } from "@/components/sections/page-hero"
+import { SystemStack } from "@/components/sections/system-stack"
 import { JsonLd } from "@/components/seo/json-ld"
 import { buttonVariants } from "@/components/ui/button"
 import { serviceDetails } from "@/data/service-details"
@@ -50,10 +51,8 @@ export default function ServicesPage() {
               <li key={s.slug} className="reveal">
                 <article
                   className={cn(
-                    "group relative flex h-full flex-col rounded-[1.75rem] border p-7 transition-[transform,box-shadow,border-color] duration-300 ease-out-expo hover:-translate-y-1 md:p-9",
-                    lead
-                      ? "theme-ink border-[#1C4A3D] shadow-[0_40px_80px_-40px_rgb(10_38_32/0.75)]"
-                      : "border-border bg-surface shadow-[0_20px_50px_-35px_rgb(10_38_32/0.2)] hover:border-[var(--signal)]",
+                    "group relative flex h-full flex-col rounded-[1.75rem] border p-7 transition-[transform,box-shadow] duration-300 ease-out-expo hover:-translate-y-1 md:p-9",
+                    lead ? "theme-ink border-transparent shadow-card" : "bg-surface shadow-card",
                   )}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -62,7 +61,7 @@ export default function ServicesPage() {
                       {s.stack}
                     </span>
                   </div>
-                  <h2 className="mt-6 text-2xl font-bold md:text-[1.625rem]">
+                  <h2 className="mt-6 text-3xl font-bold md:text-4xl">
                     <Link href={`/services/${s.slug}`} className="after:absolute after:inset-0">
                       {s.name}
                     </Link>
@@ -97,6 +96,8 @@ export default function ServicesPage() {
           })}
         </ol>
       </section>
+
+      <SystemStack />
 
       <CtaPanel
         title={

@@ -3,7 +3,6 @@ import Link from "next/link"
 
 import { InteractiveSolutionTabs } from "@/components/detail/interactive-tabs"
 import {
-  AnimatedProcessTimeline,
   ChallengeVsSolutionSplit,
   MultiDeviceComposition,
   WorkflowPipelineDiagram,
@@ -22,7 +21,6 @@ import {
   IntegrationsSection,
   RelatedServices,
   ServiceHero,
-  TechnologySection,
   UseCasesSection,
 } from "./service-sections"
 
@@ -59,7 +57,10 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
       />
 
       {/* Hero Capability Strip */}
-      <section aria-label="Core service capabilities" className="border-y border-[#E7E2D4] bg-white">
+      <section
+        aria-label="Core service capabilities"
+        className="border-y border-[#E7E2D4] bg-white"
+      >
         <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 py-4">
           {visual.heroStrip.map((cap) => (
             <span
@@ -130,25 +131,7 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
         />
       )}
 
-      {/* 07. Animated Process Timeline */}
-      <AnimatedProcessTimeline
-        id="process-title"
-        eyebrow={data.process.eyebrow}
-        title={data.process.title}
-        intro={data.process.intro}
-        steps={data.process.steps}
-        surface="ivory"
-      />
-
-      {/* 08. Technology & Integrations */}
-      <TechnologySection
-        id="tech-title"
-        eyebrow={data.technologies.eyebrow}
-        title={data.technologies.title}
-        intro={data.technologies.intro}
-        groups={data.technologies.groups}
-        surface="sand"
-      />
+      {/* 08. Integrations */}
 
       <IntegrationsSection
         id="integrations-title"

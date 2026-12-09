@@ -5,10 +5,14 @@ const pages = [
   "/services",
   "/services/web-apps-saas",
   "/services/ai-automation",
+  "/services/websites",
+  "/services/mobile-apps",
+  "/services/ui-ux-design",
+  "/services/cloud-devops",
   "/industries",
   "/industries/healthcare",
+  "/industries/legal-services",
   "/work",
-  "/engagement",
   "/about",
   "/blog",
   "/blog/saas-mvp-cost",
@@ -30,11 +34,26 @@ test.describe("pages", () => {
     })
   }
 
-  for (const path of ["/nope", "/services/nope", "/blog/nope", "/work/nope", "/careers/nope"]) {
+  for (const path of [
+    "/nope",
+    "/services/nope",
+    "/industries/nope",
+    "/blog/nope",
+    "/work/nope",
+    "/careers/nope",
+  ]) {
     test(`${path} returns a real 404`, async ({ page }) => {
       const res = await page.goto(path)
       expect(res?.status()).toBe(404)
       await expect(page.getByText(/This page isn.t in demand/)).toBeVisible()
+    })
+  }
+
+  for (const path of ["/engagement", "/pricing"]) {
+    test(`${path} (removed pricing page) redirects to contact`, async ({ page }) => {
+      const res = await page.goto(path)
+      expect(res?.status()).toBe(200)
+      await expect(page).toHaveURL(/\/contact$/)
     })
   }
 
@@ -62,6 +81,21 @@ test.describe("keyboard & accessibility", () => {
     await trigger.focus()
     await page.keyboard.press("Enter")
     await expect(page.getByRole("link", { name: /Web Apps & SaaS/ }).first()).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(trigger).toBeFocused()
+    await expect(trigger).toHaveAttribute("aria-expanded", "false")
+  })
+
+  test("industries mega-menu opens, links to an industry and closes from the keyboard", async ({
+    page,
+  }) => {
+    await page.goto("/")
+    const trigger = page.getByRole("button", { name: "Industries" })
+    await trigger.focus()
+    await page.keyboard.press("Enter")
+    const legal = page.getByRole("link", { name: /Legal Services/ }).first()
+    await expect(legal).toBeVisible()
+    await expect(legal).toHaveAttribute("href", "/industries/legal-services")
     await page.keyboard.press("Escape")
     await expect(trigger).toBeFocused()
     await expect(trigger).toHaveAttribute("aria-expanded", "false")

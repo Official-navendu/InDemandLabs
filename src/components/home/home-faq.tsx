@@ -33,7 +33,7 @@ export function HomeFaq() {
             </>
           }
         />
-        <div className="mx-auto mt-12 max-w-3xl rounded-[1.75rem] border border-border bg-surface px-6 shadow-[0_24px_60px_-45px_rgb(10_38_32/0.22)] md:px-10">
+        <div className="mx-auto mt-12 max-w-3xl rounded-[1.75rem] border bg-surface px-6 shadow-card md:px-10">
           <FaqList items={homeFaqs} className="border-t-0 [&>details:last-child]:border-b-0" />
         </div>
       </div>

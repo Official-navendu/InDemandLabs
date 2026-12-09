@@ -23,9 +23,9 @@ export function Waves({
       <defs>
         {tone === "brand" ? (
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#0B4A3A" stopOpacity="0" />
-            <stop offset="45%" stopColor="#0F6B52" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#D4A537" stopOpacity="0.25" />
+            <stop offset="0%" style={{ stopColor: "var(--g1)" }} stopOpacity="0" />
+            <stop offset="40%" style={{ stopColor: "var(--g2)" }} stopOpacity="0.55" />
+            <stop offset="100%" style={{ stopColor: "var(--g3)" }} stopOpacity="0.15" />
           </linearGradient>
         ) : (
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
@@ -50,7 +50,7 @@ export function Waves({
   )
 }
 
-/** A clean emerald-tinted icon tile. */
+/** A glossy 3D-style icon tile, like the poster's service icons. */
 export function IconTile({
   icon: Icon,
   className,
@@ -71,12 +71,12 @@ export function IconTile({
     <span
       aria-hidden
       className={cn(
-        "relative inline-grid shrink-0 place-items-center bg-gradient-to-b from-white to-[#E6F1EA] shadow-[0_12px_24px_-12px_rgb(15_107_82/0.28),inset_0_1px_0_white,inset_0_-3px_8px_rgb(15_107_82/0.08)] ring-1 ring-[#D3E6DB]",
+        "relative inline-grid shrink-0 place-items-center bg-gradient-to-b from-white to-[var(--signal-soft)] shadow-[0_14px_28px_-12px_rgb(var(--glow-2)/0.45),inset_0_1px_0_white,inset_0_-3px_8px_rgb(var(--glow)/0.12)] ring-1 ring-[var(--tint-2)]",
         box,
         className,
       )}
     >
-      <Icon className={cn("text-[#0F6B52]", ico)} strokeWidth={2.2} />
+      <Icon className={cn("text-[var(--signal-strong)]", ico)} strokeWidth={2.2} />
     </span>
   )
 }
@@ -89,24 +89,24 @@ export function AiChip({ className }: { className?: string }) {
       className={cn("relative mx-auto aspect-square w-full max-w-[34rem]", className)}
     >
       {/* ambient glow */}
-      <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgb(15_107_82/0.35),transparent_65%)] blur-2xl" />
+      <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.45),transparent_65%)] blur-2xl" />
 
       {/* platform */}
-      <div className="absolute inset-x-[12%] bottom-[8%] h-[18%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgb(255_255_255/0.95),rgb(211_230_219/0.6)_55%,transparent_72%)] shadow-[0_30px_60px_-20px_rgb(10_38_32/0.35)]" />
-      <div className="absolute inset-x-[22%] bottom-[14%] h-[6%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgb(212_165_55/0.45),transparent_70%)] blur-md" />
+      <div className="absolute inset-x-[12%] bottom-[8%] h-[18%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgb(255_255_255/0.95),rgb(var(--glow-l3)/0.6)_55%,transparent_72%)] shadow-[0_30px_60px_-20px_rgb(var(--glow-2)/0.5)]" />
+      <div className="absolute inset-x-[22%] bottom-[14%] h-[6%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgb(var(--glow-p)/0.55),transparent_70%)] blur-md" />
 
       {/* chip, tilted in 3D */}
       <div className="absolute inset-[18%] [perspective:1200px]">
         <div className="float-slow h-full w-full [transform-style:preserve-3d]">
           <div className="relative h-full w-full [transform:rotateX(14deg)_rotateY(-20deg)_rotateZ(-4deg)] [transform-style:preserve-3d]">
             {/* outer glass frame */}
-            <div className="absolute inset-0 rounded-[2.4rem] border border-white/70 bg-gradient-to-br from-white/75 to-[#E6F1EA]/65 shadow-[0_50px_90px_-30px_rgb(10_38_32/0.45),inset_0_1px_0_white] backdrop-blur" />
+            <div className="absolute inset-0 rounded-[2.4rem] border border-white/70 bg-gradient-to-br from-white/70 to-[#d9d6ff]/50 shadow-[0_50px_90px_-30px_rgb(var(--shade)/0.6),inset_0_1px_0_white] backdrop-blur" />
             {/* inner chip */}
-            <div className="absolute inset-[11%] overflow-hidden rounded-[1.9rem] bg-[linear-gradient(145deg,#0F3329,#0A2620_55%,#0B4A3A)] shadow-[0_0_0_2px_rgb(143_224_191/0.45),0_0_40px_6px_rgb(15_107_82/0.45),inset_0_0_30px_rgb(15_107_82/0.45)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(212_165_55/0.28),transparent_55%)]" />
-              <div className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.22)_1px,transparent_1px)] [background-size:14px_14px] opacity-40" />
+            <div className="absolute inset-[11%] overflow-hidden rounded-[1.9rem] bg-[linear-gradient(145deg,var(--core-1),var(--ink)_55%,var(--core-2))] shadow-[0_0_0_2px_rgb(var(--glow-l)/0.7),0_0_40px_6px_rgb(var(--glow)/0.55),inset_0_0_30px_rgb(var(--glow)/0.5)]">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(120_150_255/0.45),transparent_55%)]" />
+              <div className="absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.25)_1px,transparent_1px)] [background-size:14px_14px] opacity-40" />
               <span className="absolute inset-0 grid place-items-center">
-                <span className="font-display text-[5.5rem] leading-none font-extrabold tracking-[-0.06em] text-white italic [text-shadow:0_0_24px_rgb(143_224_191/0.7),0_0_60px_rgb(15_107_82/0.7)] sm:text-[7rem]">
+                <span className="font-display text-[5.5rem] leading-none font-extrabold tracking-[-0.06em] text-white italic [text-shadow:0_0_24px_rgb(var(--glow-l)/0.9),0_0_60px_rgb(var(--glow)/0.7)] sm:text-[7rem]">
                   AI
                 </span>
               </span>
@@ -117,13 +117,13 @@ export function AiChip({ className }: { className?: string }) {
 
       {/* floating tiles */}
       <div className="glass float-slower absolute top-[4%] right-[8%] grid size-[22%] place-items-center rounded-3xl">
-        <Bot className="size-1/2 text-[#0F6B52]" strokeWidth={2} />
+        <Bot className="size-1/2 text-[var(--deep)]" strokeWidth={2} />
       </div>
       <div className="glass float-slow absolute top-[40%] left-[0%] grid size-[17%] place-items-center rounded-2xl">
-        <Settings className="size-1/2 text-[#0B5440]" strokeWidth={2.2} />
+        <Settings className="size-1/2 text-[var(--deep)]" strokeWidth={2.2} />
       </div>
       <div className="glass float-slower absolute right-[0%] bottom-[30%] grid size-[20%] place-items-center rounded-3xl">
-        <BarChart3 className="size-1/2 text-[#C9972B]" strokeWidth={2.4} />
+        <BarChart3 className="size-1/2 text-[var(--g1)]" strokeWidth={2.4} />
       </div>
     </div>
   )

@@ -56,7 +56,7 @@ export function ProjectPlanner() {
                     "flex cursor-pointer items-center justify-between rounded-md border px-4 py-3 transition-colors",
                     "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
                     t.id === typeId
-                      ? "border-signal bg-[rgba(15,107,82,0.08)]"
+                      ? "border-signal bg-[rgb(var(--glow)/0.08)]"
                       : "hover:border-border-strong hover:bg-white/[0.03]",
                   )}
                 >
@@ -115,11 +115,11 @@ export function ProjectPlanner() {
         <div className="rounded-lg border bg-surface lg:col-span-8">
           <div className="flex flex-wrap items-start justify-between gap-6 border-b p-6 md:p-8">
             <div className="max-w-md">
-              <p className="font-display text-xl font-bold md:text-2xl">{type.label}</p>
+              <p className="font-display text-2xl md:text-3xl">{type.label}</p>
               <p className="mt-2 text-sm text-muted-foreground">{type.summary}</p>
             </div>
             <div className="sm:text-right">
-              <p className="font-display text-4xl leading-none font-extrabold md:text-5xl">
+              <p className="font-display text-5xl leading-none md:text-6xl">
                 <span className="tabular-nums">{plan.total}</span>
                 <span className="ml-1.5 font-sans text-base text-muted-foreground">weeks</span>
               </p>

@@ -1,138 +1,114 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Award,
-  Check,
-  Compass,
-  Eye,
-  Globe2,
-  Handshake,
-  Lightbulb,
-  ShieldCheck,
-  Sparkles,
-  Target,
-} from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 
-import { AboutHeroVisual } from "@/components/about/about-hero-visual"
 import { LogoMark } from "@/components/brand/logo"
-import { serviceIcons } from "@/components/brand/service-icons"
-import { industryIcons } from "@/components/industries/industry-visual"
 import { CtaPanel } from "@/components/sections/cta-panel"
-import { FaqList } from "@/components/sections/faq"
-import { AccentText, PageHero } from "@/components/sections/page-hero"
+import { PageHero } from "@/components/sections/page-hero"
 import { SectionHeader } from "@/components/sections/section-header"
-import { JsonLd } from "@/components/seo/json-ld"
 import { buttonVariants } from "@/components/ui/button"
 import {
-  aboutFaqs,
-  aboutHeroData,
-  aboutIntroData,
-  commitmentPoints,
-  coreBeliefsData,
-  globalMarkets,
-  missionVisionData,
-  ourStoryData,
-  techApproachPoints,
-  techEcosystemGroups,
-  whatWeDoServices,
-  whoWeAreData,
-  whyChoosePoints,
-  workProcessSteps,
-} from "@/data/about-page"
-import { industries } from "@/data/industries"
-import { faqSchema, pageMetadata } from "@/lib/seo"
+  founderNote,
+  howWeWork,
+  milestones,
+  story,
+  team,
+  values,
+  whyIndia,
+  type Person,
+} from "@/data/about"
+import { showSampleContent, visible } from "@/lib/samples"
 import { cn } from "@/lib/utils"
+import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "About InDemandLabs — AI-First Software & Automation Company",
+  title: "About Us",
   description:
-    "InDemandLabs builds intelligent automation, custom web and mobile software, and digital growth systems for startups, growing businesses, and enterprises worldwide.",
+    "InDemand Labs is a senior product engineering studio from India. Learn our story, our values and how we work with startups, SMBs and enterprises worldwide.",
   path: "/about",
 })
 
-const beliefIcons = {
-  innovation: Lightbulb,
-  transparency: Eye,
-  quality: Award,
-  collaboration: Handshake,
-} as const
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase()
+
+/** Photo if provided, otherwise a branded monogram. */
+function Portrait({ person, className }: { person: Person; className?: string }) {
+  return (
+    <div className={cn("relative overflow-hidden rounded-lg bg-ink", className)}>
+      {person.photo ? (
+        <Image
+          src={person.photo}
+          alt={`${person.name}, ${person.role}`}
+          fill
+          sizes="(min-width: 1024px) 25vw, 50vw"
+          className="object-cover grayscale-[20%]"
+        />
+      ) : (
+        <div aria-hidden className="theme-ink absolute inset-0 grid place-items-center">
+          <div className="bg-grid absolute inset-0 opacity-20" />
+          <span className="relative font-display text-4xl text-foreground/90 lg:text-5xl">
+            {initials(person.sample ? person.role.replace(/&/g, "") : person.name)}
+          </span>
+          <span className="absolute top-0 right-0 size-8 bg-signal [clip-path:polygon(100%_0,0_0,100%_100%)]" />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function SampleTag({ show, label = "Sample" }: { show: boolean; label?: string }) {
+  if (!show) return null
+  return (
+    <span className="rounded-full border px-2 py-0.5 font-mono text-[0.7rem] text-muted-foreground uppercase">
+      {label}
+    </span>
+  )
+}
 
 export default function AboutPage() {
+  const founder = visible([founderNote.person])[0]
+  const people = visible(team)
+  const timeline = visible(milestones)
+
   return (
     <>
-      {/* 1. About Hero */}
       <PageHero
         crumbs={[{ name: "About", path: "/about" }]}
-        eyebrow={aboutHeroData.eyebrow}
-        title={<AccentText text={aboutHeroData.headline} accent={aboutHeroData.accent} />}
-        intro={aboutHeroData.description}
-        aside={<AboutHeroVisual />}
-      >
-        <Link href="/book-consultation" className={buttonVariants({ size: "lg" })}>
-          Book a Consultation <ArrowUpRight aria-hidden />
-        </Link>
-        <Link href="/services" className={buttonVariants({ variant: "outline", size: "lg" })}>
-          Explore Our Services
-        </Link>
-      </PageHero>
+        eyebrow="About InDemand Labs"
+        title={
+          <>
+            A studio built on one idea: great software, delivered{" "}
+            <em className="font-normal">honestly</em>.
+          </>
+        }
+      />
 
-      {/* 2. About InDemandLabs */}
-      <section aria-labelledby="about-intro-title" className="border-y border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-22">
-        <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <p className="eyebrow">{aboutIntroData.eyebrow}</p>
-            <h2 id="about-intro-title" className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">
-              {aboutIntroData.title}
-            </h2>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D3E6DB] bg-[#E6F1EA] px-3.5 py-1 font-mono text-xs font-semibold text-[#0B4A3A]">
-              <Sparkles aria-hidden className="size-3.5 text-[#0F6B52]" />
-              {aboutIntroData.tagline}
-            </p>
-          </div>
-          <div className="space-y-4 text-base leading-relaxed text-[#4F5D57] lg:col-span-7">
-            {aboutIntroData.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Who We Are */}
-      <section aria-labelledby="who-we-are-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="who-we-are-title"
-            eyebrow={whoWeAreData.eyebrow}
-            title={whoWeAreData.title}
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {whoWeAreData.pillars.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
-                <h3 className="text-base font-bold text-[#0A2620]">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Our Story */}
-      <section aria-labelledby="our-story-title" className="bg-[#F3EFE4] py-16 md:py-24">
-        <div className="container-page grid gap-10 lg:grid-cols-12">
+      {/* Story */}
+      <section aria-labelledby="story-title" className="py-20 md:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow">{ourStoryData.eyebrow}</p>
-            <h2 id="our-story-title" className="mt-3 text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
-              {ourStoryData.title}
+            <p className="eyebrow mb-5">Our story</p>
+            <h2 id="story-title" className="text-4xl leading-[1.05] font-medium md:text-5xl">
+              Why we exist.
             </h2>
-            <LogoMark title={null} className="mt-8 hidden size-20 lg:block" />
+            <LogoMark title={null} className="mt-10 hidden size-24 lg:block" />
           </div>
-          <div className="space-y-5 text-base leading-relaxed text-[#4F5D57] lg:col-span-7 lg:col-start-6">
-            {ourStoryData.paragraphs.map((p, idx) => (
+          <div className="space-y-6 text-lg leading-relaxed lg:col-span-7 lg:col-start-6">
+            {story.map((p, i) => (
               <p
-                key={p}
-                className={idx === 0 ? "text-lg font-medium leading-relaxed text-[#0A2620]" : undefined}
+                key={i}
+                className={
+                  i === 0
+                    ? "font-display text-2xl leading-snug md:text-3xl"
+                    : "text-muted-foreground"
+                }
               >
                 {p}
               </p>
@@ -141,368 +117,176 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Our Mission & Vision */}
-      <section aria-labelledby="mission-vision-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page">
-          <h2 id="mission-vision-title" className="sr-only">
-            Our Mission and Vision
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <article className="rounded-2xl border border-[#1C4A3D] bg-[#0A2620] p-7 text-[#F7F5EE] md:p-9">
-              <span className="grid size-10 place-items-center rounded-xl border border-[#2A5E4E] bg-[#164336] text-[#F0C75E]">
-                <Target aria-hidden className="size-5" />
-              </span>
-              <p className="mt-5 font-mono text-xs font-semibold tracking-wider text-[#F0C75E] uppercase">
-                {missionVisionData.mission.eyebrow}
-              </p>
-              <p className="mt-3 text-xl font-bold leading-snug text-[#F7F5EE] md:text-2xl">
-                {missionVisionData.mission.text}
-              </p>
-            </article>
-
-            <article className="rounded-2xl border border-[#E7E2D4] bg-white p-7 md:p-9">
-              <span className="grid size-10 place-items-center rounded-xl border border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52]">
-                <Compass aria-hidden className="size-5" />
-              </span>
-              <p className="mt-5 font-mono text-xs font-semibold tracking-wider text-[#0F6B52] uppercase">
-                {missionVisionData.vision.eyebrow}
-              </p>
-              <p className="mt-3 text-xl font-bold leading-snug text-[#0A2620] md:text-2xl">
-                {missionVisionData.vision.text}
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. What We Believe In */}
-      <section aria-labelledby="beliefs-title" className="bg-[#F3EFE4] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="beliefs-title"
-            eyebrow="What We Believe In"
-            title="Four principles that guide every engagement."
-          />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {coreBeliefsData.map((val) => {
-              const Icon = beliefIcons[val.key]
-              return (
-                <article key={val.key} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
-                  <span className="grid size-10 place-items-center rounded-xl border border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52]">
-                    <Icon aria-hidden className="size-4.5" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-[#0A2620]">{val.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{val.description}</p>
-                </article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. What We Do */}
-      <section aria-labelledby="what-we-do-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="what-we-do-title"
-            eyebrow="What We Do"
-            title="Four integrated service divisions built around real outcomes."
-            intro="Led by our flagship AI & Intelligent Automation practice, backed by web, application, and growth engineering."
-          />
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {whatWeDoServices.map((svc) => {
-              const Icon = serviceIcons[svc.slug]
-              return (
-                <article
-                  key={svc.slug}
-                  className={cn(
-                    "group relative flex flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 md:p-8",
-                    svc.flagship
-                      ? "border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE] shadow-[0_24px_50px_-30px_rgb(7_28_23/0.75)]"
-                      : "border-[#E7E2D4] bg-white text-[#0A2620] hover:border-[#0F6B52]/45",
-                  )}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={cn(
-                          "grid size-10 place-items-center rounded-xl border",
-                          svc.flagship
-                            ? "border-[#2A5E4E] bg-[#164336] text-[#F0C75E]"
-                            : "border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52]",
-                        )}
-                      >
-                        <Icon aria-hidden className="size-5" />
-                      </span>
-                      {svc.flagship && (
-                        <span className="rounded-full border border-[#2A5E4E] bg-[#164336] px-3 py-0.5 font-mono text-[0.6875rem] font-semibold text-[#F0C75E]">
-                          Flagship Service
-                        </span>
-                      )}
-                    </div>
-                    <h3
-                      className={cn(
-                        "mt-5 text-xl font-bold",
-                        svc.flagship ? "text-[#F7F5EE]" : "text-[#0A2620]",
-                      )}
-                    >
-                      {svc.title}
-                    </h3>
-                    <p
-                      className={cn(
-                        "mt-2.5 text-sm leading-relaxed",
-                        svc.flagship ? "text-[#B4C4BC]" : "text-[#4F5D57]",
-                      )}
-                    >
-                      {svc.description}
-                    </p>
-                  </div>
-
-                  <Link
-                    href={svc.href}
-                    className={cn(
-                      "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold after:absolute after:inset-0 group-hover:underline",
-                      svc.flagship ? "text-[#F0C75E]" : "text-[#0F6B52]",
-                    )}
-                  >
-                    Explore Service <ArrowRight aria-hidden className="size-4" />
-                  </Link>
-                </article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Our Approach to Technology */}
-      <section aria-labelledby="tech-approach-title" className="bg-[#F3EFE4] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="tech-approach-title"
-            eyebrow="Our Approach to Technology"
-            title="AI-first, business-focused, and built for longevity."
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {techApproachPoints.map((pt) => (
-              <div key={pt.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
-                <div className="flex items-center gap-2.5">
-                  <Check aria-hidden className="size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
-                  <h3 className="text-base font-bold text-[#0A2620]">{pt.title}</h3>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{pt.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Why Businesses Choose Us */}
-      <section aria-labelledby="why-choose-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="why-choose-title"
-            eyebrow="Why Businesses Choose Us"
-            title="Practical engineering backed by clear communication."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {whyChoosePoints.map((item, i) => (
-              <div key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
-                <span className="font-mono text-xs font-semibold text-[#0F6B52]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-[#0A2620]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Our Work Process */}
-      <section aria-labelledby="work-process-title" className="bg-[#F3EFE4] py-16 md:py-24">
-        <div className="container-page">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeader
-              id="work-process-title"
-              eyebrow="Our Work Process"
-              title="Seven structured stages from discovery to ongoing optimization."
+      {/* Founder note */}
+      {founder && (
+        <section aria-label="A note from our founder" className="bg-sunken py-20 md:py-28">
+          <div className="container-page grid items-center gap-12 lg:grid-cols-12">
+            <figure className="lg:col-span-8">
+              <p className="eyebrow mb-6">A note from the founder</p>
+              <blockquote className="font-display text-3xl leading-[1.2] tracking-[-0.015em] md:text-[2.6rem]">
+                &ldquo;{founderNote.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-8 flex flex-wrap items-center gap-3">
+                <span className="font-medium">{founder.name}</span>
+                <span className="text-muted-foreground">{founder.role}</span>
+                <SampleTag show={showSampleContent && !!founder.sample} />
+              </figcaption>
+            </figure>
+            <Portrait
+              person={founder}
+              className="aspect-[4/5] max-w-sm lg:col-span-4 lg:ml-auto lg:w-full"
             />
-            <Link
-              href="/work"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F6B52] hover:underline"
-            >
-              Explore Portfolio &amp; Case Studies <ArrowRight aria-hidden className="size-4" />
-            </Link>
           </div>
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
-            {workProcessSteps.map((step, i) => (
-              <li
-                key={step.name}
-                className="flex flex-col rounded-2xl border border-[#E7E2D4] bg-white p-5"
-              >
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-[#0F6B52] font-mono text-xs font-bold text-white">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 text-sm font-bold text-[#0A2620]">{step.name}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4F5D57]">{step.detail}</p>
+        </section>
+      )}
+
+      {/* Values */}
+      <section aria-labelledby="values-title" className="theme-ink py-20 md:py-28">
+        <div className="container-page">
+          <SectionHeader id="values-title" eyebrow="Values" title="What we hold ourselves to." />
+          <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((v) => (
+              <li key={v.title} className="reveal">
+                <span aria-hidden className="mb-5 block size-2.5 bg-signal" />
+                <h3 className="text-3xl font-medium">{v.title}</h3>
+                <p className="mt-3 text-muted-foreground">{v.detail}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      {/* 11. Industries We Empower */}
-      <section aria-labelledby="about-industries-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="about-industries-title"
-            eyebrow="Industries We Empower"
-            title="Domain-ready solutions across eight key sectors."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map((ind) => {
-              const Icon = industryIcons[ind.slug]
-              return (
-                <article
-                  key={ind.slug}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-[#E7E2D4] bg-white p-5 transition-colors hover:border-[#0F6B52]/45"
-                >
-                  <div>
-                    <span className="grid size-9 place-items-center rounded-xl border border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52]">
-                      <Icon aria-hidden className="size-4" />
-                    </span>
-                    <h3 className="mt-4 text-base font-bold text-[#0A2620]">{ind.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{ind.blurb}</p>
-                  </div>
-                  <Link
-                    href={`/industries/${ind.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F6B52] after:absolute after:inset-0 group-hover:underline"
-                  >
-                    Explore Industry <ArrowRight aria-hidden className="size-3.5" />
-                  </Link>
-                </article>
-              )
-            })}
+      {/* Milestones */}
+      {timeline.length > 0 && (
+        <section aria-labelledby="timeline-title" className="py-20 md:py-28">
+          <div className="container-page">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionHeader id="timeline-title" eyebrow="Milestones" title="How we got here." />
+              <SampleTag show={showSampleContent && timeline.some((m) => m.sample)} />
+            </div>
+            <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+              <span
+                aria-hidden
+                className="absolute top-0 bottom-0 left-[5px] w-px bg-[var(--border-strong)] md:top-[5px] md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
+              />
+              {timeline.map((m, i) => (
+                <li key={m.title} className="reveal relative pl-8 md:pl-0">
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute top-1 left-0 size-[11px] rounded-full border-2 md:static md:mb-7 md:block",
+                      i === timeline.length - 1
+                        ? "border-signal bg-background"
+                        : "border-foreground bg-foreground",
+                    )}
+                  />
+                  <p className="font-mono text-xs text-muted-foreground uppercase">{m.year}</p>
+                  <h3 className="mt-2 text-2xl font-medium">{m.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{m.detail}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* 12. Our Technology Ecosystem */}
-      <section aria-labelledby="ecosystem-title" className="bg-[#F3EFE4] py-16 md:py-24">
-        <div className="container-page">
-          <SectionHeader
-            id="ecosystem-title"
-            eyebrow="Our Technology Ecosystem"
-            title="Modern tools across AI, web, mobile, cloud, and growth."
-          />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {techEcosystemGroups.map((grp) => (
-              <div key={grp.category} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
-                <h3 className="text-base font-bold text-[#0A2620]">{grp.category}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {grp.items.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full border border-[#E7E2D4] bg-[#FAF8F2] px-3 py-1 font-mono text-xs text-[#0A2620]"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      {/* Team */}
+      {people.length > 0 && (
+        <section aria-labelledby="team-title" className="border-t py-20 md:py-28">
+          <div className="container-page">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionHeader
+                id="team-title"
+                eyebrow="The team"
+                title="Senior people, on your project."
+                intro="The people you meet on the first call are the people who design and build your product."
+              />
+              <SampleTag
+                show={showSampleContent && people.some((p) => p.sample)}
+                label="Sample team — add photos before launch"
+              />
+            </div>
+            <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+              {people.map((p, i) => (
+                <li key={`${p.name}-${i}`} className="group reveal">
+                  <Portrait
+                    person={p}
+                    className="aspect-[4/5] transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
+                  />
+                  <p className="mt-4 text-lg font-medium">{p.name}</p>
+                  <p className="text-sm text-muted-foreground">{p.role}</p>
+                  {p.focus && <p className="mt-1 font-mono text-xs text-accent-text">{p.focus}</p>}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* 13. Our Global Presence */}
-      <section aria-labelledby="global-presence-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeader
-              id="global-presence-title"
-              eyebrow="Our Global Presence"
-              title="Serving clients across international markets."
-              intro="We collaborate remotely from India with teams across the United States, United Kingdom, Canada, and India."
-            />
+      {/* How we work */}
+      <section aria-labelledby="how-title" className="bg-sunken py-20 md:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="eyebrow mb-5">How we work</p>
+            <h2 id="how-title" className="text-4xl leading-[1.05] font-medium md:text-5xl">
+              The practical details.
+            </h2>
             <Link
-              href="/global-presence"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F6B52] hover:underline"
+              href="/contact"
+              className="mt-6 inline-block text-sm underline decoration-[var(--signal)] decoration-2 underline-offset-4"
             >
-              Explore Global Presence <ArrowRight aria-hidden className="size-4" />
+              Get a quote for your project →
             </Link>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {globalMarkets.map((m) => (
-              <article key={m.country} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0A2620]">
-                  <Globe2 aria-hidden className="size-4 text-[#0F6B52]" />
-                  {m.country}
-                </span>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{m.detail}</p>
-              </article>
+          <dl className="border-t lg:col-span-8">
+            {howWeWork.map((h) => (
+              <div
+                key={h.label}
+                className="grid gap-1 border-b py-5 sm:grid-cols-[11rem_1fr] sm:gap-6"
+              >
+                <dt className="font-mono text-xs leading-6 text-muted-foreground uppercase">
+                  {h.label}
+                </dt>
+                <dd>{h.detail}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* 14. Our Commitment */}
-      <section aria-labelledby="commitment-title" className="bg-[#F3EFE4] py-16 md:py-24">
-        <div className="container-page">
-          <div className="rounded-2xl border border-[#1C4A3D] bg-[#0A2620] p-6 text-[#F7F5EE] md:p-10">
-            <div className="flex items-center gap-2 text-[#F0C75E]">
-              <ShieldCheck aria-hidden className="size-5" />
-              <p className="font-mono text-xs font-semibold tracking-wider uppercase">
-                Our Commitment
-              </p>
-            </div>
-            <h2 id="commitment-title" className="mt-2 text-2xl font-bold text-[#F7F5EE] md:text-3xl">
-              Dependable execution before, during, and after launch.
+      {/* Why India */}
+      <section aria-labelledby="india-title" className="py-20 md:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow mb-5">Built in India</p>
+            <h2 id="india-title" className="text-4xl leading-[1.05] font-medium md:text-5xl">
+              World-class engineering, from India, for everyone.
             </h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {commitmentPoints.map((c) => (
-                <div key={c.title} className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-4">
-                  <h3 className="text-sm font-bold text-[#F7F5EE]">{c.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B4C4BC]">{c.detail}</p>
-                </div>
-              ))}
-            </div>
+            <Link
+              href="/careers"
+              className={buttonVariants({ variant: "outline", className: "mt-8" })}
+            >
+              Join the team <ArrowUpRight aria-hidden />
+            </Link>
           </div>
+          <ul className="space-y-8 lg:col-span-6 lg:col-start-7">
+            {whyIndia.map((w) => (
+              <li key={w.title} className="border-t pt-6">
+                <h3 className="text-2xl font-medium">{w.title}</h3>
+                <p className="mt-2 text-muted-foreground">{w.detail}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 15. Frequently Asked Questions */}
-      <section aria-labelledby="about-faq-title" className="bg-[#FAF8F2] py-16 md:py-24">
-        <div className="container-page grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="eyebrow mb-4">FAQ</p>
-            <h2 id="about-faq-title" className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
-              Questions about InDemandLabs
-            </h2>
-            <p className="mt-4 text-sm text-[#4F5D57]">
-              Looking for engineering guides and perspectives?{" "}
-              <Link href="/blog" className="font-semibold text-[#0F6B52] hover:underline">
-                Read our Insights &amp; Blogs →
-              </Link>
-            </p>
-          </div>
-          <FaqList items={[...aboutFaqs]} className="lg:col-span-8" />
-        </div>
-      </section>
-
-      {/* 16. Final CTA */}
       <CtaPanel
         title={
           <>
-            Let&apos;s Build Something <em className="font-normal">Intelligent</em> Together
+            Let&apos;s build something <em className="font-normal">in demand</em>.
           </>
         }
-        text="Have an idea, business challenge or digital transformation goal? Let's explore how the right technology can help you move forward."
-        primary={{ label: "Book a Consultation", href: "/book-consultation" }}
-        secondary={{ label: "Discuss Your Project", href: "/contact?intent=project" }}
       />
-
-      <JsonLd data={faqSchema([...aboutFaqs])} />
     </>
   )
 }

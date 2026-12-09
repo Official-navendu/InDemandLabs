@@ -19,10 +19,8 @@ import {
   IntegrationSection,
   SecuritySection,
   SoftwarePlatforms,
-  TechnologyStack,
 } from "./industry-sections"
 import {
-  AnimatedProcessTimeline,
   ChallengeVsSolutionSplit,
   MultiDeviceComposition,
   WorkflowPipelineDiagram,
@@ -141,14 +139,6 @@ export function HealthcareLayout({ data }: { data: FlagshipIndustryPageData }) {
         note={data.security.note}
         items={data.security.items}
       />
-      <AnimatedProcessTimeline
-        id="process-title"
-        eyebrow="How We Deliver"
-        title={data.process.title}
-        steps={data.process.steps}
-        surface="ivory"
-      />
-      <TechnologyStack id="tech-title" title={data.technology.title} groups={data.technology.groups} />
       <IndustryFAQs id="faq-title" title={data.faqs.title} items={data.faqs.items} />
     </>
   )
@@ -259,7 +249,6 @@ export function EducationLayout({ data }: { data: FlagshipIndustryPageData }) {
         note={data.security.note}
         items={data.security.items}
       />
-      <TechnologyStack id="tech-title" title={data.technology.title} groups={data.technology.groups} />
       <IndustryFAQs id="faq-title" title={data.faqs.title} items={data.faqs.items} />
     </>
   )
@@ -366,7 +355,6 @@ export function RealEstateLayout({ data }: { data: FlagshipIndustryPageData }) {
         note={data.security.note}
         items={data.security.items}
       />
-      <TechnologyStack id="tech-title" title={data.technology.title} groups={data.technology.groups} />
       <IndustryFAQs id="faq-title" title={data.faqs.title} items={data.faqs.items} />
     </>
   )
@@ -482,7 +470,6 @@ export function FintechLayout({ data }: { data: FlagshipIndustryPageData }) {
         intro={data.useCases.intro}
         cases={data.useCases.cases}
       />
-      <TechnologyStack id="tech-title" title={data.technology.title} groups={data.technology.groups} />
       <IndustryFAQs id="faq-title" title={data.faqs.title} items={data.faqs.items} />
     </>
   )

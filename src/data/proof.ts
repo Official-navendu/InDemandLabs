@@ -64,14 +64,3 @@ export const testimonials: Testimonial[] = [
     sample: true,
   },
 ]
-
-/**
- * Headline commitments shown in the stats band. These are promises, not claims about
- * past results — TODO: confirm each one is something you'll reliably deliver.
- */
-export const commitments = [
-  { value: "< 24h", label: "Reply to every enquiry, by a senior person" },
-  { value: "72h", label: "From discovery call to a fixed quote" },
-  { value: "10 days", label: "To your first working demo" },
-  { value: "100%", label: "Code, design and IP ownership — yours" },
-]

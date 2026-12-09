@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { ArrowUpRight, Check } from "lucide-react"
-import Link from "next/link"
 
 import { Logo, LogoMark } from "@/components/brand/logo"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -24,29 +23,37 @@ function contrast(a: string, b: string) {
   return (l1 + 0.05) / (l2 + 0.05)
 }
 
+/* Emerald & Gold — the final brand palette. Keep in sync with the "emerald" tokens in globals.css. */
 const PAPER = "#FAF8F2"
 const INK = "#0A2620"
+const EMERALD = "#0F6B52"
+const GOLD = "#D4A537"
 
 const swatches = [
-  { name: "Ivory (Background)", hex: PAPER, role: "Main page background", text: INK },
-  { name: "Beige (Section)", hex: "#F3EFE4", role: "Alternate sections", text: INK },
-  { name: "Emerald Black", hex: INK, role: "Headings & dark sections", text: "#F7F5EE" },
-  { name: "Dark Surface", hex: "#0F3329", role: "Surfaces on dark emerald", text: "#F7F5EE" },
-  { name: "Muted Body", hex: "#4F5D57", role: "Body text on light", text: PAPER },
-  { name: "Primary Emerald", hex: "#0F6B52", role: "Primary actions & icons", text: "#FFFFFF" },
-  { name: "Deep Emerald", hex: "#0B4A3A", role: "Primary hover & gradient base", text: "#FFFFFF" },
-  { name: "Gold Accent", hex: "#D4A537", role: "Brand accent & highlights", text: INK },
-  { name: "Soft Emerald Tint", hex: "#E6F1EA", role: "Icon tiles & subtle badges", text: INK },
+  { name: "Ivory", hex: PAPER, role: "Page background", text: INK },
+  { name: "Ivory 2", hex: "#F3EFE4", role: "Sunken panels, alt sections", text: INK },
+  { name: "Ink", hex: INK, role: "Headings, dark sections, footer", text: PAPER },
+  { name: "Ink 2", hex: "#0F3329", role: "Surfaces on ink", text: PAPER },
+  { name: "Deep emerald", hex: "#0B4A3A", role: "Gradient start, logo base", text: PAPER },
+  { name: "Emerald", hex: EMERALD, role: "Primary actions, links, the mark", text: PAPER },
+  { name: "Emerald strong", hex: "#0B5440", role: "Small accent text on ivory", text: PAPER },
+  { name: "Emerald soft", hex: "#E6F1EA", role: "Tints, tag backgrounds", text: INK },
+  { name: "Gold", hex: GOLD, role: "Signature accent, gradient end, logo dot", text: INK },
+  { name: "Gold light", hex: "#F0C75E", role: "Accent text on ink", text: INK },
+  { name: "Stone 600", hex: "#4F5D57", role: "Body text on ivory", text: PAPER },
+  { name: "Border", hex: "#E7E2D4", role: "Hairlines and card borders", text: INK },
 ]
 
 const pairs: [string, string, string, string][] = [
-  ["Emerald Black", INK, "Ivory", PAPER],
-  ["Muted Body", "#4F5D57", "Ivory", PAPER],
-  ["Dark Emerald", "#0B5440", "Ivory", PAPER],
-  ["White", "#FFFFFF", "Primary Emerald", "#0F6B52"],
-  ["Ivory Text", "#F7F5EE", "Emerald Black", INK],
-  ["Muted Dark", "#B4C4BC", "Emerald Black", INK],
-  ["Gold Accent Text", "#F0C75E", "Emerald Black", INK],
+  ["Ink", INK, "Ivory", PAPER],
+  ["Stone 600", "#4F5D57", "Ivory", PAPER],
+  ["Emerald strong", "#0B5440", "Ivory", PAPER],
+  ["White", "#FFFFFF", "Emerald", EMERALD],
+  ["Ivory", PAPER, "Ink", INK],
+  ["#B4C4BC (muted on ink)", "#B4C4BC", "Ink", INK],
+  ["Gold light", "#F0C75E", "Ink", INK],
+  ["Ink", INK, "Gold", GOLD],
+  ["Gold", GOLD, "Ivory", PAPER],
 ]
 
 function Section({
@@ -87,7 +94,7 @@ export default function BrandPage() {
         <div className="container-page relative grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-6">Web apps · SaaS · AI — built in India, shipped worldwide</p>
-            <h1 className="text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[5.25rem]">
+            <h1 className="text-[2.75rem] leading-[1.02] font-medium sm:text-6xl lg:text-[5.25rem]">
               Product engineering for teams that need to{" "}
               <em className="font-normal text-accent-text [font-variation-settings:'SOFT'_100]">
                 ship
@@ -99,18 +106,18 @@ export default function BrandPage() {
               and enterprises — with senior engineers, fixed timelines and code you own.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/#planner" className={buttonVariants({ size: "lg" })}>
+              <a href="#" className={buttonVariants({ size: "lg" })}>
                 Plan your project <ArrowUpRight />
-              </Link>
-              <Link href="/work" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              </a>
+              <a href="#" className={buttonVariants({ variant: "outline", size: "lg" })}>
                 See our work
-              </Link>
+              </a>
             </div>
           </div>
 
           {/* Signature element: real UI fragment instead of stock photography */}
           <div className="lg:col-span-5">
-            <div className="theme-ink rounded-lg p-1 shadow-[0_30px_60px_-30px_rgba(10,38,32,0.5)]">
+            <div className="theme-ink rounded-lg p-1 shadow-[0_30px_60px_-30px_rgba(14,21,37,0.6)]">
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
                 <span className="font-mono text-xs text-muted-foreground">idl / build-plan.ts</span>
                 <span className="size-2 rounded-full bg-signal" aria-hidden />
@@ -155,20 +162,20 @@ export default function BrandPage() {
       {/* ── 01 Logo ─────────────────────────────────────────────── */}
       <Section n="01" title="Logo">
         <p className="mb-8 max-w-2xl text-muted-foreground">
-          A lowercase <strong className="text-foreground">i</strong> and a{" "}
-          <strong className="text-foreground">D</strong> built on a 40-unit grid. The dot of the i
-          is a signal-orange square — the &ldquo;demand signal&rdquo;. It&apos;s the only orange in
-          the mark and it reads at 16px.
+          An <strong className="text-foreground">i</strong> beside an open chevron made of a folded
+          ribbon, on a 40-unit grid. The ribbon is two-tone: an emerald upper arm folding over a
+          gold lower arm, with a gold dot on the i. The stem follows the text colour, so the mark
+          works on light and dark backgrounds. It reads at 16px.
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="flex aspect-[4/3] items-center justify-center rounded-lg border bg-surface p-6">
-            <Logo className="h-9 w-auto" />
+          <div className="flex aspect-[4/3] items-center justify-center rounded-lg border bg-surface">
+            <Logo markClassName="size-10" />
           </div>
-          <div className="theme-ink flex aspect-[4/3] items-center justify-center rounded-lg p-6">
-            <Logo variant="white" className="h-9 w-auto" />
+          <div className="theme-ink flex aspect-[4/3] items-center justify-center rounded-lg">
+            <Logo markClassName="size-10" />
           </div>
-          <div className="flex aspect-[4/3] items-center justify-center rounded-lg border border-[#D3E6DB] bg-[#E6F1EA] p-6">
-            <Logo className="h-9 w-auto" />
+          <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-[#F3EFE4]">
+            <Logo markClassName="size-10" />
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-end gap-8 rounded-lg border p-6">
@@ -186,8 +193,9 @@ export default function BrandPage() {
       {/* ── 02 Colour ───────────────────────────────────────────── */}
       <Section n="02" title="Colour">
         <p className="mb-8 max-w-2xl text-muted-foreground">
-          Warm paper and deep ink do 95% of the work. Signal orange is rationed: one primary action
-          per view, the mark, and occasional emphasis. No gradients.
+          Ivory and emerald ink do most of the work. Emerald carries actions and links. Gold is
+          rationed: the logo dot, highlighted words and key figures. The emerald → gold gradient is
+          for emphasis only, never for body text.
         </p>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {swatches.map((s) => (
@@ -250,25 +258,25 @@ export default function BrandPage() {
       <Section n="03" title="Typography">
         <div className="space-y-10">
           <div>
-            <p className="eyebrow mb-3">Brand Font — Manrope (Weights 400, 500, 600, 700, 800)</p>
-            <p className="font-display text-5xl leading-[1.05] font-extrabold tracking-[-0.025em] md:text-7xl">
-              Built to be <em>in demand.</em>
+            <p className="eyebrow mb-3">Display — Plus Jakarta Sans</p>
+            <p className="font-display text-5xl leading-[1.05] tracking-[-0.02em] md:text-7xl">
+              Built to be <em className="font-normal">in demand.</em>
             </p>
-            <p className="mt-4 font-display text-3xl font-bold tracking-[-0.02em]">
-              Subheading at 30px — Manrope Bold 700.
+            <p className="mt-4 font-display text-3xl tracking-[-0.01em]">
+              Section heading at 30px — editorial, confident, human.
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-2">
             <div>
-              <p className="eyebrow mb-3">Body — Manrope Regular 400</p>
+              <p className="eyebrow mb-3">Body — Plus Jakarta Sans</p>
               <p className="text-lg leading-relaxed">
-                Clear, geometric and highly legible at every size. Used for body copy, navigation
-                (600), buttons (600), taglines (500) and UI.
+                Clear, neutral and highly legible at every size. Used for body copy, navigation,
+                forms and UI. Base size 16–18px with a 1.6 line height.
               </p>
             </div>
             <div>
-              <p className="eyebrow mb-3">Data &amp; labels — Manrope Medium 500</p>
-              <p className="text-sm font-medium leading-relaxed">
+              <p className="eyebrow mb-3">Data &amp; labels — Geist Mono</p>
+              <p className="font-mono text-sm leading-relaxed">
                 01 — Discovery · wk 1–2
                 <br />
                 ₹4,00,000 – ₹12,00,000 · $5k–$15k
@@ -361,7 +369,7 @@ export default function BrandPage() {
         <ul className="grid gap-8 md:grid-cols-2">
           {[
             ["Show the work, not stock photos", "Product UI, code and timelines are the imagery."],
-            ["Ration the orange", "If everything is highlighted, nothing is."],
+            ["Ration the gold", "If everything is highlighted, nothing is."],
             [
               "Editorial rhythm",
               "Numbered sections, rules and asymmetric grids — never a wall of identical cards.",

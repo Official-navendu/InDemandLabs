@@ -33,6 +33,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params
+  const found = getService(slug)
+  if (!found) return {}
   if (isFlagshipSlug(slug)) {
     const flagship = flagshipServices[slug]
     return pageMetadata({
@@ -41,8 +43,6 @@ export async function generateMetadata({
       path: `/services/${slug}`,
     })
   }
-  const found = getService(slug)
-  if (!found) return {}
   return pageMetadata({
     title: found.detail.metaTitle,
     description: found.detail.metaDescription,
@@ -60,14 +60,31 @@ export const instant = false
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params
-  if (isFlagshipSlug(slug)) {
-    return <FlagshipServicePage data={flagshipServices[slug]} />
-  }
-
   const found = getService(slug)
   if (!found) notFound()
   const { service, detail } = found
   const path = `/services/${service.slug}`
+
+  // Detailed pages (AI & Automation, Websites, Mobile Apps): their richer body, with our
+  // own service name, headline and intro in the hero.
+  if (isFlagshipSlug(slug)) {
+    const flagship = flagshipServices[slug]
+    return (
+      <FlagshipServicePage
+        data={{
+          ...flagship,
+          name: service.name,
+          hero: {
+            ...flagship.hero,
+            eyebrow: service.name,
+            headline: detail.headline,
+            accent: detail.accent,
+            intro: detail.intro,
+          },
+        }}
+      />
+    )
+  }
 
   return (
     <>
@@ -153,7 +170,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 className="reveal grid gap-2 border-b py-7 md:grid-cols-12 md:items-baseline md:gap-6"
               >
                 <span className="font-mono text-sm text-accent-text md:col-span-1">0{i + 1}</span>
-                <h3 className="text-xl font-bold md:col-span-4 md:text-2xl">{step.name}</h3>
+                <h3 className="text-2xl font-medium md:col-span-4 md:text-3xl">{step.name}</h3>
                 <p className="text-muted-foreground md:col-span-7">{step.detail}</p>
               </li>
             ))}
@@ -166,7 +183,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <p className="eyebrow mb-5">Technology</p>
-            <h2 className="text-[1.625rem] md:text-[2.125rem]">Tools we use</h2>
+            <h2 className="text-3xl font-medium md:text-4xl">Tools we use</h2>
             <ul className="mt-8 flex flex-wrap gap-2">
               {detail.tech.map((t) => (
                 <li key={t} className="rounded-full border px-3.5 py-1.5 font-mono text-sm">
@@ -177,7 +194,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </div>
           <div>
             <p className="eyebrow mb-5">Deliverables</p>
-            <h2 className="text-[1.625rem] md:text-[2.125rem]">What you walk away with</h2>
+            <h2 className="text-3xl font-medium md:text-4xl">What you walk away with</h2>
             <ul className="mt-8 border-t">
               {detail.deliverables.map((d) => (
                 <li key={d} className="flex items-center gap-3 border-b py-3.5">
@@ -195,7 +212,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-5">FAQ</p>
-            <h2 id="faq-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+            <h2 id="faq-title" className="text-4xl leading-[1.05] font-medium md:text-5xl">
               {service.name} questions
             </h2>
           </div>

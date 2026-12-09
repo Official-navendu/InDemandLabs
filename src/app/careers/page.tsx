@@ -91,7 +91,7 @@ export default function CareersPage() {
                           href={`/careers/${r.slug}`}
                           className="group grid gap-2 py-6 md:grid-cols-12 md:items-center md:gap-6"
                         >
-                          <span className="font-display text-xl font-bold transition-colors group-hover:text-accent-text md:col-span-6 md:text-2xl">
+                          <span className="font-display text-2xl transition-colors group-hover:text-accent-text md:col-span-6 md:text-3xl">
                             {r.title}
                           </span>
                           <span className="font-mono text-xs text-muted-foreground md:col-span-5">
