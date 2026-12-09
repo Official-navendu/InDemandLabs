@@ -379,4 +379,60 @@ export const industryDetails: Record<IndustrySlug, IndustryDetail> = {
       },
     ],
   },
+  "legal-services": {
+    metaTitle: "Legal Services Software & AI Workflow Development",
+    metaDescription:
+      "Legal case management software, legal CRMs, document intelligence workflows and client portals for law firms and legal operations.",
+    headline: "Modernizing legal operations through intelligent technology.",
+    intro:
+      "We help law firms and legal teams streamline case intake, document organization, and client communication with structured software and administrative AI assistance.",
+    challenges: [
+      {
+        title: "Document sprawl",
+        detail: "Contracts, briefs, and intake records scattered across emails and folders.",
+      },
+      {
+        title: "Manual case tracking",
+        detail: "Matter updates and deadlines tracked manually across disconnected spreadsheets.",
+      },
+      {
+        title: "Slow client intake",
+        detail: "Enquiries waiting on repetitive manual triage and appointment coordination.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Legal case management",
+        detail: "Structured matter tracking, task checklists, and milestone visibility.",
+      },
+      {
+        title: "Document management systems",
+        detail: "Indexed repositories with permission-scoped access and classification.",
+      },
+      {
+        title: "Legal client portals",
+        detail: "Secure client self-service for matter status, uploads, and scheduling.",
+      },
+      {
+        title: "AI intake & workflow assistants",
+        detail: "Administrative triage and document routing supporting legal professionals.",
+      },
+    ],
+    compliance: [
+      "Role-based access control & document permissions",
+      "Encrypted transit and audit logging",
+      "AI positioned strictly for administrative support, never legal advice",
+    ],
+    services: ["ai-automation", "websites", "mobile-apps", "digital-marketing"],
+    faqs: [
+      {
+        q: "Does AI replace qualified legal advice?",
+        a: "No. All AI workflows are designed strictly to support administrative intake, document classification, and operational efficiency for legal professionals.",
+      },
+      {
+        q: "Can client portals restrict access by matter?",
+        a: "Yes. Role-based permissions ensure clients and staff only access authorized matters and documents.",
+      },
+    ],
+  },
 }

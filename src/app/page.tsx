@@ -4,6 +4,7 @@ import { AgentDemo } from "@/components/home/agent-demo"
 import { CapabilityRibbon } from "@/components/home/capability-ribbon"
 import { Hero } from "@/components/home/hero"
 import { HomeFaq } from "@/components/home/home-faq"
+import { IndustriesGrid } from "@/components/home/industries-grid"
 import { PlannerWindow } from "@/components/home/planner-window"
 import { ProcessFlow } from "@/components/home/process-flow"
 import { WhatWeBuild } from "@/components/home/what-we-build"
@@ -31,6 +32,7 @@ export default function HomePage() {
       <WhatWeBuild />
       <AgentDemo />
       <WorkStack />
+      <IndustriesGrid />
       <ProcessFlow />
       <PlannerWindow />
       <Voices />

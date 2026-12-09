@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CtaPanel } from "@/components/sections/cta-panel"
+import { ExploreEcosystemLinks } from "@/components/sections/explore-links"
 import { PageHero } from "@/components/sections/page-hero"
 import { buttonVariants } from "@/components/ui/button"
 import { CaseStudyCover } from "@/components/work/case-study-cover"
@@ -97,7 +98,10 @@ export default function WorkPage() {
               </Link>
               <div className="lg:col-span-5">
                 <p className="eyebrow">
-                  {featured.client} · {industryName(featured.industry)}
+                  {featured.client} ·{" "}
+                  <Link href={`/industries/${featured.industry}`} className="hover:underline">
+                    {industryName(featured.industry)}
+                  </Link>
                 </p>
                 <h2 className="mt-4 text-2xl leading-[1.2] md:text-[2rem]">
                   <Link
@@ -110,9 +114,13 @@ export default function WorkPage() {
                 <p className="mt-4 leading-relaxed text-muted-foreground">{featured.summary}</p>
                 <p className="mt-6 flex flex-wrap gap-2">
                   {featured.services.map((s) => (
-                    <span key={s} className="rounded-full border px-3 py-1 font-mono text-xs">
+                    <Link
+                      key={s}
+                      href={`/services/${s}`}
+                      className="rounded-full border px-3 py-1 font-mono text-xs transition-colors hover:border-[#0F6B52] hover:text-[#0F6B52]"
+                    >
                       {serviceName(s)}
-                    </span>
+                    </Link>
                   ))}
                 </p>
               </div>
@@ -150,12 +158,20 @@ export default function WorkPage() {
         </section>
       )}
 
+      <ExploreEcosystemLinks
+        eyebrow="Explore Capabilities"
+        title="Browse by Service or Industry"
+        surface="sand"
+      />
+
       <CtaPanel
         title={
           <>
             Want results like these? <em className="font-normal">Let&apos;s talk.</em>
           </>
         }
+        primary={{ label: "Book a Consultation", href: "/book-consultation" }}
+        secondary={{ label: "Discuss Your Project", href: "/contact?intent=project" }}
       />
     </>
   )

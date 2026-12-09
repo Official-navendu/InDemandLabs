@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { ArrowUpRight, Check } from "lucide-react"
+import Link from "next/link"
 
 import { Logo, LogoMark } from "@/components/brand/logo"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -98,12 +99,12 @@ export default function BrandPage() {
               and enterprises — with senior engineers, fixed timelines and code you own.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#" className={buttonVariants({ size: "lg" })}>
+              <Link href="/#planner" className={buttonVariants({ size: "lg" })}>
                 Plan your project <ArrowUpRight />
-              </a>
-              <a href="#" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              </Link>
+              <Link href="/work" className={buttonVariants({ variant: "outline", size: "lg" })}>
                 See our work
-              </a>
+              </Link>
             </div>
           </div>
 

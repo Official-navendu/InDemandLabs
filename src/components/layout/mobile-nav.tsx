@@ -43,6 +43,7 @@ const serviceIconMap: Record<string, LucideIcon> = {
   "ai-automation": Bot,
   websites: Globe,
   "mobile-apps": Smartphone,
+  "digital-marketing": TrendingUp,
   "web-apps-saas": TrendingUp,
 }
 
@@ -298,14 +299,14 @@ export function MobileNav() {
 
           <div className="container-page shrink-0 space-y-4 border-t border-[#1C4A3D] bg-[#071C17] py-6">
             <Link
-              href="/contact"
+              href="/book-consultation"
               onClick={close}
               className={buttonVariants({
                 size: "lg",
                 className: "w-full bg-[#0F6B52] text-white hover:bg-[#0B4A3A]",
               })}
             >
-              Book Appointment
+              Book a Consultation
             </Link>
             <p className="text-center text-sm text-[#B4C4BC]">
               <a

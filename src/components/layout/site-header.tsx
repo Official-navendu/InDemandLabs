@@ -19,13 +19,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/contact"
+            href="/book-consultation"
             className={buttonVariants({
               className:
                 "hidden h-10 rounded-xl bg-[#0F6B52] px-5 text-sm font-semibold text-white shadow-none hover:bg-[#0B4A3A] lg:inline-flex",
             })}
           >
-            Book Appointment
+            Book a Consultation
           </Link>
           <MobileNav />
         </div>

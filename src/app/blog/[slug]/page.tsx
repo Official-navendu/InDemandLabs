@@ -6,6 +6,7 @@ import { AuthorAvatar, PostCover } from "@/components/blog/post-cover"
 import { PostMeta } from "@/components/blog/post-list"
 import { MDXContent } from "@/components/mdx/mdx-content"
 import { CtaPanel } from "@/components/sections/cta-panel"
+import { ExploreEcosystemLinks } from "@/components/sections/explore-links"
 import { Breadcrumbs } from "@/components/sections/page-hero"
 import { JsonLd } from "@/components/seo/json-ld"
 import { authors, blogCategories } from "@/data/blog"
@@ -174,12 +175,20 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </section>
       )}
 
+      <ExploreEcosystemLinks
+        eyebrow="Related Services & Industries"
+        title="How We Put These Ideas Into Production"
+        surface="ivory"
+      />
+
       <CtaPanel
         title={
           <>
             Building something like this? <em className="font-normal">We can help.</em>
           </>
         }
+        primary={{ label: "Book a Consultation", href: "/book-consultation" }}
+        secondary={{ label: "Discuss Your Project", href: "/contact?intent=project" }}
       />
 
       <JsonLd

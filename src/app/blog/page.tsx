@@ -4,6 +4,7 @@ import Link from "next/link"
 
 import { CategoryNav, PostList, PostMeta } from "@/components/blog/post-list"
 import { CtaPanel } from "@/components/sections/cta-panel"
+import { ExploreEcosystemLinks } from "@/components/sections/explore-links"
 import { PageHero } from "@/components/sections/page-hero"
 import { getPosts } from "@/lib/content"
 import { pageMetadata } from "@/lib/seo"
@@ -68,6 +69,12 @@ export default function BlogPage() {
         </div>
       </section>
 
+      <ExploreEcosystemLinks
+        eyebrow="Related Capabilities"
+        title="Services & Industries We Write About"
+        surface="sand"
+      />
+
       <CtaPanel
         title={
           <>
@@ -75,6 +82,8 @@ export default function BlogPage() {
             <em className="font-normal">Talk to us.</em>
           </>
         }
+        primary={{ label: "Book a Consultation", href: "/book-consultation" }}
+        secondary={{ label: "Discuss Your Project", href: "/contact?intent=project" }}
       />
     </>
   )

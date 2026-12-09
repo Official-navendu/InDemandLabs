@@ -88,7 +88,7 @@ export const headerIndustriesNav: readonly HeaderIndustryLink[] = [
   },
   {
     label: "Legal Services",
-    href: "/industries",
+    href: "/industries/legal-services",
     description: "Document intelligence, case intake and client portals.",
   },
 ]
@@ -97,7 +97,7 @@ export const headerLocationsNav: readonly NavLink[] = [
   { label: "USA", href: "/contact?region=usa" },
   { label: "UK", href: "/contact?region=uk" },
   { label: "Canada", href: "/contact?region=canada" },
-  { label: "India", href: "/about#india" },
+  { label: "India", href: "/contact?region=india" },
 ]
 
 export const headerCompanyNav: readonly HeaderCompanyItem[] = [
@@ -113,7 +113,7 @@ export const headerCompanyNav: readonly HeaderCompanyItem[] = [
   },
   {
     label: "Global Presence",
-    href: "/about#india",
+    href: "/global-presence",
     description: "Discover our presence across international markets.",
     children: headerLocationsNav,
   },
@@ -142,15 +142,15 @@ export const footerNav = {
   services: headerServicesNav.map((s) => ({ label: s.label, href: s.href })),
   industries: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
   company: [
-    { label: "About", href: "/about" },
-    { label: "Work", href: "/work" },
-    { label: "Engagement & pricing", href: "/engagement" },
-    { label: "Careers", href: "/careers" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
+    { label: "About Us", href: "/about" },
+    { label: "Our Work", href: "/work" },
+    { label: "Global Presence", href: "/global-presence" },
+    { label: "Insights & Blogs", href: "/blog" },
   ],
   legal: [
-    { label: "Privacy policy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Cookie Policy", href: "/cookie-policy" },
+    { label: "Responsible AI Policy", href: "/responsible-ai-policy" },
   ],
 } satisfies Record<string, NavLink[]>

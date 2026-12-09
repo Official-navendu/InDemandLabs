@@ -147,10 +147,10 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
       "AI-powered business transformation beyond basic chatbots: custom AI agents, voice AI, CRM and WhatsApp workflow automation, and enterprise system integrations.",
     hero: {
       eyebrow: "AI & Intelligent Automation",
-      headline: "AI-powered business transformation beyond simple chatbots.",
-      accent: "business transformation",
+      headline: "Transform Your Business with AI-Powered Intelligence",
+      accent: "AI-Powered Intelligence",
       intro:
-        "We design and engineer custom AI agents, voice assistants, and end-to-end workflow automation that connect to your tools, eliminate repetitive manual work, and help your operations scale with human oversight.",
+        "InDemandLabs helps businesses use AI agents, intelligent automation and connected workflows to reduce repetitive work, improve customer interactions and build smarter business operations.",
     },
     challenges: {
       eyebrow: "The Challenges Businesses Face",
@@ -440,10 +440,12 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
         {
           name: "Travel & Hospitality",
           description: "Multilingual booking enquiries, itinerary updates, and concierge request routing.",
+          href: "/industries/hospitality",
         },
         {
-          name: "Professional Services",
-          description: "Client intake automation, proposal preparation workflows, and internal knowledge search.",
+          name: "Legal & Professional Services",
+          description: "Client intake automation, document classification workflows, and internal knowledge search.",
+          href: "/industries/legal-services",
         },
         {
           name: "Logistics",
@@ -598,8 +600,8 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
       "Business-focused website development with Next.js, React, WordPress, Shopify, and WooCommerce — engineered for credibility, speed, Core Web Vitals, and conversion.",
     hero: {
       eyebrow: "Website Development",
-      headline: "Websites engineered to drive business growth.",
-      accent: "business growth",
+      headline: "Digital Experiences Designed to Move Businesses Forward",
+      accent: "Move Businesses Forward",
       intro:
         "Your website is your digital first impression and hardest-working sales channel. We build fast, credible, conversion-focused websites across Next.js, WordPress, and Shopify.",
     },
@@ -870,8 +872,8 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
       "Custom web applications, SaaS platforms, and iOS/Android mobile apps built around your business processes, user experience, and scalable cloud architecture.",
     hero: {
       eyebrow: "App Development",
-      headline: "Web and mobile apps built around your business.",
-      accent: "built around your business",
+      headline: "Building Mobile Experiences That Connect People and Business",
+      accent: "People and Business",
       intro:
         "We design and engineer both custom web applications and mobile apps (iOS, Android, and cross-platform) — turning operational ideas into reliable digital products.",
     },
@@ -1148,8 +1150,8 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
       "Complete digital growth strategy focused on qualified traffic, leads, and conversions: technical SEO, Answer Engine & Generative Engine Optimization (AEO/GEO), Google & Meta Ads, and CRO.",
     hero: {
       eyebrow: "Digital Marketing & Growth",
-      headline: "Digital strategies that drive qualified growth.",
-      accent: "qualified growth",
+      headline: "Build Visibility. Attract the Right Audience. Drive Sustainable Growth.",
+      accent: "Sustainable Growth",
       intro:
         "More than social posts: we build complete acquisition systems combining technical SEO, AI search visibility (AEO & GEO), performance advertising, and conversion rate optimization.",
     },

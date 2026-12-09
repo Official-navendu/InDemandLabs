@@ -1,34 +1,54 @@
-import { JsonLd } from "@/components/seo/json-ld"
+import { ArrowRight, Check } from "lucide-react"
+import Link from "next/link"
+
+import { InteractiveSolutionTabs } from "@/components/detail/interactive-tabs"
 import {
-  whyChooseInDemandLabs,
-  type FlagshipServicePageData,
-} from "@/data/flagship-services"
+  AnimatedProcessTimeline,
+  ChallengeVsSolutionSplit,
+  MultiDeviceComposition,
+  WorkflowPipelineDiagram,
+} from "@/components/detail/visual-panels"
+import { AccentText } from "@/components/sections/page-hero"
+import { JsonLd } from "@/components/seo/json-ld"
+import type { FlagshipServicePageData } from "@/data/flagship-services"
+import { serviceVisualSpecs } from "@/data/service-visual-specs"
 import { faqSchema, serviceSchema } from "@/lib/seo"
 
 import {
-  CapabilitiesGrid,
   CaseStudiesSection,
   FAQSection,
-  FeatureSection,
   FinalConsultationCTA,
   IndustriesSection,
   IntegrationsSection,
-  ProblemSolutionSection,
-  ProcessSection,
   RelatedServices,
   ServiceHero,
-  ServiceIntro,
   TechnologySection,
   UseCasesSection,
 } from "./service-sections"
-import { AccentText } from "@/components/sections/page-hero"
 
 export function FlagshipServicePage({ data }: { data: FlagshipServicePageData }) {
   const path = `/services/${data.slug}`
+  const visual = serviceVisualSpecs[data.slug]
+
+  const challengeItems = data.challenges
+    ? data.challenges.items.map((c) => ({ title: c.problem, detail: c.impact }))
+    : (data.introBand?.points ?? []).map((p) => ({ title: p.title, detail: p.detail }))
+
+  const challengeHeading = data.challenges
+    ? {
+        eyebrow: data.challenges.eyebrow,
+        title: data.challenges.title,
+        intro: data.challenges.intro,
+      }
+    : {
+        eyebrow: data.introBand?.eyebrow ?? "Business Context",
+        title: data.introBand?.title ?? "Why businesses modernize this capability.",
+        intro: data.introBand?.description,
+      }
 
   return (
     <>
-      {/* 01. Hero */}
+      {/* 01. Premium Two-Column Visual Hero */}
       <ServiceHero
         slug={data.slug}
         serviceName={data.name}
@@ -38,89 +58,67 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
         intro={data.hero.intro}
       />
 
-      {/* 02. Intro / Strategic Context (Websites & App Development) or Challenges (AI & Digital Marketing) */}
-      {data.introBand && (
-        <ServiceIntro
-          eyebrow={data.introBand.eyebrow}
-          title={data.introBand.title}
-          description={data.introBand.description}
-          points={data.introBand.points}
-          surface="sand"
-        />
-      )}
+      {/* Hero Capability Strip */}
+      <section aria-label="Core service capabilities" className="border-y border-[#E7E2D4] bg-white">
+        <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 py-4">
+          {visual.heroStrip.map((cap) => (
+            <span
+              key={cap}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#0A2620] sm:text-sm"
+            >
+              <Check aria-hidden className="size-3.5 text-[#0F6B52]" strokeWidth={2.5} />
+              {cap}
+            </span>
+          ))}
+        </div>
+      </section>
 
-      {data.challenges && (
-        <ProblemSolutionSection
-          id="challenges-title"
-          eyebrow={data.challenges.eyebrow}
-          title={data.challenges.title}
-          intro={data.challenges.intro}
-          items={data.challenges.items}
-          surface="sand"
-        />
-      )}
-
-      {/* 03. Solutions We Build */}
-      <CapabilitiesGrid
-        id="solutions-title"
-        eyebrow={data.solutions.eyebrow}
-        title={data.solutions.title}
-        intro={data.solutions.intro}
-        items={data.solutions.items}
-        columns={3}
-        surface="ivory"
-      />
-
-      {/* 04. Detailed Capabilities */}
-      <CapabilitiesGrid
-        id="capabilities-title"
-        eyebrow={data.capabilities.eyebrow}
-        title={data.capabilities.title}
-        intro={data.capabilities.intro}
-        items={data.capabilities.items}
-        columns={2}
+      {/* 02. Asymmetric Business Challenge vs. InDemandLabs Solution Split */}
+      <ChallengeVsSolutionSplit
+        eyebrow={challengeHeading.eyebrow}
+        title={challengeHeading.title}
+        intro={challengeHeading.intro}
+        challenges={challengeItems.slice(0, 6)}
+        solutionTitle={visual.solutionBlueprint.title}
+        solutionSummary={visual.solutionBlueprint.summary}
+        solutionPillars={visual.solutionBlueprint.pillars}
         surface="sand"
       />
 
-      {/* 05. Dedicated Focus (Agent Types / Website Features / App Categories / AEO & GEO) */}
-      {data.dedicatedFocus && (
-        <CapabilitiesGrid
-          id="dedicated-focus-title"
-          eyebrow={data.dedicatedFocus.eyebrow}
-          title={data.dedicatedFocus.title}
-          intro={data.dedicatedFocus.intro}
-          items={data.dedicatedFocus.items}
-          columns={data.dedicatedFocus.columns ?? 3}
-          surface="ivory"
-        />
-      )}
+      {/* 03. Interactive Tabbed Showcase — What We Deliver */}
+      <InteractiveSolutionTabs
+        eyebrow="What We Deliver"
+        title={data.capabilities.title}
+        intro={data.capabilities.intro}
+        items={visual.interactiveTabs}
+        surface="ivory"
+      />
 
-      {/* 06. Feature Section A (Workflows / Design & UX / Core App Features / Paid Advertising) */}
-      {data.featureSectionA && (
-        <FeatureSection
-          id="features-a-title"
-          eyebrow={data.featureSectionA.eyebrow}
-          title={data.featureSectionA.title}
-          intro={data.featureSectionA.intro}
-          items={data.featureSectionA.items}
-          workflows={data.featureSectionA.workflows}
-          surface="sand"
-        />
-      )}
+      {/* 04. Multi-Device Interface Composition */}
+      <MultiDeviceComposition
+        eyebrow={visual.deviceShowcase.eyebrow}
+        title={visual.deviceShowcase.title}
+        description={visual.deviceShowcase.description}
+        highlights={visual.deviceShowcase.highlights}
+        desktopUrl={visual.deviceShowcase.desktopUrl}
+        desktopTitle={visual.deviceShowcase.desktopTitle}
+        desktopMetrics={visual.deviceShowcase.desktopMetrics}
+        mobileLabel={visual.deviceShowcase.mobileLabel}
+        mobileRows={visual.deviceShowcase.mobileRows}
+        surface="sand"
+      />
 
-      {/* Feature Section B (Performance & Visibility / Multi-Device UX / Social, Content & CRO) */}
-      {data.featureSectionB && (
-        <FeatureSection
-          id="features-b-title"
-          eyebrow={data.featureSectionB.eyebrow}
-          title={data.featureSectionB.title}
-          intro={data.featureSectionB.intro}
-          items={data.featureSectionB.items}
-          surface="ivory"
-        />
-      )}
+      {/* 05. Connected Workflow Pipeline Diagram */}
+      <WorkflowPipelineDiagram
+        eyebrow={visual.workflowDiagram.eyebrow}
+        title={visual.workflowDiagram.title}
+        intro={visual.workflowDiagram.intro}
+        steps={visual.workflowDiagram.steps}
+        oversightNote={visual.workflowDiagram.oversightNote}
+        surface="ivory"
+      />
 
-      {/* 07. Use Cases (Problem -> Solution -> Benefit) */}
+      {/* 06. Real-World Business Use Cases */}
       {data.useCases && (
         <UseCasesSection
           id="use-cases-title"
@@ -128,11 +126,41 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
           title={data.useCases.title}
           intro={data.useCases.intro}
           cases={data.useCases.cases}
-          surface="ivory"
+          surface="sand"
         />
       )}
 
-      {/* 08. Industries */}
+      {/* 07. Animated Process Timeline */}
+      <AnimatedProcessTimeline
+        id="process-title"
+        eyebrow={data.process.eyebrow}
+        title={data.process.title}
+        intro={data.process.intro}
+        steps={data.process.steps}
+        surface="ivory"
+      />
+
+      {/* 08. Technology & Integrations */}
+      <TechnologySection
+        id="tech-title"
+        eyebrow={data.technologies.eyebrow}
+        title={data.technologies.title}
+        intro={data.technologies.intro}
+        groups={data.technologies.groups}
+        surface="sand"
+      />
+
+      <IntegrationsSection
+        id="integrations-title"
+        eyebrow={data.integrations.eyebrow}
+        title={data.integrations.title}
+        intro={data.integrations.intro}
+        items={data.integrations.items}
+        securityPillars={data.integrations.securityPillars}
+        surface="ivory"
+      />
+
+      {/* 09. Industry Applications */}
       <IndustriesSection
         id="industries-title"
         eyebrow={data.industries.eyebrow}
@@ -142,38 +170,7 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
         surface="sand"
       />
 
-      {/* 09 / 10. Process + Why Choose InDemandLabs */}
-      <ProcessSection
-        id="process-title"
-        eyebrow={data.process.eyebrow}
-        title={data.process.title}
-        intro={data.process.intro}
-        steps={data.process.steps}
-        whyChoose={whyChooseInDemandLabs}
-      />
-
-      {/* 10 / 11. Technology Stack */}
-      <TechnologySection
-        id="tech-title"
-        eyebrow={data.technologies.eyebrow}
-        title={data.technologies.title}
-        intro={data.technologies.intro}
-        groups={data.technologies.groups}
-        surface="ivory"
-      />
-
-      {/* 09 / 11 / 12. Integrations & Security/Reliability */}
-      <IntegrationsSection
-        id="integrations-title"
-        eyebrow={data.integrations.eyebrow}
-        title={data.integrations.title}
-        intro={data.integrations.intro}
-        items={data.integrations.items}
-        securityPillars={data.integrations.securityPillars}
-        surface="sand"
-      />
-
-      {/* 12 / 13. Projects & Demonstration Concepts */}
+      {/* 10. Solution Demonstrations */}
       <CaseStudiesSection
         id="showcase-title"
         eyebrow={data.showcase.eyebrow}
@@ -183,13 +180,29 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
         surface="ivory"
       />
 
-      {/* 13 / 14. FAQ */}
+      {/* 11. FAQs */}
       <FAQSection id="faq-title" title={data.faqs.title} items={data.faqs.items} />
 
-      {/* Related Services */}
+      {/* 12. Related Services + About & Work Links */}
       <RelatedServices currentSlug={data.slug} relatedSlugs={data.related} />
 
-      {/* 14 / 15. Final Conversion CTA */}
+      <div className="container-page pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7E2D4] bg-white px-6 py-4 text-sm">
+          <span className="text-[#4F5D57]">
+            Want to learn how our engineering team works or explore our portfolio?
+          </span>
+          <div className="flex flex-wrap gap-5 font-semibold text-[#0F6B52]">
+            <Link href="/about" className="inline-flex items-center gap-1 hover:underline">
+              About Us <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+            <Link href="/work" className="inline-flex items-center gap-1 hover:underline">
+              Portfolio &amp; Case Studies <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* 13. Final CTA */}
       <FinalConsultationCTA
         slug={data.slug}
         title={<AccentText text={data.finalCta.headline} accent={data.finalCta.accent} />}

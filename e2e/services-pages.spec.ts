@@ -5,25 +5,25 @@ const ROUTES = [
     slug: "ai-automation",
     path: "/services/ai-automation",
     name: "AI & Intelligent Automation",
-    h1Text: "business transformation",
+    h1Text: "Transform Your Business with AI-Powered Intelligence",
   },
   {
     slug: "websites",
     path: "/services/websites",
     name: "Website Development",
-    h1Text: "business growth",
+    h1Text: "Digital Experiences Designed to Move Businesses Forward",
   },
   {
     slug: "mobile-apps",
     path: "/services/mobile-apps",
     name: "App Development",
-    h1Text: "built around your business",
+    h1Text: "Building Mobile Experiences That Connect People and Business",
   },
   {
     slug: "digital-marketing",
     path: "/services/digital-marketing",
     name: "Digital Marketing & Growth",
-    h1Text: "qualified growth",
+    h1Text: "Build Visibility. Attract the Right Audience. Drive Sustainable Growth.",
   },
 ] as const
 
@@ -57,12 +57,13 @@ test.describe("Four Flagship Service Pages & Internal Linking QA", () => {
       const metaDesc = await page.locator('meta[name="description"]').getAttribute("content")
       expect(metaDesc?.length ?? 0).toBeGreaterThan(40)
 
-      // Consultation & Project CTAs
+      // Consultation & Project CTAs inside page main
+      const main = page.locator("main")
       await expect(
-        page.getByRole("link", { name: /Book a Consultation/i }).first(),
+        main.getByRole("link", { name: /Book a Consultation/i }).first(),
       ).toHaveAttribute("href", `/contact?service=${route.slug}`)
       await expect(
-        page.getByRole("link", { name: /Discuss Your Project/i }).first(),
+        main.getByRole("link", { name: /Discuss Your Project/i }).first(),
       ).toHaveAttribute("href", `/contact?service=${route.slug}&intent=project`)
 
       // Related services: links to the other 3, never itself
@@ -75,6 +76,13 @@ test.describe("Four Flagship Service Pages & Internal Linking QA", () => {
       expect(relatedHrefs).not.toContain(route.path)
       for (const other of ROUTES.filter((r) => r.slug !== route.slug)) {
         expect(relatedHrefs).toContain(other.path)
+      }
+      // Interactive Solution Tabs work on click
+      const tablist = main.getByRole("tablist").first()
+      const tabs = tablist.getByRole("tab")
+      if ((await tabs.count()) > 1) {
+        await tabs.nth(1).click()
+        await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true")
       }
     }
 
