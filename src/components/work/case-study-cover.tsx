@@ -36,7 +36,7 @@ export function CaseStudyCover({
       >
         {/* Soft glow + grid for depth */}
         <div className="bg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_80%)] opacity-25" />
-        <div className="pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-[var(--g2)]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full bg-[#0F6B52]/20 blur-3xl" />
 
         <div
           className={cn(
@@ -64,7 +64,7 @@ export function CaseStudyCover({
             <p
               className={cn(
                 "font-display leading-none text-accent-text",
-                lg ? "text-5xl md:text-7xl" : "text-4xl",
+                lg ? "text-4xl md:text-5xl" : "text-3xl",
               )}
             >
               {lead.value}

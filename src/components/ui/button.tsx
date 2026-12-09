@@ -8,21 +8,21 @@ const buttonBase = cva(
   {
     variants: {
       variant: {
-        // Brand gradient pill with white text (≥5:1 across the gradient)
+        // Primary Emerald button with white text and Deep Emerald hover
         primary:
-          "bg-brand-gradient text-white shadow-[0_12px_30px_-10px_rgb(var(--glow)/0.65)] hover:shadow-[0_16px_36px_-10px_rgb(var(--glow)/0.8)] hover:brightness-110",
+          "bg-[var(--signal)] text-white shadow-[0_12px_28px_-10px_rgb(15_107_82/0.45)] hover:bg-[var(--signal-deep)] hover:shadow-[0_16px_32px_-10px_rgb(11_74_58/0.55)]",
         // Solid ink on paper, inverts inside .theme-ink sections
-        secondary: "bg-foreground text-background hover:bg-foreground/85",
+        secondary: "bg-foreground text-background hover:bg-foreground/90",
         outline:
-          "border border-border-strong bg-surface/60 text-foreground backdrop-blur hover:border-[var(--signal)] hover:text-accent-text",
+          "border border-[var(--signal)] bg-surface text-accent-text hover:bg-signal-soft",
         ghost: "text-foreground hover:bg-foreground/6",
         link: "text-foreground underline decoration-signal decoration-2 underline-offset-4 hover:decoration-foreground",
       },
       size: {
-        sm: "h-9 rounded-full px-4 text-sm",
-        md: "h-11 rounded-full px-6 text-[0.95rem]",
-        lg: "h-13 rounded-full px-8 text-base",
-        icon: "size-10 rounded-full",
+        sm: "h-9 rounded-lg px-4 text-sm",
+        md: "h-10 rounded-xl px-5 text-[0.9375rem]",
+        lg: "h-12 rounded-xl px-7 text-base",
+        icon: "size-10 rounded-xl",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

@@ -1,19 +1,15 @@
 import type { Metadata } from "next"
 
 import { AgentDemo } from "@/components/home/agent-demo"
-import { Blueprints } from "@/components/home/blueprints"
 import { CapabilityRibbon } from "@/components/home/capability-ribbon"
 import { Hero } from "@/components/home/hero"
-import { DigitalStage } from "@/components/home/digital-stage"
 import { HomeFaq } from "@/components/home/home-faq"
-import { IndustriesShowcase } from "@/components/home/industries-showcase"
+import { IndustriesGrid } from "@/components/home/industries-grid"
 import { PlannerWindow } from "@/components/home/planner-window"
 import { ProcessFlow } from "@/components/home/process-flow"
-import { SavingsCalculator } from "@/components/home/savings-calculator"
-import { ServicesBento } from "@/components/home/services-bento"
+import { WhatWeBuild } from "@/components/home/what-we-build"
 import { Voices } from "@/components/home/voices"
 import { WorkStack } from "@/components/home/work-stack"
-import { Worries } from "@/components/home/worries"
 import { CtaStrip } from "@/components/sections/cta-strip"
 import { JsonLd } from "@/components/seo/json-ld"
 import { siteConfig } from "@/config/site"
@@ -33,15 +29,11 @@ export default function HomePage() {
     <>
       <Hero />
       <CapabilityRibbon />
-      <ServicesBento />
-      <IndustriesShowcase />
-      <DigitalStage />
-      <Worries />
+      <WhatWeBuild />
       <AgentDemo />
-      <Blueprints />
       <WorkStack />
+      <IndustriesGrid />
       <ProcessFlow />
-      <SavingsCalculator />
       <PlannerWindow />
       <Voices />
       <HomeFaq />

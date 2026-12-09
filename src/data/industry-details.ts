@@ -423,7 +423,7 @@ export const industryDetails: Record<IndustrySlug, IndustryDetail> = {
       "Encrypted transit and audit logging",
       "AI positioned strictly for administrative support, never legal advice",
     ],
-    services: ["ai-automation", "web-apps-saas", "websites", "mobile-apps"],
+    services: ["ai-automation", "websites", "mobile-apps", "digital-marketing"],
     faqs: [
       {
         q: "Does AI replace qualified legal advice?",

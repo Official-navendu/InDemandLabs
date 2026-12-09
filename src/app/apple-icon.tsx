@@ -27,9 +27,9 @@ export default function AppleIcon() {
             <stop offset="1" stopColor="#0F6B52" />
           </linearGradient>
           <linearGradient id="ai-bot" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#B9820F" />
-            <stop offset=".35" stopColor="#DFA62A" />
-            <stop offset="1" stopColor="#F5C945" />
+            <stop offset="0" stopColor="#0A2620" />
+            <stop offset=".45" stopColor="#0B4A3A" />
+            <stop offset="1" stopColor="#0F6B52" />
           </linearGradient>
         </defs>
         <circle cx="9.5" cy="7.3" r="4.2" fill="url(#ai-dot)" />

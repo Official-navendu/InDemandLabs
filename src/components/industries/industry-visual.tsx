@@ -38,15 +38,15 @@ function PreviewCard({
   footer: string
 }) {
   return (
-    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-xl border border-[#E7E2D4] bg-[#FAF8F2] text-[#0A2620] shadow-2xl">
+    <div className="relative mx-auto w-full max-w-md rounded-xl border border-[#E7E2D4] bg-[#FAF8F2] text-[#0A2620] shadow-2xl overflow-hidden">
       <div className="flex items-center justify-between border-b border-[#E7E2D4] bg-[#F3EFE4] px-3.5 py-2">
         <div className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-[#D6CFBB]" />
           <span className="size-2 rounded-full bg-[#D6CFBB]" />
           <span className="size-2 rounded-full bg-[#D6CFBB]" />
-          <span className="ml-2 font-mono text-[0.625rem] text-[#4F5D57]">{chromeLabel}</span>
+          <span className="ml-2 font-mono text-[10px] text-[#4F5D57]">{chromeLabel}</span>
         </div>
-        <span className="rounded-full bg-[#E6F1EA] px-2 py-0.5 font-mono text-[0.5625rem] font-semibold text-[#0F6B52]">
+        <span className="rounded-full bg-[#E6F1EA] px-2 py-0.5 font-mono text-[9px] font-semibold text-[#0F6B52]">
           {badge}
         </span>
       </div>
@@ -63,7 +63,7 @@ function PreviewCard({
             </div>
           ))}
         </div>
-        <div className="rounded-lg bg-[#0A2620] px-3 py-2 font-mono text-[0.625rem] text-[#8FE0BF]">
+        <div className="rounded-lg bg-[#0A2620] px-3 py-2 font-mono text-[10px] text-[#8FE0BF]">
           {footer}
         </div>
       </div>

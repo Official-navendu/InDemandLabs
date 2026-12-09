@@ -43,6 +43,12 @@ export const services = [
     stack: "Figma · Prototyping · Design systems",
   },
   {
+    slug: "digital-marketing",
+    name: "Digital Marketing & Growth",
+    blurb: "Technical SEO, AEO/GEO, paid acquisition and conversion optimization.",
+    stack: "SEO · AEO/GEO · Google & Meta Ads · GA4",
+  },
+  {
     slug: "cloud-devops",
     name: "Cloud, DevOps & Support",
     blurb: "Infrastructure, CI/CD, monitoring and ongoing support.",

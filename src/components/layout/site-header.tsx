@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 
 import { Logo } from "@/components/brand/logo"
@@ -7,26 +6,26 @@ import { buttonVariants } from "@/components/ui/button"
 import { DesktopNav } from "./desktop-nav"
 import { MobileNav } from "./mobile-nav"
 
-/** Floating glass "island" navigation that hovers over the page. */
+/** Sticky Ivory header with single-row navigation, dropdowns, and Book Appointment CTA. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4 sm:pt-4">
-      {/* `relative` makes this the anchor for the mega-menu */}
-      <div className="header-pill relative mx-auto flex h-16 max-w-[82rem] items-center justify-between gap-4 rounded-full border border-white/80 bg-white/75 pr-2 pl-5 shadow-[0_18px_40px_-24px_rgb(var(--shade)/0.45)] backdrop-blur-xl sm:h-[4.5rem] sm:pl-6 lg:h-[4.75rem] xl:gap-6">
-        <Link href="/" aria-label="InDemand Labs — home" className="rounded-full">
-          <Logo markClassName="size-9 sm:size-10" />
+    <header className="sticky top-0 z-50 border-b border-[#E7E2D4] bg-[#FAF8F2]/95 backdrop-blur-md">
+      <div className="container-page flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.25rem]">
+        <Link href="/" aria-label="InDemand Labs — home" className="shrink-0 rounded-lg">
+          <Logo priority className="h-8 w-auto sm:h-9" />
         </Link>
 
         <DesktopNav />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Link
-            href="/contact"
+            href="/book-consultation"
             className={buttonVariants({
-              className: "hidden h-11 px-6 text-base sm:inline-flex lg:h-[3.25rem]",
+              className:
+                "hidden h-10 rounded-xl bg-[#0F6B52] px-5 text-sm font-semibold text-white shadow-none hover:bg-[#0B4A3A] lg:inline-flex",
             })}
           >
-            Start a project <ArrowUpRight aria-hidden />
+            Book a Consultation
           </Link>
           <MobileNav />
         </div>

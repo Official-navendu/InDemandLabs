@@ -60,7 +60,7 @@ export default function ContactPage() {
                   href={`https://wa.me/${contact.whatsapp}?text=${whatsappText}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-md border bg-[#e7f6ec] px-4 py-3.5 text-[#0b4d2a] transition-colors hover:bg-[#d6f0de]"
+                  className="flex items-center gap-3 rounded-md border border-[#D3E6DB] bg-[#E6F1EA] px-4 py-3.5 text-[#0B5440] transition-colors hover:bg-[#D3E6DB]"
                 >
                   <MessageCircle aria-hidden className="size-5" />
                   <span>

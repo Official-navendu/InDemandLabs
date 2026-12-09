@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from "next"
-import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google"
+import { Geist_Mono, Manrope } from "next/font/google"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ViewTransition } from "react"
 
 import { Analytics } from "@/components/analytics/analytics"
 import { CookieBanner } from "@/components/analytics/cookie-banner"
-import { ThemeSwitcher } from "@/components/dev/theme-switcher"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { JsonLd } from "@/components/seo/json-ld"
 import { siteConfig } from "@/config/site"
-import { siteTheme, themeColor } from "@/config/theme"
 import { organizationSchema, websiteSchema } from "@/lib/seo"
 import "./globals.css"
 
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" })
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 })
 
@@ -28,6 +27,11 @@ export const metadata: Metadata = {
   title: { default: defaultTitle, template: `%s · ${siteConfig.name}` },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -45,16 +49,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor,
+  themeColor: "#FAF8F2",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme={siteTheme}
-      className={`${jakarta.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${manrope.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ViewTransition default="page">{children}</ViewTransition>
         </main>
         <SiteFooter />
-        <CookieBanner /> {process.env.NODE_ENV !== "production" && <ThemeSwitcher />}
+        <CookieBanner />
         <Analytics />
         {/* Real-user Core Web Vitals on Vercel deployments (no-op elsewhere, no cookies) */}
         {process.env.VERCEL && <SpeedInsights />}

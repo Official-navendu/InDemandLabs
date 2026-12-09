@@ -1,12 +1,4 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  Workflow,
-} from "lucide-react"
+import { ArrowRight, ArrowUpRight, Check, Layers, ShieldCheck, Sparkles, Workflow } from "lucide-react"
 import Link from "next/link"
 
 import { CtaPanel } from "@/components/sections/cta-panel"
@@ -83,10 +75,10 @@ export function ServiceIntro({
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-bold tracking-tight text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A2620] md:text-3xl">
             {title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#4F5D57] md:text-lg">{description}</p>
+          <p className="mt-4 text-base leading-relaxed text-[#4F5D57]">{description}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {points.map((pt) => (
@@ -123,7 +115,10 @@ export function ProblemSolutionSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -134,7 +129,9 @@ export function ProblemSolutionSection({
               className="flex flex-col justify-between rounded-2xl border border-[#E7E2D4] bg-white p-6"
             >
               <div>
-                <span className="font-mono text-xs font-semibold text-[#0F6B52]">0{idx + 1}</span>
+                <span className="font-mono text-xs font-semibold text-[#0F6B52]">
+                  0{idx + 1}
+                </span>
                 <h3 className="mt-2 text-lg font-bold text-[#0A2620]">{item.problem}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.impact}</p>
               </div>
@@ -172,7 +169,10 @@ export function CapabilitiesGrid({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -233,14 +233,20 @@ export function FeatureSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         {items && (
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[#E7E2D4] bg-white p-5"
+              >
                 <div className="flex items-center gap-2.5">
                   <Check aria-hidden className="size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
                   <h3 className="text-base font-bold text-[#0A2620]">{item.title}</h3>
@@ -253,7 +259,10 @@ export function FeatureSection({
         {workflows && (
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {workflows.map((wf) => (
-              <article key={wf.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
+              <article
+                key={wf.title}
+                className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+              >
                 <div className="flex items-center gap-2.5">
                   <span className="grid size-8 place-items-center rounded-lg bg-[#E6F1EA] text-[#0F6B52]">
                     <Workflow aria-hidden className="size-4" />
@@ -308,13 +317,19 @@ export function UseCasesSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {cases.map((uc) => (
-            <article key={uc.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
+            <article
+              key={uc.title}
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+            >
               <h3 className="text-lg font-bold text-[#0A2620]">{uc.title}</h3>
               <div className="mt-4 space-y-3 text-sm">
                 <div>
@@ -363,7 +378,10 @@ export function IndustriesSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -467,13 +485,19 @@ export function TechnologySection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((grp) => (
-            <div key={grp.category} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
+            <div
+              key={grp.category}
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+            >
               <h3 className="text-base font-bold text-[#0A2620]">{grp.category}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {grp.items.map((tech) => (
@@ -518,13 +542,19 @@ export function IntegrationsSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it) => (
-            <div key={it.name} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
+            <div
+              key={it.name}
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-5"
+            >
               <h3 className="text-sm font-bold text-[#0A2620]">{it.name}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{it.detail}</p>
             </div>
@@ -584,7 +614,10 @@ export function CaseStudiesSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
+      className={cn(
+        "py-16 md:py-24",
+        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
+      )}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -637,10 +670,7 @@ export function FAQSection({
       <div className="container-page grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="eyebrow mb-4">{eyebrow}</p>
-          <h2
-            id={id}
-            className="text-[2.1rem] leading-[1.08] font-bold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]"
-          >
+          <h2 id={id} className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
             {title}
           </h2>
         </div>
@@ -671,7 +701,10 @@ export function RelatedServices({
           return (
             <li
               key={slug}
-              className={cn("border-b border-[#E7E2D4] md:pr-8", i > 0 && "md:border-l md:pl-8")}
+              className={cn(
+                "border-b border-[#E7E2D4] md:pr-8",
+                i > 0 && "md:border-l md:pl-8",
+              )}
             >
               <Link href={`/services/${slug}`} className="group block py-6">
                 <span className="flex items-center justify-between font-display text-xl font-bold text-[#0A2620] transition-colors group-hover:text-[#0F6B52] md:text-2xl">
@@ -707,7 +740,8 @@ export function FinalConsultationCTA({
     <CtaPanel
       title={title}
       text={text}
-      primary={{ label: "Discuss your project", href: `/contact?service=${slug}` }}
+      primary={{ label: "Book a Consultation", href: `/contact?service=${slug}` }}
+      secondary={{ label: "Discuss Your Project", href: `/contact?service=${slug}&intent=project` }}
     />
   )
 }

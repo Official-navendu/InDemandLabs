@@ -69,10 +69,10 @@ export function IndustryOverview({
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-[2.1rem] leading-[1.08] font-bold tracking-tight text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]">
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A2620] md:text-3xl">
             {title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#4F5D57] md:text-lg">{description}</p>
+          <p className="mt-4 text-base leading-relaxed text-[#4F5D57]">{description}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
           {highlights.map((h) => (
@@ -110,7 +110,10 @@ export function IndustryChallenges({
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
-            <li key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
+            <li
+              key={item.title}
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+            >
               <span className="font-mono text-xs font-semibold text-[#0F6B52]">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -202,20 +205,18 @@ export function AIIndustrySolutions({
               <Bot aria-hidden className="size-4" />
               {eyebrow}
             </p>
-            <h2
-              id={id}
-              className="mt-3 text-[2.1rem] leading-[1.08] font-bold text-[#F7F5EE] md:text-[2.7rem] lg:text-[3.1rem]"
-            >
+            <h2 id={id} className="mt-3 text-2xl font-bold text-[#F7F5EE] md:text-3xl">
               {title}
             </h2>
-            {intro && (
-              <p className="mt-3 text-sm leading-relaxed text-[#B4C4BC] md:text-base">{intro}</p>
-            )}
+            {intro && <p className="mt-3 text-sm leading-relaxed text-[#B4C4BC] md:text-base">{intro}</p>}
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((item) => (
-              <div key={item.title} className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-5">
+              <div
+                key={item.title}
+                className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-5"
+              >
                 <h3 className="text-base font-bold text-[#F7F5EE]">{item.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#B4C4BC]">{item.detail}</p>
               </div>
@@ -258,7 +259,10 @@ export function SoftwarePlatforms({
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {groups.map((grp) => (
-            <article key={grp.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
+            <article
+              key={grp.title}
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+            >
               <h3 className="text-lg font-bold text-[#0A2620]">{grp.title}</h3>
               <p className="mt-1.5 text-sm text-[#4F5D57]">{grp.subtitle}</p>
               <ul className="mt-5 space-y-2.5 border-t border-[#E7E2D4] pt-4 text-sm text-[#0A2620]">
@@ -297,7 +301,10 @@ export function BusinessFunctions({
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
-            <div key={item.fn} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
+            <div
+              key={item.fn}
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-5"
+            >
               <p className="font-mono text-xs font-semibold text-[#0F6B52] uppercase">{item.fn}</p>
               <p className="mt-2.5 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
             </div>
@@ -423,15 +430,10 @@ export function SecuritySection({
             <ShieldCheck aria-hidden className="size-5" />
             <p className="font-mono text-xs font-semibold tracking-wider uppercase">{eyebrow}</p>
           </div>
-          <h2
-            id={id}
-            className="mt-2 text-[2.1rem] leading-[1.08] font-bold text-[#F7F5EE] md:text-[2.7rem] lg:text-[3.1rem]"
-          >
+          <h2 id={id} className="mt-2 text-2xl font-bold text-[#F7F5EE] md:text-3xl">
             {title}
           </h2>
-          {intro && (
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#B4C4BC]">{intro}</p>
-          )}
+          {intro && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#B4C4BC]">{intro}</p>}
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((sec) => (
               <div key={sec.title} className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-4">
@@ -539,10 +541,7 @@ export function IndustryFAQs({
       <div className="container-page grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="eyebrow mb-4">FAQ</p>
-          <h2
-            id={id}
-            className="text-[2.1rem] leading-[1.08] font-bold text-[#0A2620] md:text-[2.7rem] lg:text-[3.1rem]"
-          >
+          <h2 id={id} className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
             {title}
           </h2>
         </div>
@@ -559,10 +558,7 @@ export function RelatedServices({
   items: readonly { slug: ServiceSlug; explanation: string }[]
 }) {
   return (
-    <section
-      aria-labelledby="industry-related-services-title"
-      className="bg-[#F3EFE4] py-16 md:py-20"
-    >
+    <section aria-labelledby="industry-related-services-title" className="bg-[#F3EFE4] py-16 md:py-20">
       <div className="container-page">
         <h2 id="industry-related-services-title" className="eyebrow mb-6">
           Related Services
@@ -586,7 +582,7 @@ export function RelatedServices({
                 </div>
                 <Link
                   href={`/services/${item.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] group-hover:underline after:absolute after:inset-0"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] after:absolute after:inset-0 group-hover:underline"
                 >
                   Explore Service <ArrowRight aria-hidden className="size-3.5" />
                 </Link>
@@ -620,7 +616,10 @@ export function RelatedIndustries({
           return (
             <li
               key={slug}
-              className={cn("border-b border-[#E7E2D4] md:pr-8", i > 0 && "md:border-l md:pl-8")}
+              className={cn(
+                "border-b border-[#E7E2D4] md:pr-8",
+                i > 0 && "md:border-l md:pl-8",
+              )}
             >
               <Link href={`/industries/${slug}`} className="group block py-6">
                 <span className="flex items-center justify-between text-lg font-bold text-[#0A2620] transition-colors group-hover:text-[#0F6B52]">
@@ -657,7 +656,8 @@ export function IndustryCTA({
     <CtaPanel
       title={title}
       text={text}
-      primary={{ label: "Discuss your project", href: `/contact?industry=${slug}` }}
+      primary={{ label: "Book a Consultation", href: `/contact?industry=${slug}` }}
+      secondary={{ label: "Discuss Your Project", href: `/contact?industry=${slug}&intent=project` }}
     />
   )
 }

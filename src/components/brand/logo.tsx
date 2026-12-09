@@ -1,10 +1,12 @@
+import Image from "next/image"
+
 import { cn } from "@/lib/utils"
 
 /**
- * Variant B mark (from the brand poster): an "i" — blue dot over a navy stem —
- * beside an open chevron made of a folded ribbon: a blue top arm folding over a
- * violet→purple lower arm that ends in a straight vertical cut.
- * The stem uses currentColor so the mark works on light and dark surfaces.
+ * Official InDemand Labs mark: an "i" — gold dot over a stem —
+ * beside an open chevron made of a folded ribbon: an emerald top arm folding over a
+ * deep-emerald lower arm that ends in a straight vertical cut.
+ * The stem uses currentColor (#0A2620 on light, #FFFFFF on dark).
  */
 export function LogoMark({
   className,
@@ -24,17 +26,17 @@ export function LogoMark({
     >
       <defs>
         <linearGradient id="idl-dot" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--logo-dot-1, #38BDF8)" }} />
-          <stop offset="1" style={{ stopColor: "var(--logo-dot-2, #2563EB)" }} />
+          <stop offset="0" stopColor="#F0C75E" />
+          <stop offset="1" stopColor="#C9972B" />
         </linearGradient>
         <linearGradient id="idl-top" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--logo-top-1, #2F6BFF)" }} />
-          <stop offset="1" style={{ stopColor: "var(--logo-top-2, #2F49F0)" }} />
+          <stop offset="0" stopColor="#12866A" />
+          <stop offset="1" stopColor="#0F6B52" />
         </linearGradient>
         <linearGradient id="idl-bot" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--logo-bot-1, #3127B8)" }} />
-          <stop offset=".35" style={{ stopColor: "var(--logo-bot-2, #5B3BEA)" }} />
-          <stop offset="1" style={{ stopColor: "var(--logo-bot-3, #9333EA)" }} />
+          <stop offset="0" stopColor="#0A2620" />
+          <stop offset=".45" stopColor="#0B4A3A" />
+          <stop offset="1" stopColor="#0F6B52" />
         </linearGradient>
       </defs>
       <circle cx="9.5" cy="7.3" r="4.2" fill="url(#idl-dot)" />
@@ -50,26 +52,22 @@ export function LogoMark({
 
 export function Logo({
   className,
-  markClassName,
-  showTagline = false,
+  variant = "default",
+  priority = false,
 }: {
   className?: string
-  markClassName?: string
-  showTagline?: boolean
+  variant?: "default" | "white"
+  priority?: boolean
 }) {
+  const isWhite = variant === "white"
   return (
-    <span className={cn("inline-flex items-center gap-2.5 sm:gap-3", className)}>
-      <LogoMark title={null} className={cn("size-10 sm:size-11", markClassName)} />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.45rem] font-extrabold tracking-[-0.045em] whitespace-nowrap sm:text-[1.6rem]">
-          InDemand <span className="text-gradient">Labs</span>
-        </span>
-        {showTagline && (
-          <span className="mt-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground sm:text-[0.68rem]">
-            Building Intelligence. Creating Impact.
-          </span>
-        )}
-      </span>
-    </span>
+    <Image
+      src={isWhite ? "/logo-white.png" : "/logo.png"}
+      alt="InDemand Labs"
+      width={isWhite ? 1332 : 1962}
+      height={isWhite ? 272 : 401}
+      priority={priority}
+      className={cn("h-8 w-auto shrink-0 object-contain sm:h-9", className)}
+    />
   )
 }

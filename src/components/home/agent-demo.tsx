@@ -88,9 +88,9 @@ export function AgentDemo() {
               aria-controls={`${uid}-panel`}
               onClick={() => choose(d.id)}
               className={cn(
-                "h-11 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors",
+                "h-11 cursor-pointer rounded-xl px-5 text-sm font-semibold transition-colors",
                 d.id === active
-                  ? "bg-brand-gradient text-white shadow-[0_10px_24px_-10px_rgb(var(--glow)/0.9)]"
+                  ? "bg-[#0F6B52] text-white shadow-[0_10px_24px_-10px_rgb(15_107_82/0.8)]"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -103,7 +103,7 @@ export function AgentDemo() {
           id={`${uid}-panel`}
           role="tabpanel"
           aria-labelledby={`${uid}-tab-${demo.id}`}
-          className="group/panel relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-[1.75rem] border bg-[var(--ink-window)]/80 shadow-[0_50px_100px_-50px_rgb(0_0_0/0.8)]"
+          className="group/panel relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-[1.75rem] border border-[#1C4A3D] bg-[#0F3329]/95 shadow-[0_50px_100px_-50px_rgb(0_0_0/0.8)]"
         >
           {/* Video-style progress bar while auto-playing */}
           {auto && (
@@ -116,38 +116,38 @@ export function AgentDemo() {
             />
           )}
           {/* Window chrome */}
-          <div className="flex items-center gap-2 border-b px-5 py-3.5">
-            <span className="size-3 rounded-full bg-[#ff5f57]" />
-            <span className="size-3 rounded-full bg-[#febc2e]" />
-            <span className="size-3 rounded-full bg-[#28c840]" />
+          <div className="flex items-center gap-2 border-b border-[#1C4A3D] px-5 py-3.5">
+            <span className="size-3 rounded-full bg-[#D9B45A]/70" />
+            <span className="size-3 rounded-full bg-[#8FE0BF]/70" />
+            <span className="size-3 rounded-full bg-[#0F6B52]" />
             <span className="ml-3 font-mono text-xs text-muted-foreground">
               {demo.agent} · run #{demo.id.length * 1371}
             </span>
-            <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#16a34a]/15 px-2.5 py-0.5 text-[0.7rem] font-bold text-[#6ee7a0]">
-              <span className="size-1.5 rounded-full bg-[#4ade80]" /> Running
+            <span className="ml-auto flex items-center gap-1.5 rounded-full bg-[#8FE0BF]/15 px-2.5 py-0.5 text-[0.7rem] font-bold text-[#8FE0BF]">
+              <span className="size-1.5 rounded-full bg-[#8FE0BF]" /> Running
             </span>
           </div>
 
           <div key={demo.id} className="grid lg:grid-cols-[1fr_1.2fr]">
             {/* Input */}
-            <div className="border-b p-6 md:p-8 lg:border-r lg:border-b-0">
+            <div className="border-b border-[#1C4A3D] p-6 md:p-8 lg:border-r lg:border-b-0">
               <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">
                 <Mail aria-hidden className="size-4" /> Incoming
               </p>
-              <div className="step-in mt-4 rounded-2xl border bg-white/[0.04] p-5">
+              <div className="step-in mt-4 rounded-2xl border border-[#1C4A3D] bg-[#071C17]/80 p-5">
                 <p className="font-mono text-xs text-muted-foreground">{demo.input.from}</p>
                 <p className="mt-2 leading-relaxed">{demo.input.body}</p>
               </div>
 
               <dl className="mt-8 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border p-4">
+                <div className="rounded-2xl border border-[#1C4A3D] bg-[#071C17]/50 p-4">
                   <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <Clock aria-hidden className="size-3.5" /> By hand
                   </dt>
                   <dd className="mt-1 font-bold">{demo.before}</dd>
                 </div>
-                <div className="rounded-2xl border border-[var(--g2)]/60 bg-[var(--g2)]/15 p-4">
-                  <dt className="flex items-center gap-1.5 text-xs text-accent-text">
+                <div className="rounded-2xl border border-[#2A5E4E] bg-[#164336] p-4">
+                  <dt className="flex items-center gap-1.5 text-xs text-[#F0C75E]">
                     <Zap aria-hidden className="size-3.5" /> With the agent
                   </dt>
                   <dd className="mt-1 font-bold">{demo.after}</dd>
@@ -166,7 +166,7 @@ export function AgentDemo() {
               <ol className="relative mt-4 space-y-3">
                 <span
                   aria-hidden
-                  className="absolute top-3 bottom-3 left-[0.9rem] w-px bg-gradient-to-b from-[var(--g1)] via-[var(--g2)] to-[var(--g3)]"
+                  className="absolute top-3 bottom-3 left-[0.9rem] w-px bg-gradient-to-b from-[#0F6B52] via-[#8FE0BF] to-[#D4A537]"
                 />
                 {demo.steps.map((s, i) => (
                   <li
@@ -174,11 +174,11 @@ export function AgentDemo() {
                     style={{ "--i": i + 1 } as React.CSSProperties}
                     className="step-in relative flex gap-4"
                   >
-                    <span className="bg-brand-gradient relative z-10 grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold text-white">
+                    <span className="bg-[#0F6B52] relative z-10 grid size-7 shrink-0 place-items-center rounded-full border border-[#2A5E4E] text-xs font-bold text-white">
                       {i + 1}
                     </span>
                     <span className="pt-0.5">
-                      <span className="text-sm font-bold text-accent-text">{s.tool}</span>
+                      <span className="text-sm font-bold text-[#F0C75E]">{s.tool}</span>
                       <span className="block text-[0.95rem] text-foreground/90">{s.text}</span>
                     </span>
                   </li>
@@ -186,9 +186,9 @@ export function AgentDemo() {
               </ol>
               <div
                 style={{ "--i": demo.steps.length + 1 } as React.CSSProperties}
-                className="step-in mt-6 rounded-2xl bg-[linear-gradient(120deg,rgb(var(--glow-b)/0.25),rgb(var(--glow-p)/0.25))] p-5 ring-1 ring-white/10"
+                className="step-in mt-6 rounded-2xl bg-[#164336] p-5 ring-1 ring-[#2A5E4E]"
               >
-                <p className="text-xs font-bold tracking-wider text-[var(--ink-chip)] uppercase">
+                <p className="text-xs font-bold tracking-wider text-[#F0C75E] uppercase">
                   Reply sent
                 </p>
                 <p className="mt-2 leading-relaxed">{demo.output}</p>

@@ -23,15 +23,15 @@ function ChatVisual() {
         </span>
       </div>
       <div className="flex">
-        <span className="bg-brand-gradient mr-2 grid size-8 shrink-0 place-items-center rounded-full">
+        <span className="bg-[#0F6B52] mr-2 grid size-8 shrink-0 place-items-center rounded-full text-white">
           <Bot className="size-4" />
         </span>
-        <div className="max-w-[85%] rounded-2xl rounded-bl-md border border-white/10 bg-[var(--ink-3)] px-4 py-2.5">
+        <div className="max-w-[85%] rounded-2xl rounded-bl-md border border-[#2A5E4E] bg-[#164336] px-4 py-2.5">
           <p>
             It left the Pune hub this morning and arrives tomorrow by 2 pm. I&apos;ve added a ₹150
             credit for the delay.
           </p>
-          <p className="mt-2 flex flex-wrap gap-1.5 text-[0.7rem] font-semibold text-[var(--ink-chip)]">
+          <p className="mt-2 flex flex-wrap gap-1.5 text-[0.7rem] font-semibold text-[#F0C75E]">
             <span className="rounded-full bg-white/10 px-2 py-0.5">✓ Checked courier API</span>
             <span className="rounded-full bg-white/10 px-2 py-0.5">✓ Applied policy</span>
             <span className="rounded-full bg-white/10 px-2 py-0.5">✓ Logged in CRM</span>
@@ -60,7 +60,7 @@ function BarsVisual() {
           style={{ height: `${h}%` }}
           className={cn(
             "grow-y flex-1 rounded-t-md",
-            i === bars.length - 1 ? "bg-brand-gradient" : "bg-[var(--tint)]",
+            i === bars.length - 1 ? "bg-brand-gradient" : "bg-[#D3E6DB]",
           )}
         />
       ))}
@@ -73,15 +73,15 @@ function ScoreVisual() {
     <div aria-hidden className="mt-6 flex gap-3">
       {["Perf", "SEO", "A11y"].map((l) => (
         <span key={l} className="flex flex-col items-center gap-1.5">
-          <span className="relative grid size-14 place-items-center text-sm font-bold text-[#11663f]">
+          <span className="relative grid size-14 place-items-center text-sm font-bold text-[#0B5440]">
             <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
-              <circle cx="18" cy="18" r="16" fill="none" stroke="#dcfce7" strokeWidth="3" />
+              <circle cx="18" cy="18" r="16" fill="none" stroke="#E6F1EA" strokeWidth="3" />
               <circle
                 cx="18"
                 cy="18"
                 r="16"
                 fill="none"
-                stroke="#16a34a"
+                stroke="#0F6B52"
                 strokeWidth="3"
                 strokeLinecap="round"
                 pathLength={100}
@@ -101,11 +101,11 @@ function ScoreVisual() {
 function PhoneVisual() {
   return (
     <div aria-hidden className="mt-6 flex justify-center">
-      <div className="h-28 w-20 rounded-t-[1.1rem] border-x-4 border-t-4 border-[var(--ink)] bg-gradient-to-b from-[var(--signal-soft)] to-white p-2">
+      <div className="h-28 w-20 rounded-t-[1.1rem] border-x-4 border-t-4 border-[var(--ink)] bg-gradient-to-b from-[#E6F1EA] to-white p-2">
         <div className="mx-auto h-1 w-6 rounded-full bg-[var(--ink)]" />
         <div className="bg-brand-gradient mt-2 h-6 rounded-md" />
-        <div className="mt-1.5 h-2 w-3/4 rounded-full bg-[var(--tint)]" />
-        <div className="mt-1 h-2 w-1/2 rounded-full bg-[var(--tint)]" />
+        <div className="mt-1.5 h-2 w-3/4 rounded-full bg-[#C2DCCD]" />
+        <div className="mt-1 h-2 w-1/2 rounded-full bg-[#C2DCCD]" />
       </div>
     </div>
   )
@@ -114,7 +114,7 @@ function PhoneVisual() {
 function SwatchVisual() {
   return (
     <div aria-hidden className="mt-6 flex items-center gap-2">
-      {["var(--g1)", "var(--g2)", "var(--g3)", "var(--ink)", "var(--signal-soft)"].map((c) => (
+      {["#0B4A3A", "#0F6B52", "#D4A537", "#0A2620", "#E6F1EA"].map((c) => (
         <span
           key={c}
           className="size-9 rounded-full ring-2 ring-white"
@@ -133,13 +133,13 @@ function UptimeVisual() {
         {Array.from({ length: 40 }, (_, i) => (
           <span
             key={i}
-            className={cn("h-8 flex-1 rounded-sm", i === 27 ? "bg-[#f59e0b]" : "bg-[#22c55e]/80")}
+            className={cn("h-8 flex-1 rounded-sm", i === 27 ? "bg-[#D4A537]" : "bg-[#0F6B52]/80")}
           />
         ))}
       </div>
       <p className="mt-2 flex justify-between font-mono text-[0.7rem] text-muted-foreground">
         <span>40 days ago</span>
-        <span className="font-semibold text-[#11663f]">99.98% uptime</span>
+        <span className="font-semibold text-[#0B5440]">99.98% uptime</span>
         <span>today</span>
       </p>
     </div>
@@ -158,14 +158,14 @@ const useCases = [
 function AgentUseCases() {
   return (
     <div className="mt-6">
-      <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[var(--ink-chip)]">
+      <p className="inline-flex items-center gap-1.5 rounded-full bg-[#164336] border border-[#2A5E4E] px-3 py-1 text-xs font-semibold text-[#F0C75E]">
         <Sparkles aria-hidden className="size-3.5" /> Our lead practice
       </p>
       <ul className="mt-4 flex flex-wrap gap-2">
         {useCases.map((u) => (
           <li
             key={u}
-            className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-sm"
+            className="rounded-full border border-[#1C4A3D] bg-[#0F3329]/80 px-3.5 py-1.5 text-sm"
           >
             {u}
           </li>
@@ -192,10 +192,10 @@ function BentoCard({
   return (
     <article
       className={cn(
-        "group reveal shine relative flex flex-col overflow-hidden rounded-[1.75rem] border p-6 transition-[transform,box-shadow] duration-300 ease-out-expo hover:-translate-y-1 md:p-7",
+        "group reveal shine relative flex flex-col overflow-hidden rounded-[1.75rem] border p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out-expo hover:-translate-y-1 md:p-7",
         dark
-          ? "theme-ink border-transparent shadow-card"
-          : "bg-surface shadow-card hover:shadow-card-hover",
+          ? "theme-ink border-[#1C4A3D] shadow-[0_40px_80px_-40px_rgb(10_38_32/0.75)]"
+          : "border-border bg-surface shadow-[0_20px_50px_-35px_rgb(10_38_32/0.2)] hover:border-[var(--signal)] hover:shadow-[0_30px_60px_-30px_rgb(10_38_32/0.25)]",
         className,
       )}
     >
@@ -206,7 +206,7 @@ function BentoCard({
           className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
         />
       </div>
-      <h3 className="mt-5 text-xl font-bold md:text-2xl">
+      <h3 className="mt-5 text-[1.1875rem] leading-snug font-bold md:text-[1.3125rem]">
         <Link href={`/services/${slug}`} className="after:absolute after:inset-0">
           {s.name}
         </Link>

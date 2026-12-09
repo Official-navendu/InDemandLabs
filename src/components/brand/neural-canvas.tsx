@@ -24,8 +24,8 @@ type Pulse = { a: number; b: number; t: number; speed: number }
  */
 export function NeuralCanvas({
   className,
-  rgb = "168 162 255",
-  pulseRgb = "122 162 255",
+  rgb = "143 224 191",
+  pulseRgb = "240 199 94",
   density = 1,
 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)

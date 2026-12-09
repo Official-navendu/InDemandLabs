@@ -1,345 +1,14 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   InDemand Labs design tokens.
-   The :root values below are the original blue-violet theme; the live theme is set
-   in src/config/theme.ts (currently "emerald") and overrides them further down.
-   Every component reads these variables, so colours change from here.
+   InDemand Labs — Official Emerald + Gold Brand Color System
+   Ivory (#FAF8F2) & Beige (#F3EFE4) light surfaces ·
+   Emerald (#0F6B52) · Deep Emerald (#0B4A3A) · Gold (#D4A537) ·
+   Emerald Black (#0A2620) dark sections.
    ────────────────────────────────────────────────────────────── */
 
 :root {
-  --ink-chip: #c9c4ff;
-  --ink-window: #0d1340;
   /* Raw palette */
-  --paper: #f7f7fd;
-  --paper-2: #eeeffc;
-  --paper-3: #e3e5fa;
-  --ink: #0b1033;
-  --ink-2: #141a45;
-  --ink-3: #1e2660;
-  --stone-700: #363c5e;
-  --stone-600: #4a5072; /* 7.6:1 on paper */
-  --stone-400: #9599b8;
-  --signal: #5b4bf5; /* brand violet-indigo */
-  --signal-strong: #4338ca; /* AA text on light */
-  --signal-soft: #ecebff;
-  --brand-blue: #2563eb;
-  --brand-violet: #7c3aed;
-  /* Theme-able brand stops: components use these instead of hard-coded hex */
-  --g1: #2563eb;
-  --g2: #5b4bf5;
-  --g3: #9333ea;
-  --tint: #dcdafc;
-  --tint-2: #e3e1ff;
-  --tint-3: #cfcaff;
-  --chip-text: #3730a3;
-  --lilac: #b9b2ff;
-  --lilac-2: #d6d2ff;
-  --lilac-3: #8f85ff;
-  --deep: #3b47e0;
-  --core-1: #1b2470;
-  --core-2: #2a1670;
-  --cta-1: #1d3fd8;
-  --cta-2: #4a3df0;
-  --cta-3: #7e2fe0;
-  --cta-ink: #2a1fa8;
-  --page-glow: #e4e5ff;
-  --ink-gradient: linear-gradient(115deg, #7aa2ff, #b69cff 60%, #e0a3ff);
-  /* RGB triplets, for rgb(var(--x) / alpha) glows and shadows */
-  --glow: 91 75 245;
-  --glow-2: 67 56 202;
-  --glow-b: 37 99 235;
-  --glow-p: 147 51 234;
-  --glow-l: 150 140 255;
-  --glow-l3: 220 218 255;
-  --shade: 43 37 120;
-  --shade-ink: 11 16 51;
-  --brand-gradient: linear-gradient(115deg, var(--g1) 0%, var(--g2) 50%, var(--g3) 100%);
-
-  /* Semantic (light surface) */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --surface: #ffffff;
-  --sunken: var(--paper-2);
-  --muted-foreground: var(--stone-600);
-  --border: #e1e3f5;
-  --border-strong: #c7cbec;
-  --accent: var(--signal);
-  --accent-foreground: #ffffff;
-  --accent-text: var(--signal-strong);
-  --ring: var(--signal);
-
-  --radius: 0.875rem;
-}
-
-/* Dark sections — deep navy with soft brand glows */
-.theme-ink {
-  --background: var(--ink);
-  --foreground: #f4f5ff;
-  --surface: var(--ink-2);
-  --sunken: #080c28;
-  --muted-foreground: #b7bce0; /* 9:1 on ink */
-  --border: #262e66;
-  --border-strong: #36408a;
-  --accent-text: #a8a2ff; /* 7.4:1 on ink */
-  --ring: #a8a2ff;
-  background-color: var(--background);
-  background-image:
-    radial-gradient(60rem 30rem at 10% -10%, rgb(var(--glow) / 0.32), transparent 60%),
-    radial-gradient(50rem 28rem at 100% 110%, rgb(var(--glow-b) / 0.22), transparent 60%);
-  color: var(--foreground);
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Theme "Ember" (trial, inspired by the reference site's structure):
-   neutral white pages, true-black hero and dark sections, and one hot
-   violet → magenta → orange gradient. Switch in src/config/theme.ts.
-   ────────────────────────────────────────────────────────────── */
-:root[data-theme="ember"] {
-  --ink-chip: #ffc2d9;
-  --ink-window: #111114;
-  --paper: #fafafa;
-  --paper-2: #f4f4f5;
-  --paper-3: #e7e7ea;
-  --ink: #0a0a0c;
-  --ink-2: #151518;
-  --ink-3: #222227;
-  --stone-700: #3f3f46;
-  --stone-600: #52525b; /* 7.3:1 on paper */
-  --stone-400: #a1a1aa;
-  --signal: #e11d74;
-  --signal-strong: #b0124f; /* 6.9:1 on white */
-  --signal-soft: #fdebf3;
-  --border: #e8e8ec;
-  --border-strong: #d4d4da;
-
-  --g1: #7c3aed;
-  --g2: #e11d74;
-  --g3: #ff6a2b;
-  --tint: #f5d0e0;
-  --tint-2: #f9e1eb;
-  --tint-3: #f0bfd4;
-  --chip-text: #9d174d;
-  --lilac: #f4a6c6;
-  --lilac-2: #f8cfe0;
-  --lilac-3: #ff8fb8;
-  --deep: #be185d;
-  --core-1: #2a0f2e;
-  --core-2: #3a1210;
-  --cta-1: #5b21b6;
-  --cta-2: #b3125f;
-  --cta-3: #c2410c;
-  --cta-ink: #8a0f45;
-  --page-glow: #fbeef4;
-  --ink-gradient: linear-gradient(115deg, #b794ff, #ff7eb3 55%, #ffb17a);
-  --glow: 225 29 116;
-  --glow-2: 190 24 93;
-  --glow-b: 124 58 237;
-  --glow-p: 255 106 43;
-  --glow-l: 255 140 180;
-  --glow-l3: 252 220 232;
-  --shade: 40 16 30;
-  --shade-ink: 10 10 12;
-
-  --logo-dot-1: #ffb057;
-  --logo-dot-2: #ff6a2b;
-  --logo-top-1: #f0347f;
-  --logo-top-2: #d1166a;
-  --logo-bot-1: #4c1d95;
-  --logo-bot-2: #7c3aed;
-  --logo-bot-3: #b02ad1;
-}
-:root[data-theme="ember"] .theme-ink,
-:root[data-theme="ember"] .hero-shell {
-  --background: var(--ink);
-  --foreground: #fafafa;
-  --surface: var(--ink-2);
-  --sunken: #050506;
-  --muted-foreground: #a1a1aa; /* 7.9:1 on ink */
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --accent-text: #ff8fb8; /* 8.9:1 on ink */
-  --ring: #ff8fb8;
-  --signal-soft: rgb(255 255 255 / 0.08);
-  --tint: #3f3f46;
-  --tint-2: #27272a;
-  --tint-3: #3f3f46;
-  --chip-text: #ffc2d9;
-  --lilac: #52525b;
-  --lilac-2: #3f3f46;
-  background-color: var(--ink);
-  background-image:
-    radial-gradient(60rem 30rem at 15% -10%, rgb(225 29 116 / 0.26), transparent 60%),
-    radial-gradient(50rem 28rem at 100% 110%, rgb(255 106 43 / 0.16), transparent 60%);
-  color: var(--foreground);
-}
-/* Dark hero: glass turns smoky instead of milky */
-:root[data-theme="ember"] .hero-shell .glass {
-  background: rgb(255 255 255 / 0.06);
-  border-color: rgb(255 255 255 / 0.12);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
-}
-:root[data-theme="ember"] .hero-shell h1 em {
-  background-image: var(--ink-gradient);
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Theme "Burgundy" (from mockup 1): warm cream pages, deep wine ink,
-   wine → crimson → coral gradient. Light hero, like the mockup.
-   ────────────────────────────────────────────────────────────── */
-:root[data-theme="burgundy"] {
-  --ink-chip: #ffc4c9;
-  --ink-window: #1a060b;
-  --paper: #fbf6f1;
-  --paper-2: #f5ece4;
-  --paper-3: #eadbd0;
-  --ink: #24090f;
-  --ink-2: #36101a;
-  --ink-3: #4a1622;
-  --stone-700: #45363a;
-  --stone-600: #5c4a4d; /* 7.9:1 on paper */
-  --stone-400: #a8979a;
-  --signal: #9e1b32;
-  --signal-strong: #8a1529; /* 8.4:1 on white */
-  --signal-soft: #f7e4e4;
-  --border: #ecdfd8;
-  --border-strong: #dcc7bd;
-
-  --g1: #6b1424;
-  --g2: #a51d33;
-  --g3: #e0533d;
-  --tint: #efcfcf;
-  --tint-2: #f5e0de;
-  --tint-3: #e8bdbd;
-  --chip-text: #7a1f2b;
-  --lilac: #e4a9af;
-  --lilac-2: #f0cdd0;
-  --lilac-3: #e07a88;
-  --deep: #8a1529;
-  --core-1: #4a1622;
-  --core-2: #2a0a10;
-  --cta-1: #5e0f1e;
-  --cta-2: #8a1529;
-  --cta-3: #b3202e;
-  --cta-ink: #5e0f1e;
-  --page-glow: #f6e3dc;
-  --ink-gradient: linear-gradient(115deg, #ffb4a8, #ff8f8f 55%, #ffcf9e);
-  --glow: 165 29 51;
-  --glow-2: 138 21 41;
-  --glow-b: 107 20 36;
-  --glow-p: 224 83 61;
-  --glow-l: 255 150 150;
-  --glow-l3: 248 222 220;
-  --shade: 74 15 24;
-  --shade-ink: 36 9 15;
-
-  --logo-dot-1: #f07a52;
-  --logo-dot-2: #c4302b;
-  --logo-top-1: #b3202e;
-  --logo-top-2: #8a1529;
-  --logo-bot-1: #3d0c16;
-  --logo-bot-2: #6b1424;
-  --logo-bot-3: #9e1b32;
-}
-:root[data-theme="burgundy"] .theme-ink {
-  --background: var(--ink);
-  --foreground: #fdf6f3;
-  --surface: var(--ink-2);
-  --sunken: #1a060b;
-  --muted-foreground: #dcc3c7;
-  --border: #4a1a24;
-  --border-strong: #6a2633;
-  --accent-text: #ffa3ac;
-  --ring: #ffa3ac;
-  background-color: var(--ink);
-  background-image:
-    radial-gradient(60rem 30rem at 10% -10%, rgb(165 29 51 / 0.38), transparent 60%),
-    radial-gradient(50rem 28rem at 100% 110%, rgb(224 83 61 / 0.18), transparent 60%);
-  color: var(--foreground);
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Theme "Teal" (from mockup 2): fresh mint-white pages, deep green ink,
-   forest → emerald → mint gradient. Light hero, like the mockup.
-   ────────────────────────────────────────────────────────────── */
-:root[data-theme="teal"] {
-  --ink-chip: #a8ecd2;
-  --ink-window: #031c16;
-  --paper: #f7fbf9;
-  --paper-2: #edf6f2;
-  --paper-3: #ddeee7;
-  --ink: #062a21;
-  --ink-2: #0b3a2e;
-  --ink-3: #114a3b;
-  --stone-700: #374841;
-  --stone-600: #4a5c56; /* 6.9:1 on paper */
-  --stone-400: #93a59f;
-  --signal: #0e7a5c;
-  --signal-strong: #0a5c45; /* 7.6:1 on white */
-  --signal-soft: #e3f4ee;
-  --border: #dceae4;
-  --border-strong: #c3d9d0;
-
-  --g1: #0a5c45;
-  --g2: #0e8a66;
-  --g3: #1fb487;
-  --tint: #cdeadf;
-  --tint-2: #ddf1e9;
-  --tint-3: #b9e0d1;
-  --chip-text: #0a5c45;
-  --lilac: #9fd8c3;
-  --lilac-2: #c7eadd;
-  --lilac-3: #5cc9a2;
-  --deep: #0a5c45;
-  --core-1: #0b3a2e;
-  --core-2: #08302a;
-  --cta-1: #073f31;
-  --cta-2: #0a5c45;
-  --cta-3: #0e7a5c;
-  --cta-ink: #0a5c45;
-  --page-glow: #e2f4ec;
-  --ink-gradient: linear-gradient(115deg, #7ee8c0, #a5f0d4 55%, #d4f7a8);
-  --glow: 14 138 102;
-  --glow-2: 10 92 69;
-  --glow-b: 11 79 60;
-  --glow-p: 31 180 135;
-  --glow-l: 120 230 190;
-  --glow-l3: 214 242 230;
-  --shade: 6 42 33;
-  --shade-ink: 6 42 33;
-
-  --logo-dot-1: #5fe0b4;
-  --logo-dot-2: #12a07a;
-  --logo-top-1: #0e8a66;
-  --logo-top-2: #0a6b50;
-  --logo-bot-1: #062a21;
-  --logo-bot-2: #0b4f3c;
-  --logo-bot-3: #0e7a5c;
-}
-:root[data-theme="teal"] .theme-ink {
-  --background: var(--ink);
-  --foreground: #f3fbf8;
-  --surface: var(--ink-2);
-  --sunken: #031c16;
-  --muted-foreground: #a9c9be;
-  --border: #134537;
-  --border-strong: #1d5c4a;
-  --accent-text: #6fe0b8;
-  --ring: #6fe0b8;
-  background-color: var(--ink);
-  background-image:
-    radial-gradient(60rem 30rem at 10% -10%, rgb(14 138 102 / 0.34), transparent 60%),
-    radial-gradient(50rem 28rem at 100% 110%, rgb(31 180 135 / 0.16), transparent 60%);
-  color: var(--foreground);
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Theme "Emerald" (enhanced green): ivory pages, deep emerald ink and a
-   gold signature accent, so green reads premium rather than generic.
-   ────────────────────────────────────────────────────────────── */
-:root[data-theme="emerald"] {
-  --ink-chip: #f2dc9a;
-  --ink-window: #071c17;
   --paper: #faf8f2;
   --paper-2: #f3efe4;
   --paper-3: #e6dfcc;
@@ -347,74 +16,75 @@
   --ink-2: #0f3329;
   --ink-3: #164336;
   --stone-700: #3c4a44;
-  --stone-600: #4f5d57; /* 6.9:1 on paper */
+  --stone-600: #4f5d57;
   --stone-400: #9aa59f;
-  --signal: #0f6b52;
-  --signal-strong: #0b5440; /* 8.9:1 on white */
-  --signal-soft: #e6f1ea;
+  --signal: #0f6b52; /* primary emerald */
+  --signal-deep: #0b4a3a; /* deep emerald */
+  --signal-strong: #0b5440; /* AA text on light */
+  --signal-soft: #e6f1ea; /* soft emerald tint */
+  --brand-gold: #d4a537;
+  --brand-gold-soft: #d9b45a;
+  --brand-gold-deep: #c9972b;
+  --brand-gradient: linear-gradient(in oklch 115deg, #0b4a3a 0%, #0f6b52 45%, #d4a537 100%);
+
+  /* Core semantic tokens */
+  --primary: #0f6b52;
+  --primary-deep: #0b4a3a;
+  --text-primary: #0a2620;
+  --text-secondary: #3c4a44;
+  --text-muted: #4f5d57;
+  --background: var(--paper);
+  --background-secondary: var(--paper-2);
+  --foreground: var(--ink);
+  --surface: #ffffff;
+  --surface-tint: var(--signal-soft);
+  --sunken: var(--paper-2);
+  --muted-foreground: var(--stone-600);
   --border: #e7e2d4;
   --border-strong: #d6cfbb;
+  --accent: var(--signal);
+  --accent-foreground: #ffffff;
+  --accent-text: var(--signal-strong);
+  --ring: var(--signal);
 
-  --g1: #0b4a3a;
-  --g2: #0f6b52;
-  --g3: #c9972b;
-  --tint: #d3e6db;
-  --tint-2: #e2efe7;
-  --tint-3: #c2dccd;
-  --chip-text: #0b5440;
-  --lilac: #a9cdb9;
-  --lilac-2: #cfe3d7;
-  --lilac-3: #d9b45a;
-  --deep: #0b5440;
-  --core-1: #0f3329;
-  --core-2: #071c17;
-  --cta-1: #0a3a2e;
-  --cta-2: #0f5c47;
-  --cta-3: #7a5d17;
-  --cta-ink: #0b5440;
-  --page-glow: #efe8d3;
-  --ink-gradient: linear-gradient(in oklch 115deg, #8fe0bf, #f4c96b);
-  /* oklch keeps the green → gold blend clear instead of passing through olive */
-  --brand-gradient: linear-gradient(in oklch 115deg, #0b4a3a 0%, #0f6b52 45%, #d4a537 100%);
-  --glow: 15 107 82;
-  --glow-2: 11 84 64;
-  --glow-b: 11 74 58;
-  --glow-p: 201 151 43;
-  --glow-l: 160 230 200;
-  --glow-l3: 226 239 231;
-  --shade: 10 38 32;
-  --shade-ink: 10 38 32;
+  /* Dark section tokens */
+  --dark-bg: #0a2620;
+  --dark-surface: #0f3329;
+  --dark-raised: #164336;
+  --dark-inset: #071c17;
+  --dark-text: #f7f5ee;
+  --dark-muted: #b4c4bc;
+  --dark-accent: #f0c75e;
 
-  --logo-dot-1: #f0c75e;
-  --logo-dot-2: #c9972b;
-  --logo-top-1: #12866a;
-  --logo-top-2: #0f6b52;
-  --logo-bot-1: #b9820f;
-  --logo-bot-2: #dfa62a;
-  --logo-bot-3: #f5c945;
+  /* Typography weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --radius: 0.875rem;
 }
-:root[data-theme="emerald"] .theme-ink {
-  --background: var(--ink);
-  --foreground: #f7f5ee;
-  --surface: var(--ink-2);
-  --sunken: #071c17;
-  --muted-foreground: #b4c4bc;
+
+/* Dark sections — deep emerald with subtle emerald & gold glows */
+.theme-ink {
+  --background: var(--dark-bg);
+  --foreground: var(--dark-text);
+  --surface: var(--dark-surface);
+  --sunken: var(--dark-inset);
+  --muted-foreground: var(--dark-muted);
   --border: #1c4a3d;
   --border-strong: #2a5e4e;
-  --accent-text: #f0c75e; /* gold, 10:1 on ink */
-  --ring: #f0c75e;
-  background-color: var(--ink);
+  --accent-text: var(--dark-accent);
+  --ring: #8fe0bf;
+  background-color: var(--background);
   background-image:
-    radial-gradient(60rem 30rem at 10% -10%, rgb(15 107 82 / 0.42), transparent 60%),
-    radial-gradient(50rem 28rem at 100% 110%, rgb(201 151 43 / 0.18), transparent 60%);
+    radial-gradient(60rem 30rem at 10% -10%, rgb(15 107 82 / 0.28), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 110%, rgb(212 165 55 / 0.14), transparent 60%);
   color: var(--foreground);
 }
 
 @theme {
-  /* Flat, premium cards: a hairline border does the work, the shadow only hints depth */
-  --shadow-card: 0 1px 2px rgb(var(--shade-ink) / 0.04), 0 12px 32px -24px rgb(var(--shade) / 0.25);
-  --shadow-card-hover:
-    0 1px 2px rgb(var(--shade-ink) / 0.05), 0 20px 44px -26px rgb(var(--shade) / 0.35);
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.15rem;
 }
@@ -440,9 +110,9 @@
   --color-signal-strong: var(--signal-strong);
   --color-signal-soft: var(--signal-soft);
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -456,35 +126,63 @@
     border-color: var(--border);
   }
   html {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 6.5rem;
-    /* Desktop reads from further away: 17px base from 1024px up. Everything is
-       rem-based, so type and spacing scale together (~6%). Mobile stays 16px. */
-    @media (min-width: 1024px) {
-      font-size: 106.25%;
-    }
   }
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    font-feature-settings: normal;
   }
   h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
+  h2 {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  h1 {
+    line-height: 1.12;
+  }
+  h2 {
+    line-height: 1.22;
+  }
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p {
+    font-weight: var(--font-weight-regular);
+    line-height: 1.65;
     text-wrap: pretty;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  }
+  button {
+    font-weight: var(--font-weight-semibold);
+  }
+  nav,
+  nav a {
+    font-weight: var(--font-weight-semibold);
   }
   ::selection {
     background: var(--signal);
-    color: var(--ink);
+    color: #ffffff;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -506,9 +204,10 @@
       padding-inline: 2rem;
     }
   }
-  /* Small mono label used for numbered sections: "01 — Services" */
+  /* Small label used for numbered sections: "01 — Services" */
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: var(--font-weight-medium);
     font-size: 0.8125rem;
     line-height: 1.1rem;
     letter-spacing: 0.08em;
@@ -557,8 +256,9 @@
     opacity: 0;
   }
 }
+.mega-menu,
 .mega-menu[data-state="open"] {
-  animation: menu-in 220ms var(--ease-out-expo, ease-out);
+  animation: menu-in 180ms var(--ease-out-expo, ease-out);
 }
 .mega-menu[data-state="closed"] {
   animation: menu-out 150ms ease-in forwards;
@@ -578,8 +278,8 @@
 
 /* ── Long-form content (MDX) ─────────────────────────────────────────────── */
 .prose-idl {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--foreground);
   max-width: 44rem;
 }
@@ -593,14 +293,14 @@
   scroll-margin-top: 6rem;
 }
 .prose-idl h2 {
-  font-size: 1.9rem;
-  margin-top: 2.2em;
-  font-weight: 500;
+  font-size: 1.65rem;
+  margin-top: 2em;
+  font-weight: var(--font-weight-extrabold);
 }
 .prose-idl h3 {
-  font-size: 1.4rem;
-  margin-top: 1.8em;
-  font-weight: 500;
+  font-size: 1.25rem;
+  margin-top: 1.6em;
+  font-weight: var(--font-weight-bold);
 }
 .prose-idl :where(h2, h3) + * {
   margin-top: 0.75em;
@@ -681,11 +381,11 @@
 .prose-idl [data-rehype-pretty-code-title] {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #b6bcc8;
+  color: #b4c4bc;
   background: var(--ink-2);
   border-radius: var(--radius) var(--radius) 0 0;
   padding: 0.6em 1.1em;
-  border-bottom: 1px solid #2a3550;
+  border-bottom: 1px solid #1c4a3d;
 }
 .prose-idl [data-rehype-pretty-code-title] + pre {
   border-top-left-radius: 0;
@@ -816,17 +516,16 @@
 /* ── Variant B overrides (unlayered, so they win over utility classes) ─────── */
 
 body {
-  background-image: radial-gradient(70rem 40rem at 100% -10%, var(--page-glow), transparent 60%);
+  background-image: radial-gradient(70rem 40rem at 100% -10%, #e6f1ea, transparent 60%);
   background-repeat: no-repeat;
 }
 
-/* Bold geometric headlines instead of the editorial serif */
+/* Geometric display tracking for Manrope headlines */
 h1,
 h2,
 h3,
 .font-display {
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 /* Emphasised words become gradient text (not italics) */
@@ -843,10 +542,9 @@ p.font-display em {
 }
 .theme-ink h1 em,
 .theme-ink h2 em,
-.theme-ink p.font-display em,
-.theme-ink .text-gradient {
-  /* Dark sections use the light gradient so the dark start colour doesn't vanish */
-  background-image: var(--ink-gradient);
+.theme-ink h3 em,
+.theme-ink p.font-display em {
+  background-image: linear-gradient(115deg, #8fe0bf 0%, #f4c96b 100%);
 }
 
 @layer utilities {
@@ -856,15 +554,18 @@ p.font-display em {
     background-clip: text;
     color: transparent;
   }
+  .theme-ink .text-gradient {
+    background-image: linear-gradient(115deg, #8fe0bf 0%, #f4c96b 100%);
+  }
   .bg-brand-gradient {
     background-image: var(--brand-gradient);
   }
   /* Frosted glass — used sparingly, for floating elements only */
   .glass {
-    background: rgb(255 255 255 / 0.62);
-    border: 1px solid rgb(255 255 255 / 0.85);
+    background: rgb(255 255 255 / 0.78);
+    border: 1px solid rgb(231 226 212 / 0.9);
     box-shadow:
-      0 12px 32px -22px rgb(var(--shade) / 0.25),
+      0 20px 50px -20px rgb(10 38 32 / 0.2),
       inset 0 1px 0 rgb(255 255 255 / 0.9);
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -889,10 +590,7 @@ p.font-display em {
   }
 }
 
-/* Geist's stylistic sets don't apply to Plus Jakarta Sans (they alter punctuation). */
-body {
-  font-feature-settings: normal;
-}
+
 
 /* ──────────────────────────────────────────────────────────────
    Variant B layout primitives
@@ -943,7 +641,7 @@ body {
 
 /* Soft dotted backdrop */
 .bg-dots {
-  background-image: radial-gradient(rgb(var(--glow) / 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(15 107 82 / 0.16) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
@@ -957,23 +655,9 @@ body {
   }
 }
 
-/* Plus Jakarta Sans draws a very wide full stop, which reads as a gap at the end of
-   big headlines ("impact ."). Borrow a tighter system full stop for display text only. */
-@font-face {
-  font-family: "IDL Stop";
-  src:
-    local("HelveticaNeue-Bold"), local("Helvetica Neue Bold"), local("SegoeUI-Bold"),
-    local("Segoe UI Bold"), local("Roboto-Bold"), local("Roboto Bold"), local("Arial-BoldMT"),
-    local("Arial Bold");
-  font-weight: 600 900;
-  unicode-range: U+002E;
-}
-h1,
-h2 {
-  font-family: "IDL Stop", var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-}
 
-/* Gradient-accented words keep the heading's weight */
+
+/* Gradient-accented words keep the heading's weight (variant A used light italics) */
 h1 em,
 h2 em,
 h3 em {
@@ -1065,18 +749,18 @@ h3 em {
   0%,
   100% {
     box-shadow:
-      0 12px 32px -22px rgb(var(--shade) / 0.25),
+      0 20px 50px -20px rgb(10 38 32 / 0.2),
       inset 0 1px 0 rgb(255 255 255 / 0.9);
   }
   8%,
   18% {
     box-shadow:
-      0 0 0 2px rgb(var(--glow) / 0.55),
-      0 18px 40px -14px rgb(var(--glow) / 0.6);
+      0 0 0 2px rgb(15 107 82 / 0.45),
+      0 18px 40px -14px rgb(15 107 82 / 0.35);
   }
   30% {
     box-shadow:
-      0 12px 32px -22px rgb(var(--shade) / 0.25),
+      0 20px 50px -20px rgb(10 38 32 / 0.2),
       inset 0 1px 0 rgb(255 255 255 / 0.9);
   }
 }
@@ -1129,7 +813,7 @@ h3 em {
   border: 2px solid transparent;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    conic-gradient(from var(--angle), var(--g1), var(--g2), var(--g3), var(--g1)) border-box;
+    conic-gradient(from var(--angle), #0b4a3a, #0f6b52, #d4a537, #0b4a3a) border-box;
   animation: angle-spin 6s linear infinite;
 }
 
@@ -1222,6 +906,12 @@ h3 em {
     animation-timeline: view();
     animation-range: entry 10% cover 35%;
   }
+  .spine-fill {
+    transform-origin: top;
+    animation: grow-y linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 60%;
+  }
   @keyframes ring-draw {
     from {
       stroke-dashoffset: 100;
@@ -1259,6 +949,7 @@ h3 em {
   .typing span,
   .bar-blink,
   .grow-y,
+  .spine-fill,
   .ring-draw,
   .pop-in {
     animation: none !important;
@@ -1303,80 +994,12 @@ h3 em {
 .demo-progress {
   animation: demo-progress 9s linear both;
 }
+.feature-progress {
+  animation: demo-progress 5.5s linear both;
+}
 @media (prefers-reduced-motion: reduce) {
-  .demo-progress {
+  .demo-progress,
+  .feature-progress {
     display: none;
   }
-}
-
-/* Savings calculator sliders: gradient fill up to the thumb (--pct set inline) */
-.savings-range {
-  appearance: none;
-  height: 0.5rem;
-  border-radius: 999px;
-  background:
-    linear-gradient(90deg, var(--g1), var(--g2) 50%, var(--g3)) 0 / var(--pct, 50%) 100% no-repeat,
-    var(--tint-2);
-  cursor: pointer;
-}
-.savings-range::-webkit-slider-thumb {
-  appearance: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 999px;
-  background: #fff;
-  border: 3px solid var(--g2);
-  box-shadow: 0 6px 14px -4px rgb(var(--glow) / 0.6);
-}
-.savings-range::-moz-range-thumb {
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 999px;
-  background: #fff;
-  border: 3px solid var(--g2);
-  box-shadow: 0 6px 14px -4px rgb(var(--glow) / 0.6);
-}
-.savings-range:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 6px;
-}
-
-/* Short accent bar under a stat: grows in as it scrolls into view */
-@supports (animation-timeline: view()) {
-  .accent-bar {
-    transform-origin: center;
-    animation: accent-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 35%;
-  }
-}
-@keyframes accent-grow {
-  from {
-    transform: scaleX(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .accent-bar {
-    animation: none !important;
-  }
-}
-
-/* Ember: the hub panel on the black hero, and a dark floating header. */
-:root[data-theme="ember"] .hero-shell .hub-panel {
-  background: rgb(255 255 255 / 0.04);
-  border-color: rgb(255 255 255 / 0.1);
-  box-shadow: 0 40px 90px -50px rgb(225 29 116 / 0.45);
-}
-:root[data-theme="ember"] .header-pill {
-  --signal-soft: rgb(255 255 255 / 0.1);
-  --foreground: #fafafa;
-  --muted-foreground: #c4c4cc;
-  --surface: var(--ink-2);
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --accent-text: #ff8fb8;
-  color: var(--foreground);
-  background: rgb(12 12 14 / 0.82);
-  border-color: rgb(255 255 255 / 0.1);
-  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.6);
 }

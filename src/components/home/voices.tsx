@@ -28,12 +28,12 @@ export function Voices() {
             <figure
               key={t.company}
               className={cn(
-                "reveal relative flex flex-col rounded-[1.75rem] border bg-surface p-7 shadow-card",
+                "reveal relative flex flex-col rounded-[1.75rem] border border-border bg-surface p-7 shadow-[0_24px_60px_-40px_rgb(10_38_32/0.2)] transition-colors hover:border-[var(--signal)]",
                 i === 1 && "md:translate-y-8",
               )}
             >
-              <Quote aria-hidden className="size-8 fill-[var(--signal-soft)] text-[var(--g2)]" />
-              <blockquote className="mt-5 text-lg leading-relaxed">{t.quote}</blockquote>
+              <Quote aria-hidden className="size-8 fill-[#E6F1EA] text-[#0F6B52]" />
+              <blockquote className="mt-5 text-base leading-[1.65]">{t.quote}</blockquote>
               <figcaption className="mt-auto flex items-center gap-3 pt-7">
                 <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-full text-sm font-bold text-white">
                   {initials(t.company)}

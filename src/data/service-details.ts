@@ -557,4 +557,64 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
     ],
     related: ["web-apps-saas", "ai-automation", "websites"],
   },
+  "digital-marketing": {
+    metaTitle: "Digital Marketing & Growth Services — SEO, AEO/GEO & Paid Acquisition",
+    metaDescription:
+      "Full-funnel digital growth strategy: technical SEO, Answer Engine & Generative Engine Optimization (AEO/GEO), Google & Meta paid acquisition, and conversion rate optimization.",
+    headline: "Digital strategies that drive measurable growth.",
+    accent: "measurable growth",
+    intro:
+      "Full-funnel visibility across search engines, AI answer engines, paid acquisition, and conversion optimization — engineered around qualified pipeline rather than vanity impressions.",
+    idealFor: [
+      "Businesses with low search visibility or rising acquisition costs",
+      "Teams launching new websites or apps that need qualified demand",
+      "Brands preparing content for both Google and AI search (AEO/GEO)",
+      "Companies needing unified GA4, GTM, and CRM attribution",
+    ],
+    included: [
+      {
+        title: "SEO, AEO & GEO",
+        items: [
+          "Technical SEO & Core Web Vitals",
+          "On-page, local & eCommerce SEO",
+          "Answer Engine Optimization (AEO)",
+          "Generative Engine Optimization (GEO)",
+          "Structured content & schema architecture",
+        ],
+      },
+      {
+        title: "Paid acquisition & CRO",
+        items: [
+          "Google Search, Display & YouTube Ads",
+          "Meta (Facebook & Instagram) Ads",
+          "Landing page & funnel optimization",
+          "GA4, GTM & conversion tracking",
+        ],
+      },
+    ],
+    process: [
+      { name: "Research & Audit", detail: "Market, audience, competitor, and tracking audit." },
+      { name: "Growth Strategy", detail: "Prioritized channel mix across SEO, AEO/GEO, and paid." },
+      { name: "Setup & Execution", detail: "Campaigns, structured content, and landing pages." },
+      { name: "Optimize & Report", detail: "Ongoing CRO, bid tuning, and lead attribution." },
+    ],
+    tech: ["Google Analytics 4", "Google Tag Manager", "Google Ads", "Meta Ads", "Search Console"],
+    deliverables: [
+      "Technical SEO & AEO/GEO roadmap",
+      "Configured GA4 & GTM conversion tracking",
+      "Campaign & landing page optimization",
+      "Monthly performance & lead attribution reports",
+    ],
+    faqs: [
+      {
+        q: "How is AEO/GEO different from traditional SEO?",
+        a: "Traditional SEO targets rankings in search engine results pages, while Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) structure content and entity clarity so AI assistants and answer engines cite your brand accurately.",
+      },
+      {
+        q: "How long does SEO take compared to paid ads?",
+        a: "Paid search and social campaigns can generate traffic as soon as tracking and landing pages are live, while technical SEO and content authority compound over several months.",
+      },
+    ],
+    related: ["ai-automation", "websites", "mobile-apps"],
+  },
 }

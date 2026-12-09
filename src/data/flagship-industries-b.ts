@@ -1,4 +1,7 @@
-import { defaultDeliverySteps, type FlagshipIndustryPageData } from "./flagship-industry-types"
+import {
+  defaultDeliverySteps,
+  type FlagshipIndustryPageData,
+} from "./flagship-industry-types"
 
 export const flagshipIndustriesB: Record<
   "hospitality" | "logistics" | "retail-d2c" | "legal-services",
@@ -22,18 +25,9 @@ export const flagshipIndustriesB: Record<
       description:
         "We build fast reservation websites, mobile guest companions, and AI concierge workflows that reduce OTA dependency and elevate service from pre-arrival to checkout.",
       highlights: [
-        {
-          title: "Direct Booking Growth",
-          detail: "High-speed, mobile-first booking flows designed to convert direct guests.",
-        },
-        {
-          title: "Connected Operations",
-          detail: "Synchronize reservations, front desk, housekeeping, and guest requests.",
-        },
-        {
-          title: "24/7 Guest Support",
-          detail: "Multilingual AI concierge and automated pre-arrival notifications.",
-        },
+        { title: "Direct Booking Growth", detail: "High-speed, mobile-first booking flows designed to convert direct guests." },
+        { title: "Connected Operations", detail: "Synchronize reservations, front desk, housekeeping, and guest requests." },
+        { title: "24/7 Guest Support", detail: "Multilingual AI concierge and automated pre-arrival notifications." },
       ],
     },
     challenges: {
@@ -41,25 +35,10 @@ export const flagshipIndustriesB: Record<
       title: "Where hotels and travel brands lose bookings and guest satisfaction.",
       intro: "Disconnected reservation and communication tools strain lean hospitality teams.",
       items: [
-        {
-          title: "Reservations Friction",
-          detail:
-            "Slow booking engines and confusing mobile checkout drive travelers back to OTAs.",
-        },
-        {
-          title: "Guest Communication",
-          detail:
-            "Delayed replies to check-in times, airport transfers, and local recommendations.",
-        },
-        {
-          title: "Operational Coordination",
-          detail: "Front desk, housekeeping, and F&B teams coordinating updates manually.",
-        },
-        {
-          title: "Customer Support Volume",
-          detail:
-            "Repetitive modification, cancellation, and policy enquiries during peak seasons.",
-        },
+        { title: "Reservations Friction", detail: "Slow booking engines and confusing mobile checkout drive travelers back to OTAs." },
+        { title: "Guest Communication", detail: "Delayed replies to check-in times, airport transfers, and local recommendations." },
+        { title: "Operational Coordination", detail: "Front desk, housekeeping, and F&B teams coordinating updates manually." },
+        { title: "Customer Support Volume", detail: "Repetitive modification, cancellation, and policy enquiries during peak seasons." },
       ],
     },
     solutions: {
@@ -67,27 +46,11 @@ export const flagshipIndustriesB: Record<
       title: "Connected platforms for hotels, resorts, and travel operators.",
       intro: "Built to unify direct bookings, property ops, and guest communication.",
       items: [
-        {
-          title: "Hotel Booking Websites",
-          detail:
-            "Editorial property showcases with real-time room availability and direct checkout.",
-        },
-        {
-          title: "Travel Booking Platforms",
-          detail: "Multi-destination itinerary, package, and activity reservation portals.",
-        },
-        {
-          title: "Online Reservation Systems",
-          detail: "Custom availability calendars, rate rules, and instant confirmation workflows.",
-        },
-        {
-          title: "Hotel Management Software",
-          detail: "Front-desk dashboards, room status tracking, and multi-property reporting.",
-        },
-        {
-          title: "Travel Mobile Applications",
-          detail: "Guest apps for mobile check-in, digital itineraries, and in-stay requests.",
-        },
+        { title: "Hotel Booking Websites", detail: "Editorial property showcases with real-time room availability and direct checkout." },
+        { title: "Travel Booking Platforms", detail: "Multi-destination itinerary, package, and activity reservation portals." },
+        { title: "Online Reservation Systems", detail: "Custom availability calendars, rate rules, and instant confirmation workflows." },
+        { title: "Hotel Management Software", detail: "Front-desk dashboards, room status tracking, and multi-property reporting." },
+        { title: "Travel Mobile Applications", detail: "Guest apps for mobile check-in, digital itineraries, and in-stay requests." },
       ],
     },
     aiSolutions: {
@@ -95,24 +58,10 @@ export const flagshipIndustriesB: Record<
       title: "Responsive concierge and booking assistance across channels.",
       intro: "Help guests plan, book, and enjoy their stay without waiting on hold.",
       items: [
-        {
-          title: "AI Concierge Assistants",
-          detail:
-            "Answer amenities, dining, local transport, and policy questions in natural language.",
-        },
-        {
-          title: "Booking Assistants",
-          detail: "Guide travelers to suitable rooms or packages and check real-time availability.",
-        },
-        {
-          title: "Guest Enquiry Agents",
-          detail: "Handle pre-arrival requests, early check-in notes, and transfer coordination.",
-        },
-        {
-          title: "Guest Support Chatbots",
-          detail:
-            "Resolve routine itinerary and booking modification questions with staff escalation.",
-        },
+        { title: "AI Concierge Assistants", detail: "Answer amenities, dining, local transport, and policy questions in natural language." },
+        { title: "Booking Assistants", detail: "Guide travelers to suitable rooms or packages and check real-time availability." },
+        { title: "Guest Enquiry Agents", detail: "Handle pre-arrival requests, early check-in notes, and transfer coordination." },
+        { title: "Guest Support Chatbots", detail: "Resolve routine itinerary and booking modification questions with staff escalation." },
       ],
     },
     platforms: {
@@ -123,29 +72,17 @@ export const flagshipIndustriesB: Record<
         {
           title: "Booking & Reservation Platforms",
           subtitle: "Built for direct conversion.",
-          items: [
-            "Real-Time Room & Package Search",
-            "Dynamic Add-Ons & Upsells",
-            "Secure Payment Checkout",
-          ],
+          items: ["Real-Time Room & Package Search", "Dynamic Add-Ons & Upsells", "Secure Payment Checkout"],
         },
         {
           title: "Guest Management & Automation",
           subtitle: "Timely touchpoints before and during stays.",
-          items: [
-            "Pre-Arrival Guest Communication",
-            "Automated Booking Notifications",
-            "Post-Stay Feedback Follow-Ups",
-          ],
+          items: ["Pre-Arrival Guest Communication", "Automated Booking Notifications", "Post-Stay Feedback Follow-Ups"],
         },
         {
           title: "Hospitality Management Systems",
           subtitle: "Clear operational coordination.",
-          items: [
-            "Reservation & Room Boards",
-            "Housekeeping & Request Queues",
-            "Multi-Property Admin Views",
-          ],
+          items: ["Reservation & Room Boards", "Housekeeping & Request Queues", "Multi-Property Admin Views"],
         },
       ],
     },
@@ -154,24 +91,10 @@ export const flagshipIndustriesB: Record<
       title: "Supporting every hospitality team.",
       intro: "From online discovery to checkout.",
       items: [
-        {
-          fn: "Reservations",
-          detail:
-            "Direct booking engine, availability sync, and automated confirmation emails/WhatsApp.",
-        },
-        {
-          fn: "Front Desk",
-          detail:
-            "Streamlined guest check-in records, special requests, and room assignment views.",
-        },
-        {
-          fn: "Guest Experience",
-          detail: "24/7 AI concierge, local guides, and fast in-stay service requests.",
-        },
-        {
-          fn: "Operations",
-          detail: "Housekeeping coordination, F&B ordering integrations, and occupancy reporting.",
-        },
+        { fn: "Reservations", detail: "Direct booking engine, availability sync, and automated confirmation emails/WhatsApp." },
+        { fn: "Front Desk", detail: "Streamlined guest check-in records, special requests, and room assignment views." },
+        { fn: "Guest Experience", detail: "24/7 AI concierge, local guides, and fast in-stay service requests." },
+        { fn: "Operations", detail: "Housekeeping coordination, F&B ordering integrations, and occupancy reporting." },
       ],
     },
     useCases: {
@@ -219,22 +142,10 @@ export const flagshipIndustriesB: Record<
       title: "Connects with booking engines, payments, and guest messaging.",
       intro: "API-first connectors tailored to your property stack.",
       items: [
-        {
-          name: "Booking Engines & PMS",
-          detail: "Sync availability, rates, and reservations via supported APIs.",
-        },
-        {
-          name: "Payment Systems",
-          detail: "Multi-currency deposits, full checkouts, and refund webhooks.",
-        },
-        {
-          name: "Hospitality CRM",
-          detail: "Track repeat guests, preferences, and corporate/group enquiries.",
-        },
-        {
-          name: "Communication APIs",
-          detail: "WhatsApp Business, SMS, and transactional email notifications.",
-        },
+        { name: "Booking Engines & PMS", detail: "Sync availability, rates, and reservations via supported APIs." },
+        { name: "Payment Systems", detail: "Multi-currency deposits, full checkouts, and refund webhooks." },
+        { name: "Hospitality CRM", detail: "Track repeat guests, preferences, and corporate/group enquiries." },
+        { name: "Communication APIs", detail: "WhatsApp Business, SMS, and transactional email notifications." },
       ],
     },
     security: {
@@ -242,22 +153,10 @@ export const flagshipIndustriesB: Record<
       title: "Protecting guest records and payment interactions.",
       intro: "Structured privacy and security controls across web and mobile.",
       items: [
-        {
-          title: "Payment Security",
-          detail: "Card processing delegated to certified, PCI-DSS compliant gateways.",
-        },
-        {
-          title: "Guest Data Privacy",
-          detail: "Consent-aware messaging and role-scoped access to reservation records.",
-        },
-        {
-          title: "Multi-Property Access",
-          detail: "Separate permissions for property managers, front desk, and corporate admins.",
-        },
-        {
-          title: "Reliable Uptime",
-          detail: "Fast, resilient cloud hosting built for seasonal travel spikes.",
-        },
+        { title: "Payment Security", detail: "Card processing delegated to certified, PCI-DSS compliant gateways." },
+        { title: "Guest Data Privacy", detail: "Consent-aware messaging and role-scoped access to reservation records." },
+        { title: "Multi-Property Access", detail: "Separate permissions for property managers, front desk, and corporate admins." },
+        { title: "Reliable Uptime", detail: "Fast, resilient cloud hosting built for seasonal travel spikes." },
       ],
     },
     process: {
@@ -269,10 +168,7 @@ export const flagshipIndustriesB: Record<
       groups: [
         { category: "Web & Booking", items: ["Next.js", "React", "TypeScript", "Headless CMS"] },
         { category: "Mobile Guest Apps", items: ["React Native", "Flutter"] },
-        {
-          category: "Backend, AI & Cloud",
-          items: ["Node.js", "Python", "PostgreSQL", "WhatsApp API", "AWS"],
-        },
+        { category: "Backend, AI & Cloud", items: ["Node.js", "Python", "PostgreSQL", "WhatsApp API", "AWS"] },
       ],
     },
     faqs: {
@@ -293,15 +189,10 @@ export const flagshipIndustriesB: Record<
       ],
     },
     relatedServices: [
-      {
-        slug: "ai-automation",
-        explanation: "AI concierge assistants, booking bots, and pre-arrival automation.",
-      },
+      { slug: "ai-automation", explanation: "AI concierge assistants, booking bots, and pre-arrival automation." },
       { slug: "websites", explanation: "High-converting hotel and travel booking websites." },
-      {
-        slug: "mobile-apps",
-        explanation: "Guest mobile apps for check-in, itineraries, and in-stay requests.",
-      },
+      { slug: "mobile-apps", explanation: "Guest mobile apps for check-in, itineraries, and in-stay requests." },
+      { slug: "digital-marketing", explanation: "Direct travel search visibility, AEO/GEO, and guest acquisition." },
     ],
     relatedIndustries: ["retail-d2c", "real-estate", "logistics"],
     finalCta: {
@@ -329,18 +220,9 @@ export const flagshipIndustriesB: Record<
       description:
         "We engineer custom logistics platforms, driver apps, and automated tracking workflows that replace manual spreadsheets and phone check-ins.",
       highlights: [
-        {
-          title: "Operational Visibility",
-          detail: "Track vehicles, warehouse inventory, and active shipments in one live view.",
-        },
-        {
-          title: "Streamlined Dispatch",
-          detail: "Assign loads, optimize routes, and capture proof of delivery cleanly.",
-        },
-        {
-          title: "Automated Updates",
-          detail: "Keep shippers and end customers informed without manual status calls.",
-        },
+        { title: "Operational Visibility", detail: "Track vehicles, warehouse inventory, and active shipments in one live view." },
+        { title: "Streamlined Dispatch", detail: "Assign loads, optimize routes, and capture proof of delivery cleanly." },
+        { title: "Automated Updates", detail: "Keep shippers and end customers informed without manual status calls." },
       ],
     },
     challenges: {
@@ -348,27 +230,11 @@ export const flagshipIndustriesB: Record<
       title: "Where disconnected logistics tools slow down fulfilment.",
       intro: "Visibility gaps between warehouse, dispatch, and drivers create costly delays.",
       items: [
-        {
-          title: "Dispatch Friction",
-          detail: "Manual load assignment and route planning across spreadsheets and chat groups.",
-        },
-        {
-          title: "Tracking Gaps",
-          detail: "Customers and ops teams calling drivers repeatedly for live shipment status.",
-        },
-        {
-          title: "Fleet Management",
-          detail:
-            "Vehicle availability, maintenance schedules, and trip logs scattered across tools.",
-        },
-        {
-          title: "Warehouse Coordination",
-          detail: "Inbound/outbound stock counts lagging behind physical warehouse movement.",
-        },
-        {
-          title: "Delivery Visibility",
-          detail: "Missing or delayed proof-of-delivery photos, signatures, and exception alerts.",
-        },
+        { title: "Dispatch Friction", detail: "Manual load assignment and route planning across spreadsheets and chat groups." },
+        { title: "Tracking Gaps", detail: "Customers and ops teams calling drivers repeatedly for live shipment status." },
+        { title: "Fleet Management", detail: "Vehicle availability, maintenance schedules, and trip logs scattered across tools." },
+        { title: "Warehouse Coordination", detail: "Inbound/outbound stock counts lagging behind physical warehouse movement." },
+        { title: "Delivery Visibility", detail: "Missing or delayed proof-of-delivery photos, signatures, and exception alerts." },
       ],
     },
     solutions: {
@@ -376,31 +242,12 @@ export const flagshipIndustriesB: Record<
       title: "Custom software engineered for transport, 3PL, and supply chains.",
       intro: "Unified control towers paired with mobile tools for drivers and warehouse staff.",
       items: [
-        {
-          title: "Fleet Management Software",
-          detail:
-            "Vehicle registries, trip assignments, fuel/maintenance logs, and utilization views.",
-        },
-        {
-          title: "Logistics Management Systems",
-          detail: "End-to-end order, carrier, lane, and freight coordination hubs.",
-        },
-        {
-          title: "Warehouse Management Systems",
-          detail: "Receiving, bin/rack tracking, pick-pack workflows, and stock audits.",
-        },
-        {
-          title: "Shipment Tracking Platforms",
-          detail: "Live milestone portals for operations teams and B2B/B2C consignees.",
-        },
-        {
-          title: "Dispatch Management Software",
-          detail: "Trip scheduling, driver assignment, and exception escalation boards.",
-        },
-        {
-          title: "Delivery Management Applications",
-          detail: "Mobile driver apps for navigation, status updates, and proof of delivery.",
-        },
+        { title: "Fleet Management Software", detail: "Vehicle registries, trip assignments, fuel/maintenance logs, and utilization views." },
+        { title: "Logistics Management Systems", detail: "End-to-end order, carrier, lane, and freight coordination hubs." },
+        { title: "Warehouse Management Systems", detail: "Receiving, bin/rack tracking, pick-pack workflows, and stock audits." },
+        { title: "Shipment Tracking Platforms", detail: "Live milestone portals for operations teams and B2B/B2C consignees." },
+        { title: "Dispatch Management Software", detail: "Trip scheduling, driver assignment, and exception escalation boards." },
+        { title: "Delivery Management Applications", detail: "Mobile driver apps for navigation, status updates, and proof of delivery." },
       ],
     },
     aiSolutions: {
@@ -408,18 +255,9 @@ export const flagshipIndustriesB: Record<
       title: "Automating dispatch coordination, documents, and status updates.",
       intro: "Reduce repetitive back-office coordination across every shipment.",
       items: [
-        {
-          title: "Intelligent Routing Support",
-          detail: "Assist dispatchers with load grouping, priority rules, and delay flagging.",
-        },
-        {
-          title: "Document Workflows",
-          detail: "Parse bills of lading, manifests, and POD documents into structured records.",
-        },
-        {
-          title: "Communication Automation",
-          detail: "Automated WhatsApp/SMS/email shipment alerts and customer enquiry bots.",
-        },
+        { title: "Intelligent Routing Support", detail: "Assist dispatchers with load grouping, priority rules, and delay flagging." },
+        { title: "Document Workflows", detail: "Parse bills of lading, manifests, and POD documents into structured records." },
+        { title: "Communication Automation", detail: "Automated WhatsApp/SMS/email shipment alerts and customer enquiry bots." },
       ],
     },
     platforms: {
@@ -430,29 +268,17 @@ export const flagshipIndustriesB: Record<
         {
           title: "Fleet & Transportation Management",
           subtitle: "Control across vehicles and trips.",
-          items: [
-            "Vehicle & Driver Assignment",
-            "Trip Logs & Route Milestones",
-            "Maintenance & Document Reminders",
-          ],
+          items: ["Vehicle & Driver Assignment", "Trip Logs & Route Milestones", "Maintenance & Document Reminders"],
         },
         {
           title: "Warehouse Management Systems",
           subtitle: "Accurate stock and fulfilment speed.",
-          items: [
-            "Inbound Receiving & Putaway",
-            "Pick, Pack & Manifest Prep",
-            "Real-Time Inventory Sync",
-          ],
+          items: ["Inbound Receiving & Putaway", "Pick, Pack & Manifest Prep", "Real-Time Inventory Sync"],
         },
         {
           title: "Shipment Tracking & Visibility",
           subtitle: "Transparency for ops and customers.",
-          items: [
-            "Live Milestone Timelines",
-            "Digital Proof of Delivery (POD)",
-            "Delay & Exception Alerts",
-          ],
+          items: ["Live Milestone Timelines", "Digital Proof of Delivery (POD)", "Delay & Exception Alerts"],
         },
       ],
     },
@@ -461,19 +287,10 @@ export const flagshipIndustriesB: Record<
       title: "Designed for every role in the supply chain.",
       intro: "Clear, fast interfaces for desk and field teams.",
       items: [
-        {
-          fn: "Fleet",
-          detail: "Vehicle health, driver compliance docs, and trip utilization dashboards.",
-        },
+        { fn: "Fleet", detail: "Vehicle health, driver compliance docs, and trip utilization dashboards." },
         { fn: "Warehouse", detail: "Barcode/QR workflows, stock counts, and dispatch staging." },
-        {
-          fn: "Dispatch",
-          detail: "Load planning, driver assignment, and live route exception monitoring.",
-        },
-        {
-          fn: "Delivery",
-          detail: "Offline-tolerant mobile POD capture and automated customer notifications.",
-        },
+        { fn: "Dispatch", detail: "Load planning, driver assignment, and live route exception monitoring." },
+        { fn: "Delivery", detail: "Offline-tolerant mobile POD capture and automated customer notifications." },
       ],
     },
     useCases: {
@@ -521,22 +338,10 @@ export const flagshipIndustriesB: Record<
       title: "Connects with maps, tracking APIs, and ERP systems.",
       intro: "Keep dispatch, inventory, and customer alerts synchronized.",
       items: [
-        {
-          name: "Maps & Routing APIs",
-          detail: "Geocoding, distance matrices, and live route visualization.",
-        },
-        {
-          name: "Tracking & Telematics APIs",
-          detail: "GPS device feeds, courier webhooks, and milestone updates.",
-        },
-        {
-          name: "ERP & Inventory Systems",
-          detail: "Sync orders, SKUs, and invoices with existing back-office systems.",
-        },
-        {
-          name: "Communication Systems",
-          detail: "Automated SMS, WhatsApp, and email alerts for shippers and recipients.",
-        },
+        { name: "Maps & Routing APIs", detail: "Geocoding, distance matrices, and live route visualization." },
+        { name: "Tracking & Telematics APIs", detail: "GPS device feeds, courier webhooks, and milestone updates." },
+        { name: "ERP & Inventory Systems", detail: "Sync orders, SKUs, and invoices with existing back-office systems." },
+        { name: "Communication Systems", detail: "Automated SMS, WhatsApp, and email alerts for shippers and recipients." },
       ],
     },
     security: {
@@ -544,22 +349,10 @@ export const flagshipIndustriesB: Record<
       title: "Dependable access controls for multi-partner logistics networks.",
       intro: "Separate permissions for shippers, dispatchers, drivers, and warehouse staff.",
       items: [
-        {
-          title: "Role-Based Access",
-          detail: "Scoped views for internal dispatchers, drivers, and external B2B clients.",
-        },
-        {
-          title: "Reliable Sync & Queues",
-          detail: "Retry-safe webhooks and offline-tolerant mobile state handling.",
-        },
-        {
-          title: "Audit Logging",
-          detail: "Timestamped records for handoffs, POD uploads, and inventory edits.",
-        },
-        {
-          title: "Scalable Cloud Backend",
-          detail: "Architected to handle high daily shipment and event volumes.",
-        },
+        { title: "Role-Based Access", detail: "Scoped views for internal dispatchers, drivers, and external B2B clients." },
+        { title: "Reliable Sync & Queues", detail: "Retry-safe webhooks and offline-tolerant mobile state handling." },
+        { title: "Audit Logging", detail: "Timestamped records for handoffs, POD uploads, and inventory edits." },
+        { title: "Scalable Cloud Backend", detail: "Architected to handle high daily shipment and event volumes." },
       ],
     },
     process: {
@@ -569,18 +362,9 @@ export const flagshipIndustriesB: Record<
     technology: {
       title: "Logistics Technology & Infrastructure",
       groups: [
-        {
-          category: "Ops Portals & Dashboards",
-          items: ["Next.js", "React", "TypeScript", "Maps APIs"],
-        },
-        {
-          category: "Driver & Warehouse Apps",
-          items: ["React Native", "Flutter", "Offline Storage"],
-        },
-        {
-          category: "Backend, Queues & Cloud",
-          items: ["Node.js", "Python", "PostgreSQL", "Redis", "AWS"],
-        },
+        { category: "Ops Portals & Dashboards", items: ["Next.js", "React", "TypeScript", "Maps APIs"] },
+        { category: "Driver & Warehouse Apps", items: ["React Native", "Flutter", "Offline Storage"] },
+        { category: "Backend, Queues & Cloud", items: ["Node.js", "Python", "PostgreSQL", "Redis", "AWS"] },
       ],
     },
     faqs: {
@@ -601,18 +385,10 @@ export const flagshipIndustriesB: Record<
       ],
     },
     relatedServices: [
-      {
-        slug: "ai-automation",
-        explanation: "Automated shipment notifications, document parsing, and status assistants.",
-      },
-      {
-        slug: "websites",
-        explanation: "B2B logistics portals, quote request flows, and tracking pages.",
-      },
-      {
-        slug: "mobile-apps",
-        explanation: "Fleet, driver delivery, and warehouse mobile applications.",
-      },
+      { slug: "ai-automation", explanation: "Automated shipment notifications, document parsing, and status assistants." },
+      { slug: "websites", explanation: "B2B logistics portals, quote request flows, and tracking pages." },
+      { slug: "mobile-apps", explanation: "Fleet, driver delivery, and warehouse mobile applications." },
+      { slug: "digital-marketing", explanation: "Logistics B2B search visibility and lead generation." },
     ],
     relatedIndustries: ["retail-d2c", "hospitality", "real-estate"],
     finalCta: {
@@ -640,18 +416,9 @@ export const flagshipIndustriesB: Record<
       description:
         "We engineer high-converting retail storefronts, custom commerce apps, and automated post-purchase workflows that connect storefront, inventory, and support.",
       highlights: [
-        {
-          title: "Conversion-First Storefronts",
-          detail: "Sub-second mobile browsing across Shopify, WooCommerce, or headless Next.js.",
-        },
-        {
-          title: "Connected Operations",
-          detail: "Synchronize orders, multi-warehouse stock, shipping, and CRM.",
-        },
-        {
-          title: "AI Commerce Support",
-          detail: "Guide shoppers to the right SKU and resolve order/return enquiries instantly.",
-        },
+        { title: "Conversion-First Storefronts", detail: "Sub-second mobile browsing across Shopify, WooCommerce, or headless Next.js." },
+        { title: "Connected Operations", detail: "Synchronize orders, multi-warehouse stock, shipping, and CRM." },
+        { title: "AI Commerce Support", detail: "Guide shoppers to the right SKU and resolve order/return enquiries instantly." },
       ],
     },
     challenges: {
@@ -659,28 +426,11 @@ export const flagshipIndustriesB: Record<
       title: "Operational bottlenecks holding back D2C and retail growth.",
       intro: "Traffic is expensive when slow pages and disconnected ops leak conversions.",
       items: [
-        {
-          title: "Order & Fulfilment Friction",
-          detail: "Manual order routing and delayed shipping updates frustrating buyers.",
-        },
-        {
-          title: "Inventory Sync Gaps",
-          detail: "Stockouts and overselling across online stores, marketplaces, and warehouses.",
-        },
-        {
-          title: "Customer Support Load",
-          detail: "High ticket volume for order status, sizing questions, and return requests.",
-        },
-        {
-          title: "Customer Retention",
-          detail:
-            "One-time buyers churning without personalized loyalty or post-purchase journeys.",
-        },
-        {
-          title: "Disconnected Commerce Ops",
-          detail:
-            "Storefront, ERP, courier, and marketing tools operating without unified customer context.",
-        },
+        { title: "Order & Fulfilment Friction", detail: "Manual order routing and delayed shipping updates frustrating buyers." },
+        { title: "Inventory Sync Gaps", detail: "Stockouts and overselling across online stores, marketplaces, and warehouses." },
+        { title: "Customer Support Load", detail: "High ticket volume for order status, sizing questions, and return requests." },
+        { title: "Customer Retention", detail: "One-time buyers churning without personalized loyalty or post-purchase journeys." },
+        { title: "Disconnected Commerce Ops", detail: "Storefront, ERP, courier, and marketing tools operating without unified customer context." },
       ],
     },
     solutions: {
@@ -688,32 +438,12 @@ export const flagshipIndustriesB: Record<
       title: "Commerce platforms tailored to your catalog and growth stage.",
       intro: "From agile Shopify stores to custom headless and marketplace architectures.",
       items: [
-        {
-          title: "Shopify Development",
-          detail:
-            "Custom themes, Shopify Plus storefronts, and tailored checkout/app integrations.",
-        },
-        {
-          title: "WooCommerce Development",
-          detail: "Flexible WordPress commerce builds with custom catalog and pricing rules.",
-        },
-        {
-          title: "Custom E-commerce Platforms",
-          detail: "Bespoke commerce backends and portals engineered for unique business models.",
-        },
-        {
-          title: "Headless Commerce",
-          detail:
-            "Next.js storefronts paired with Shopify or headless commerce APIs for maximum speed.",
-        },
-        {
-          title: "Multi-Vendor Marketplaces",
-          detail: "Vendor onboarding, split catalogs, commissions, and unified customer checkout.",
-        },
-        {
-          title: "Quick Commerce Platforms",
-          detail: "Hyperlocal inventory, zone-based delivery slots, and fast mobile ordering.",
-        },
+        { title: "Shopify Development", detail: "Custom themes, Shopify Plus storefronts, and tailored checkout/app integrations." },
+        { title: "WooCommerce Development", detail: "Flexible WordPress commerce builds with custom catalog and pricing rules." },
+        { title: "Custom E-commerce Platforms", detail: "Bespoke commerce backends and portals engineered for unique business models." },
+        { title: "Headless Commerce", detail: "Next.js storefronts paired with Shopify or headless commerce APIs for maximum speed." },
+        { title: "Multi-Vendor Marketplaces", detail: "Vendor onboarding, split catalogs, commissions, and unified customer checkout." },
+        { title: "Quick Commerce Platforms", detail: "Hyperlocal inventory, zone-based delivery slots, and fast mobile ordering." },
       ],
     },
     aiSolutions: {
@@ -721,19 +451,9 @@ export const flagshipIndustriesB: Record<
       title: "Turn browsing questions into orders and resolve support automatically.",
       intro: "Grounded in your live product catalog, policies, and order APIs.",
       items: [
-        {
-          title: "AI Shopping Assistants",
-          detail:
-            "Help shoppers compare products, check sizing/specs, and find gift or bundle matches.",
-        },
-        {
-          title: "AI Customer Support",
-          detail: "Resolve WISMO ('where is my order?'), exchange, and policy questions 24/7.",
-        },
-        {
-          title: "Product Discovery Assistants",
-          detail: "Conversational search and guided filters across large SKU catalogs.",
-        },
+        { title: "AI Shopping Assistants", detail: "Help shoppers compare products, check sizing/specs, and find gift or bundle matches." },
+        { title: "AI Customer Support", detail: "Resolve WISMO ('where is my order?'), exchange, and policy questions 24/7." },
+        { title: "Product Discovery Assistants", detail: "Conversational search and guided filters across large SKU catalogs." },
       ],
     },
     platforms: {
@@ -744,29 +464,17 @@ export const flagshipIndustriesB: Record<
         {
           title: "E-commerce Website & Store Development",
           subtitle: "Fast, mobile-first shopping journeys.",
-          items: [
-            "Mobile-First Product & Collection Pages",
-            "Streamlined Cart & Checkout",
-            "Core Web Vitals Optimization",
-          ],
+          items: ["Mobile-First Product & Collection Pages", "Streamlined Cart & Checkout", "Core Web Vitals Optimization"],
         },
         {
           title: "Order & Inventory Management",
           subtitle: "Reliable post-checkout execution.",
-          items: [
-            "Automated Order Routing",
-            "Multi-Channel Stock Sync",
-            "Shipping & Return Workflows",
-          ],
+          items: ["Automated Order Routing", "Multi-Channel Stock Sync", "Shipping & Return Workflows"],
         },
         {
           title: "Customer Experience & Loyalty",
           subtitle: "Driving repeat purchase.",
-          items: [
-            "Personalized Recommendations",
-            "Loyalty & Rewards Programs",
-            "Post-Purchase Engagement",
-          ],
+          items: ["Personalized Recommendations", "Loyalty & Rewards Programs", "Post-Purchase Engagement"],
         },
       ],
     },
@@ -775,22 +483,10 @@ export const flagshipIndustriesB: Record<
       title: "Aligned across storefront, ops, and retention.",
       intro: "Clear tooling for every commerce team.",
       items: [
-        {
-          fn: "Storefront",
-          detail: "Fast browsing, rich merchandising, and friction-free mobile checkout.",
-        },
-        {
-          fn: "Sales",
-          detail: "Guided product discovery, bundles, upsells, and abandoned-cart recovery.",
-        },
-        {
-          fn: "Operations",
-          detail: "Inventory sync, courier API integrations, and automated order status updates.",
-        },
-        {
-          fn: "Customer Service",
-          detail: "AI order lookup and policy-grounded return/exchange automation.",
-        },
+        { fn: "Storefront", detail: "Fast browsing, rich merchandising, and friction-free mobile checkout." },
+        { fn: "Sales", detail: "Guided product discovery, bundles, upsells, and abandoned-cart recovery." },
+        { fn: "Operations", detail: "Inventory sync, courier API integrations, and automated order status updates." },
+        { fn: "Customer Service", detail: "AI order lookup and policy-grounded return/exchange automation." },
       ],
     },
     useCases: {
@@ -838,22 +534,10 @@ export const flagshipIndustriesB: Record<
       title: "Connected with payments, shipping, ERP, and marketing tools.",
       intro: "Keep your entire commerce stack synchronized.",
       items: [
-        {
-          name: "Payment Gateways",
-          detail: "Stripe, Razorpay, UPI, wallets, and COD verification workflows.",
-        },
-        {
-          name: "Shipping & 3PL",
-          detail: "Courier rate lookup, label generation, and tracking webhooks.",
-        },
-        {
-          name: "CRM & Loyalty",
-          detail: "Unified customer profiles, order history, and reward balances.",
-        },
-        {
-          name: "ERP & Marketing APIs",
-          detail: "Inventory/accounting sync plus Meta/Google catalog feeds and GA4.",
-        },
+        { name: "Payment Gateways", detail: "Stripe, Razorpay, UPI, wallets, and COD verification workflows." },
+        { name: "Shipping & 3PL", detail: "Courier rate lookup, label generation, and tracking webhooks." },
+        { name: "CRM & Loyalty", detail: "Unified customer profiles, order history, and reward balances." },
+        { name: "ERP & Marketing APIs", detail: "Inventory/accounting sync plus Meta/Google catalog feeds and GA4." },
       ],
     },
     security: {
@@ -861,22 +545,10 @@ export const flagshipIndustriesB: Record<
       title: "Dependable commerce uptime and payment safety.",
       intro: "Built to stay fast and secure during sales and seasonal peaks.",
       items: [
-        {
-          title: "Certified Payment Flows",
-          detail: "Checkout tokenization handled via PCI-DSS compliant gateways.",
-        },
-        {
-          title: "Peak-Traffic Readiness",
-          detail: "Edge caching and scalable serverless/cloud architectures.",
-        },
-        {
-          title: "Customer Data Privacy",
-          detail: "Consent-based marketing preferences and secure account sessions.",
-        },
-        {
-          title: "Webhook Reliability",
-          detail: "Idempotent order and payment webhook processing to prevent duplicates.",
-        },
+        { title: "Certified Payment Flows", detail: "Checkout tokenization handled via PCI-DSS compliant gateways." },
+        { title: "Peak-Traffic Readiness", detail: "Edge caching and scalable serverless/cloud architectures." },
+        { title: "Customer Data Privacy", detail: "Consent-based marketing preferences and secure account sessions." },
+        { title: "Webhook Reliability", detail: "Idempotent order and payment webhook processing to prevent duplicates." },
       ],
     },
     process: {
@@ -886,15 +558,9 @@ export const flagshipIndustriesB: Record<
     technology: {
       title: "Commerce Technology & Infrastructure",
       groups: [
-        {
-          category: "Storefronts",
-          items: ["Shopify", "WooCommerce", "Next.js", "React", "Tailwind CSS"],
-        },
+        { category: "Storefronts", items: ["Shopify", "WooCommerce", "Next.js", "React", "Tailwind CSS"] },
         { category: "Mobile Commerce", items: ["React Native", "Flutter"] },
-        {
-          category: "Backend, AI & Ops",
-          items: ["Node.js", "Python", "PostgreSQL", "WhatsApp API", "RAG Search"],
-        },
+        { category: "Backend, AI & Ops", items: ["Node.js", "Python", "PostgreSQL", "WhatsApp API", "RAG Search"] },
       ],
     },
     faqs: {
@@ -915,18 +581,10 @@ export const flagshipIndustriesB: Record<
       ],
     },
     relatedServices: [
-      {
-        slug: "ai-automation",
-        explanation: "AI shopping assistants, order lookup bots, and support automation.",
-      },
-      {
-        slug: "websites",
-        explanation: "Shopify, WooCommerce, and high-speed headless commerce storefronts.",
-      },
-      {
-        slug: "mobile-apps",
-        explanation: "Mobile shopping apps, loyalty experiences, and quick-commerce tools.",
-      },
+      { slug: "ai-automation", explanation: "AI shopping assistants, order lookup bots, and support automation." },
+      { slug: "websites", explanation: "Shopify, WooCommerce, and high-speed headless commerce storefronts." },
+      { slug: "mobile-apps", explanation: "Mobile shopping apps, loyalty experiences, and quick-commerce tools." },
+      { slug: "digital-marketing", explanation: "E-commerce SEO, Meta/Google performance ads, and retention CRO." },
     ],
     relatedIndustries: ["logistics", "hospitality", "fintech"],
     finalCta: {
@@ -954,18 +612,9 @@ export const flagshipIndustriesB: Record<
       description:
         "We build bespoke legal practice tools, client portals, and administrative AI assistants that reduce manual paperwork and keep matters organized.",
       highlights: [
-        {
-          title: "Streamlined Intake",
-          detail: "Capture enquiries, conflict-check details, and consultation bookings cleanly.",
-        },
-        {
-          title: "Organized Documentation",
-          detail: "Centralized, permission-scoped document repositories for every matter.",
-        },
-        {
-          title: "Transparent Client Portals",
-          detail: "Give clients clear milestone visibility and secure document upload channels.",
-        },
+        { title: "Streamlined Intake", detail: "Capture enquiries, conflict-check details, and consultation bookings cleanly." },
+        { title: "Organized Documentation", detail: "Centralized, permission-scoped document repositories for every matter." },
+        { title: "Transparent Client Portals", detail: "Give clients clear milestone visibility and secure document upload channels." },
       ],
     },
     challenges: {
@@ -973,24 +622,10 @@ export const flagshipIndustriesB: Record<
       title: "Administrative friction that slows down legal professionals.",
       intro: "Disorganized files and manual status updates consume billable focus.",
       items: [
-        {
-          title: "Document Management",
-          detail:
-            "Contracts, filings, and client attachments scattered across email threads and folders.",
-        },
-        {
-          title: "Case Tracking",
-          detail:
-            "Matter deadlines, tasks, and stage progress tracked manually across spreadsheets.",
-        },
-        {
-          title: "Client Communication",
-          detail: "Repeated status emails and scheduling back-and-forth with clients.",
-        },
-        {
-          title: "Administrative Workflows",
-          detail: "Repetitive intake triage, engagement checklist assembly, and document tagging.",
-        },
+        { title: "Document Management", detail: "Contracts, filings, and client attachments scattered across email threads and folders." },
+        { title: "Case Tracking", detail: "Matter deadlines, tasks, and stage progress tracked manually across spreadsheets." },
+        { title: "Client Communication", detail: "Repeated status emails and scheduling back-and-forth with clients." },
+        { title: "Administrative Workflows", detail: "Repetitive intake triage, engagement checklist assembly, and document tagging." },
       ],
     },
     solutions: {
@@ -998,27 +633,11 @@ export const flagshipIndustriesB: Record<
       title: "Purpose-built software for law firms and legal operations teams.",
       intro: "Clean, confidential systems designed around matter lifecycles.",
       items: [
-        {
-          title: "Legal Case Management Software",
-          detail: "Structured matter timelines, task checklists, deadlines, and team assignments.",
-        },
-        {
-          title: "Legal CRM Development",
-          detail:
-            "Track prospective client enquiries, referral sources, and consultation outcomes.",
-        },
-        {
-          title: "Document Management Systems",
-          detail: "Versioned, indexed matter folders with granular access permissions.",
-        },
-        {
-          title: "Legal Practice Management Systems",
-          detail: "Unified staff workloads, matter status boards, and operational reporting.",
-        },
-        {
-          title: "Legal Client Portals",
-          detail: "Branded self-service portals for document sharing, updates, and scheduling.",
-        },
+        { title: "Legal Case Management Software", detail: "Structured matter timelines, task checklists, deadlines, and team assignments." },
+        { title: "Legal CRM Development", detail: "Track prospective client enquiries, referral sources, and consultation outcomes." },
+        { title: "Document Management Systems", detail: "Versioned, indexed matter folders with granular access permissions." },
+        { title: "Legal Practice Management Systems", detail: "Unified staff workloads, matter status boards, and operational reporting." },
+        { title: "Legal Client Portals", detail: "Branded self-service portals for document sharing, updates, and scheduling." },
       ],
     },
     aiSolutions: {
@@ -1028,20 +647,9 @@ export const flagshipIndustriesB: Record<
       guardrailNote:
         "AI systems are positioned strictly as administrative and operational assistants for legal professionals — never as a replacement for qualified legal advice, legal judgment, or formal legal decision-making.",
       items: [
-        {
-          title: "Document Classification",
-          detail:
-            "Automatically categorize and tag incoming client uploads by document type and matter.",
-        },
-        {
-          title: "Client Intake Assistants",
-          detail:
-            "Collect structured enquiry context, matter category, and consultation availability.",
-        },
-        {
-          title: "Administrative Automation",
-          detail: "Generate internal intake summaries, task checklists, and scheduling reminders.",
-        },
+        { title: "Document Classification", detail: "Automatically categorize and tag incoming client uploads by document type and matter." },
+        { title: "Client Intake Assistants", detail: "Collect structured enquiry context, matter category, and consultation availability." },
+        { title: "Administrative Automation", detail: "Generate internal intake summaries, task checklists, and scheduling reminders." },
       ],
     },
     platforms: {
@@ -1052,29 +660,17 @@ export const flagshipIndustriesB: Record<
         {
           title: "Legal Case & Matter Management",
           subtitle: "Every matter milestone in one view.",
-          items: [
-            "Matter & Deadline Tracking",
-            "Task & Assignment Checklists",
-            "Internal Activity History",
-          ],
+          items: ["Matter & Deadline Tracking", "Task & Assignment Checklists", "Internal Activity History"],
         },
         {
           title: "Document Intelligence & Management",
           subtitle: "Structured, searchable repositories.",
-          items: [
-            "Matter-Scoped Document Folders",
-            "Automated Tagging & Classification",
-            "Version & Upload Logs",
-          ],
+          items: ["Matter-Scoped Document Folders", "Automated Tagging & Classification", "Version & Upload Logs"],
         },
         {
           title: "Client Portals & Communication",
           subtitle: "Professional, transparent client experience.",
-          items: [
-            "Secure Client Document Uploads",
-            "Matter Status Milestones",
-            "Integrated Consultation Booking",
-          ],
+          items: ["Secure Client Document Uploads", "Matter Status Milestones", "Integrated Consultation Booking"],
         },
       ],
     },
@@ -1083,23 +679,10 @@ export const flagshipIndustriesB: Record<
       title: "Supporting every stage of legal operations.",
       intro: "Clear tooling for partners, associates, and administrative staff.",
       items: [
-        {
-          fn: "Case Intake",
-          detail:
-            "Guided enquiry capture, conflict-check prep, and automated consultation scheduling.",
-        },
-        {
-          fn: "Documentation",
-          detail: "Structured matter folders, classification workflows, and permission controls.",
-        },
-        {
-          fn: "Administration",
-          detail: "Task templates, deadline reminders, and reduced manual status coordination.",
-        },
-        {
-          fn: "Client Service",
-          detail: "Self-service client portals and timely milestone notifications.",
-        },
+        { fn: "Case Intake", detail: "Guided enquiry capture, conflict-check prep, and automated consultation scheduling." },
+        { fn: "Documentation", detail: "Structured matter folders, classification workflows, and permission controls." },
+        { fn: "Administration", detail: "Task templates, deadline reminders, and reduced manual status coordination." },
+        { fn: "Client Service", detail: "Self-service client portals and timely milestone notifications." },
       ],
     },
     useCases: {
@@ -1147,22 +730,10 @@ export const flagshipIndustriesB: Record<
       title: "Connected with document storage, CRMs, and calendars.",
       intro: "Built to work cleanly alongside existing firm tools.",
       items: [
-        {
-          name: "Document Management",
-          detail: "Connect cloud document repositories and e-signature workflows.",
-        },
-        {
-          name: "Legal CRM",
-          detail: "Two-way sync for prospective enquiries, referrals, and client records.",
-        },
-        {
-          name: "Communication Tools",
-          detail: "Email, calendar scheduling, and client portal notifications.",
-        },
-        {
-          name: "Accounting & Billing APIs",
-          detail: "Time-entry and invoice status connectors where supported.",
-        },
+        { name: "Document Management", detail: "Connect cloud document repositories and e-signature workflows." },
+        { name: "Legal CRM", detail: "Two-way sync for prospective enquiries, referrals, and client records." },
+        { name: "Communication Tools", detail: "Email, calendar scheduling, and client portal notifications." },
+        { name: "Accounting & Billing APIs", detail: "Time-entry and invoice status connectors where supported." },
       ],
     },
     security: {
@@ -1170,22 +741,10 @@ export const flagshipIndustriesB: Record<
       title: "Strict access discipline for sensitive legal records.",
       intro: "Confidentiality and least-privilege access are foundational to every legal build.",
       items: [
-        {
-          title: "Access Controls",
-          detail: "Authenticated portal access with strict matter-level authorization.",
-        },
-        {
-          title: "Document Permissions",
-          detail: "Granular read/upload permissions per role, partner, staff, and client.",
-        },
-        {
-          title: "Data Protection",
-          detail: "Encrypted transit (TLS) and encrypted storage configurations.",
-        },
-        {
-          title: "Audit Visibility",
-          detail: "Activity logs tracking document uploads, views, and status changes.",
-        },
+        { title: "Access Controls", detail: "Authenticated portal access with strict matter-level authorization." },
+        { title: "Document Permissions", detail: "Granular read/upload permissions per role, partner, staff, and client." },
+        { title: "Data Protection", detail: "Encrypted transit (TLS) and encrypted storage configurations." },
+        { title: "Audit Visibility", detail: "Activity logs tracking document uploads, views, and status changes." },
       ],
     },
     process: {
@@ -1197,10 +756,7 @@ export const flagshipIndustriesB: Record<
       groups: [
         { category: "Portals & Web", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
         { category: "Mobile & Notifications", items: ["React Native", "Email & Calendar APIs"] },
-        {
-          category: "Backend, AI & Cloud",
-          items: ["Node.js", "Python", "PostgreSQL", "AWS", "Document AI"],
-        },
+        { category: "Backend, AI & Cloud", items: ["Node.js", "Python", "PostgreSQL", "AWS", "Document AI"] },
       ],
     },
     faqs: {
@@ -1221,15 +777,10 @@ export const flagshipIndustriesB: Record<
       ],
     },
     relatedServices: [
-      {
-        slug: "ai-automation",
-        explanation: "Administrative document classification and client intake workflows.",
-      },
+      { slug: "ai-automation", explanation: "Administrative document classification and client intake workflows." },
       { slug: "websites", explanation: "Credible law firm websites and secure client portals." },
-      {
-        slug: "mobile-apps",
-        explanation: "Legal case management applications and client companions.",
-      },
+      { slug: "mobile-apps", explanation: "Legal case management applications and client companions." },
+      { slug: "digital-marketing", explanation: "Legal practice visibility and compliant search marketing." },
     ],
     relatedIndustries: ["fintech", "real-estate", "healthcare"],
     finalCta: {

@@ -69,7 +69,7 @@ export function PostList({ posts }: { posts: Post[] }) {
             </Link>
             <div className="md:col-span-9">
               <PostMeta post={post} className="mb-3" />
-              <h2 className="text-2xl leading-snug font-medium md:text-3xl">
+              <h2 className="text-xl leading-snug md:text-[1.375rem]">
                 <Link
                   href={`/blog/${post.slug}`}
                   className="transition-colors group-hover:text-accent-text"

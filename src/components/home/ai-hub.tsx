@@ -34,7 +34,7 @@ function NodeCard({ node, done, index = 0 }: { node: Node; done?: boolean; index
       <span
         className={cn(
           "grid size-10 shrink-0 place-items-center rounded-xl",
-          done ? "bg-brand-gradient text-white" : "bg-signal-soft text-[var(--signal-strong)]",
+          done ? "bg-[#0F6B52] text-white" : "bg-signal-soft text-[#0F6B52]",
         )}
       >
         <Icon aria-hidden className="size-5" strokeWidth={2.2} />
@@ -47,7 +47,9 @@ function NodeCard({ node, done, index = 0 }: { node: Node; done?: boolean; index
         className={cn(
           "hidden rounded-full px-2 py-0.5 text-[0.68rem] font-bold sm:inline",
           done && "tag-pop",
-          done ? "bg-[#e6f6ee] text-[#11663f]" : "bg-[#fff1dc] text-[#8a4b00]",
+          done
+            ? "bg-[#E6F1EA] text-[#0B5440]"
+            : "border border-[#D9B45A]/50 bg-[#FAF8F2] text-[#7A5D17]",
         )}
       >
         {node.tag}
@@ -60,20 +62,20 @@ function NodeCard({ node, done, index = 0 }: { node: Node; done?: boolean; index
 function AiCore() {
   return (
     <div className="relative mx-auto grid aspect-square w-48 place-items-center sm:w-56 lg:w-full lg:max-w-[17rem]">
-      <div className="absolute inset-0 rounded-full border border-[var(--tint-3)]" />
-      <div className="spin-slow absolute inset-[12%] rounded-full border border-dashed border-[var(--lilac)]" />
-      <div className="spin-slower absolute inset-[-6%] rounded-full border border-dotted border-[var(--lilac-2)]" />
-      <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgb(var(--glow)/0.4),transparent_65%)] blur-xl" />
+      <div className="absolute inset-0 rounded-full border border-[#D3E6DB]" />
+      <div className="spin-slow absolute inset-[12%] rounded-full border border-dashed border-[#A9CDB9]" />
+      <div className="spin-slower absolute inset-[-6%] rounded-full border border-dotted border-[#C2DCCD]" />
+      <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgb(15_107_82/0.3),transparent_65%)] blur-xl" />
       <div className="spin-slow absolute inset-0">
-        <span className="absolute top-[3%] left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-[var(--g1)] shadow-[0_0_12px_var(--g1)]" />
-        <span className="absolute right-[9%] bottom-[18%] size-2 rounded-full bg-[var(--g3)] shadow-[0_0_12px_var(--g3)]" />
+        <span className="absolute top-[3%] left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-[#0F6B52] shadow-[0_0_12px_#0F6B52]" />
+        <span className="absolute right-[9%] bottom-[18%] size-2 rounded-full bg-[#D4A537] shadow-[0_0_12px_#D4A537]" />
       </div>
       <div className="spin-slower absolute inset-[12%]">
-        <span className="absolute bottom-[2%] left-[22%] size-2 rounded-full bg-[var(--g2)] shadow-[0_0_10px_var(--g2)]" />
+        <span className="absolute bottom-[2%] left-[22%] size-2 rounded-full bg-[#8FE0BF] shadow-[0_0_10px_#8FE0BF]" />
       </div>
-      <div className="float-slow relative grid size-[52%] place-items-center rounded-[1.6rem] bg-[linear-gradient(145deg,var(--core-1),var(--ink)_55%,var(--core-2))] shadow-[0_0_0_2px_rgb(var(--glow-l)/0.7),0_0_44px_8px_rgb(var(--glow)/0.55),inset_0_0_26px_rgb(var(--glow)/0.5)]">
-        <div className="absolute inset-0 rounded-[1.6rem] [background-image:radial-gradient(rgb(255_255_255/0.25)_1px,transparent_1px)] [background-size:12px_12px] opacity-40" />
-        <span className="relative font-display text-5xl leading-none font-extrabold tracking-[-0.06em] text-white italic [text-shadow:0_0_20px_rgb(var(--glow-l)/0.9),0_0_50px_rgb(var(--glow)/0.7)] sm:text-6xl">
+      <div className="float-slow relative grid size-[52%] place-items-center rounded-[1.6rem] bg-[linear-gradient(145deg,#0F3329,#0A2620_55%,#0B4A3A)] shadow-[0_0_0_2px_rgb(143_224_191/0.45),0_0_44px_8px_rgb(15_107_82/0.45),inset_0_0_26px_rgb(15_107_82/0.45)]">
+        <div className="absolute inset-0 rounded-[1.6rem] [background-image:radial-gradient(rgb(255_255_255/0.22)_1px,transparent_1px)] [background-size:12px_12px] opacity-40" />
+        <span className="relative font-display text-5xl leading-none font-extrabold tracking-[-0.06em] text-white italic [text-shadow:0_0_20px_rgb(143_224_191/0.7),0_0_50px_rgb(15_107_82/0.7)] sm:text-6xl">
           AI
         </span>
       </div>
@@ -93,9 +95,9 @@ function Connectors() {
     >
       <defs>
         <linearGradient id="hub-line" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" style={{ stopColor: "var(--g1)" }} />
-          <stop offset="50%" style={{ stopColor: "var(--g2)" }} />
-          <stop offset="100%" style={{ stopColor: "var(--g3)" }} />
+          <stop offset="0%" stopColor="#0B4A3A" />
+          <stop offset="50%" stopColor="#0F6B52" />
+          <stop offset="100%" stopColor="#D4A537" />
         </linearGradient>
       </defs>
       {ys.map((y, idx) => (
@@ -121,22 +123,22 @@ function Connectors() {
             d={`M31 ${y} C 37 ${y}, 37 50, 41 50`}
             pathLength={100}
             fill="none"
-            stroke="currentColor"
+            stroke="#0F6B52"
             strokeWidth="4"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            className="packet text-[var(--g2)]"
+            className="packet"
             style={{ "--i": idx } as React.CSSProperties}
           />
           <path
             d={`M59 50 C 63 50, 63 ${y}, 69 ${y}`}
             pathLength={100}
             fill="none"
-            stroke="currentColor"
+            stroke="#D4A537"
             strokeWidth="4"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            className="packet text-[var(--g3)]"
+            className="packet"
             style={{ "--i": idx + 1.5 } as React.CSSProperties}
           />
         </g>
@@ -152,7 +154,7 @@ export function AiHub({ className }: { className?: string }) {
       role="img"
       aria-label="Illustration: emails, invoices and leads flow into an AI agent, which answers, syncs and books meetings automatically."
       className={cn(
-        "hub-panel relative rounded-[2rem] border border-white/80 bg-white/40 p-4 shadow-[0_40px_90px_-50px_rgb(var(--shade)/0.6)] backdrop-blur-sm sm:p-6 lg:p-8",
+        "relative rounded-[2rem] border border-[#E7E2D4] bg-white/75 p-4 shadow-[0_40px_90px_-50px_rgb(10_38_32/0.22)] backdrop-blur-sm sm:p-6 lg:p-8",
         className,
       )}
     >
@@ -174,8 +176,8 @@ export function AiHub({ className }: { className?: string }) {
         <div>
           <p className="mb-3 flex items-center gap-2 text-xs font-bold tracking-wider text-muted-foreground uppercase">
             <span className="relative flex size-2">
-              <span className="ping-soft absolute inline-flex size-full rounded-full bg-[#22c55e]" />
-              <span className="relative inline-flex size-2 rounded-full bg-[#16a34a]" />
+              <span className="ping-soft absolute inline-flex size-full rounded-full bg-[#0F6B52]" />
+              <span className="relative inline-flex size-2 rounded-full bg-[#0F6B52]" />
             </span>
             Handled by your agent
           </p>

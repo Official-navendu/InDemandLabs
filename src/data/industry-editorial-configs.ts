@@ -95,8 +95,7 @@ export const industryEditorialConfigs: Record<IndustrySlug, IndustryEditorialCon
         userPrompt: "I need to move my Thursday outpatient check-in to Friday morning.",
         assistantReply:
           "I can help with that. Available Friday morning slots with Dr. Patel's clinic are 9:30 AM and 11:00 AM. Which time works best?",
-        systemAction:
-          "Syncs slot availability with clinic scheduling calendar and queues confirmation.",
+        systemAction: "Syncs slot availability with clinic scheduling calendar and queues confirmation.",
       },
       {
         id: "prep",
@@ -112,8 +111,7 @@ export const industryEditorialConfigs: Record<IndustrySlug, IndustryEditorialCon
         userPrompt: "I have a question about changing my prescribed dosage.",
         assistantReply:
           "Medication and clinical questions must be reviewed by your care team. I am routing your request to the clinic nursing desk for direct follow-up.",
-        systemAction:
-          "Flags non-diagnostic boundary and creates high-priority staff callback ticket.",
+        systemAction: "Flags non-diagnostic boundary and creates high-priority staff callback ticket.",
       },
     ],
     bandEyebrow: "CLINICAL ECOSYSTEM ARCHITECTURE",
@@ -193,8 +191,7 @@ export const industryEditorialConfigs: Record<IndustrySlug, IndustryEditorialCon
       {
         id: "concept",
         label: "Concept Review",
-        userPrompt:
-          "Can you summarize the key difference between supervised and unsupervised clustering from Week 3?",
+        userPrompt: "Can you summarize the key difference between supervised and unsupervised clustering from Week 3?",
         assistantReply:
           "In Week 3 Module 2, supervised classification relies on labeled training outcomes, whereas clustering groups unlabeled records by similarity.",
         systemAction: "Cites approved syllabus section and links directly to lecture notes.",
