@@ -1,0 +1,94 @@
+---
+title: "WhatsApp Business pricing changed again: how to keep chatbot costs under control"
+description: Service messages in India became chargeable on 1 October 2026. What changed, what it means for support bots and reminders, and how to design around it.
+date: 2026-11-27
+category: ai
+tags: [whatsapp, chatbots, automation, costs]
+---
+
+For many Indian businesses, WhatsApp _is_ the customer support channel: order updates,
+appointment reminders, payment links and, increasingly, AI assistants that answer questions
+around the clock. Meta has been changing how that is billed, and the latest step landed on
+**1 October 2026**.
+
+## What changed
+
+- **July 2025:** the WhatsApp Business Platform moved from per-conversation pricing to
+  **per-message pricing**, where you pay for each delivered template message, by category.
+- **1 October 2026 (India):** **service messages**, the replies you send inside the 24-hour
+  window after a customer messages you, also became chargeable. As reported, each business
+  number gets **1,000 free service messages a month**, after which each delivered service
+  message costs about **₹0.115 before GST**.
+- **Marketing messages** remain the most expensive category, reported at about **₹0.86 per
+  delivered message** before GST.
+
+<Callout title="Check the official rate card">
+  Figures above come from Meta's pricing documentation and Indian news coverage; reseller
+  platforms (BSPs) often add their own margin. Always confirm current rates on [Meta's pricing
+  page](https://developers.facebook.com/docs/whatsapp/pricing) before budgeting.
+</Callout>
+
+## Why this matters for AI chatbots
+
+A support bot that replies in five short messages instead of one costs five times as much per
+conversation once you're past the free tier. A chatty bot that was "free" inside the service
+window now has a real monthly bill that grows with volume.
+
+None of this makes WhatsApp automation a bad idea: answering a customer in seconds instead of
+hours is still worth far more than a few paise per message. It just means **message design is
+now a cost decision**, not only a UX one.
+
+## Seven ways to keep costs down
+
+### 1. Answer in one complete message
+
+Combine the answer, the next step and the link into a single well-formatted reply instead of
+several short bubbles.
+
+### 2. Use buttons and lists
+
+Interactive reply buttons and list messages resolve choices in one step ("Reschedule",
+"Cancel", "Talk to a person"), avoiding back-and-forth questions.
+
+### 3. Pick the right template category
+
+Order and appointment updates belong in **utility** templates, not marketing. Mis-categorised
+templates cost more and can be re-classified by Meta anyway.
+
+### 4. Batch updates
+
+Send one "your order has shipped, arriving Thursday" message rather than separate packed,
+shipped and out-for-delivery messages, unless customers really need each one.
+
+### 5. Move long content to a page
+
+For invoices, reports or long policies, send a short message with a secure link instead of
+splitting the content across many messages.
+
+### 6. Hand off to people at the right moment
+
+When the bot isn't confident, escalate early. A long loop of "I didn't understand" messages
+costs money and frustrates customers.
+
+### 7. Measure cost per resolved conversation
+
+Track messages sent, conversations resolved and cost per resolution, by intent. You'll quickly
+see which flows are expensive and worth redesigning.
+
+## Should you consider other channels?
+
+Some businesses are adding in-app chat, website chat or email for long or non-urgent threads,
+and keeping WhatsApp for time-sensitive updates. For most Indian consumer businesses, though,
+WhatsApp's reach still makes it the default; the goal is to use it efficiently, not abandon it.
+
+<Callout title="Running a WhatsApp bot?">
+  We build and tune WhatsApp assistants connected to your CRM, with cost tracking built in.
+  [Talk to us](/contact?service=ai-automation).
+</Callout>
+
+## Sources
+
+- [Meta: Pricing on the WhatsApp Business Platform](https://developers.facebook.com/docs/whatsapp/pricing)
+- [NewsBytes: WhatsApp business messages get costlier in India](https://www.newsbytesapp.com/news/science/whatsapp-business-messages-get-costlier-in-india-from-today/story)
+- [Goodreturns: WhatsApp Business new rules from October 1](https://www.goodreturns.in/news/whatsapp-business-new-rules-from-october-1-service-messages-to-become-chargeable-check-india-rates-1538179.html)
+- [Social Samosa: Meta to introduce per-message charges for service messages](https://www.socialsamosa.com/news-2/meta-per-message-charges-whatsapp-business-service-messages-12593851)

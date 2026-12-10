@@ -6,7 +6,6 @@ import { AuthorAvatar, PostCover } from "@/components/blog/post-cover"
 import { PostMeta } from "@/components/blog/post-list"
 import { MDXContent } from "@/components/mdx/mdx-content"
 import { CtaPanel } from "@/components/sections/cta-panel"
-import { ExploreEcosystemLinks } from "@/components/sections/explore-links"
 import { Breadcrumbs } from "@/components/sections/page-hero"
 import { JsonLd } from "@/components/seo/json-ld"
 import { authors, blogCategories } from "@/data/blog"
@@ -74,7 +73,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             />
             <div className="mt-12 max-w-4xl md:mt-16">
               <PostMeta post={post} />
-              <h1 className="mt-5 text-[2rem] leading-[1.15] sm:text-[2.5rem] lg:text-[3rem]">
+              <h1 className="mt-5 text-[2.125rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.25rem]">
                 {post.title}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -120,19 +119,19 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <div className="mt-3 flex items-center gap-3">
                 <AuthorAvatar name={author.name} />
                 <div>
-                  <p className="font-medium">{author.name}</p>
+                  <p className="font-semibold">{author.name}</p>
                   <p className="text-sm text-muted-foreground">{author.role}</p>
                 </div>
               </div>
               {post.updated && (
-                <p className="mt-4 font-mono text-xs text-muted-foreground">
+                <p className="mt-4 text-xs text-muted-foreground">
                   Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
                 </p>
               )}
               {post.tags.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tags">
                   {post.tags.map((t) => (
-                    <li key={t} className="rounded-full border px-3 py-1 font-mono text-xs">
+                    <li key={t} className="rounded-full border px-3 py-1 text-xs">
                       #{t}
                     </li>
                   ))}
@@ -160,7 +159,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                     />
                   </Link>
                   <PostMeta post={p} />
-                  <h3 className="mt-3 text-2xl leading-snug font-medium">
+                  <h3 className="mt-3 text-2xl leading-snug font-semibold">
                     <Link
                       href={`/blog/${p.slug}`}
                       className="transition-colors hover:text-accent-text"
@@ -175,20 +174,12 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </section>
       )}
 
-      <ExploreEcosystemLinks
-        eyebrow="Related Services & Industries"
-        title="How We Put These Ideas Into Production"
-        surface="ivory"
-      />
-
       <CtaPanel
         title={
           <>
             Building something like this? <em className="font-normal">We can help.</em>
           </>
         }
-        primary={{ label: "Book a Consultation", href: "/book-consultation" }}
-        secondary={{ label: "Discuss Your Project", href: "/contact?intent=project" }}
       />
 
       <JsonLd

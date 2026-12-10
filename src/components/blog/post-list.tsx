@@ -40,7 +40,7 @@ const categoryName = (slug: string) => blogCategories.find((c) => c.slug === slu
 
 export function PostMeta({ post, className }: { post: Post; className?: string }) {
   return (
-    <p className={cn("font-mono text-xs text-muted-foreground", className)}>
+    <p className={cn("text-sm text-muted-foreground", className)}>
       <span className="text-accent-text">{categoryName(post.category)}</span>
       <span aria-hidden> · </span>
       <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -69,7 +69,7 @@ export function PostList({ posts }: { posts: Post[] }) {
             </Link>
             <div className="md:col-span-9">
               <PostMeta post={post} className="mb-3" />
-              <h2 className="text-xl leading-snug md:text-[1.375rem]">
+              <h2 className="text-2xl leading-snug font-semibold md:text-3xl">
                 <Link
                   href={`/blog/${post.slug}`}
                   className="transition-colors group-hover:text-accent-text"
