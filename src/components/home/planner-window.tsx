@@ -1,11 +1,16 @@
 import { SectionHeader } from "@/components/sections/section-header"
+import { cn } from "@/lib/utils"
 
 import { ProjectPlanner } from "./project-planner"
 
 /** The project planner, presented as an app window on a navy stage. */
-export function PlannerWindow() {
+export function PlannerWindow({ className }: { className?: string }) {
   return (
-    <section id="planner" aria-labelledby="planner-title" className="scroll-mt-28 py-20 md:py-28">
+    <section
+      id="planner"
+      aria-labelledby="planner-title"
+      className={cn("scroll-mt-28 py-20 md:py-28", className)}
+    >
       <div className="container-page">
         <SectionHeader
           id="planner-title"

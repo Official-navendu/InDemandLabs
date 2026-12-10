@@ -24,17 +24,18 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { NeuralCanvas } from "@/components/brand/neural-canvas"
 import {
   headerCompanyNav,
   headerIndustriesNav,
   headerServicesNav,
+  type NavLink,
 } from "@/config/navigation"
 import { cn } from "@/lib/utils"
 
-type MenuKey = "services" | "industries" | "company" | null
+type MenuKey = "services" | "industries" | "company"
 
 const serviceIconMap: Record<string, LucideIcon> = {
   "ai-automation": Bot,
@@ -64,135 +65,199 @@ const companyIconMap: Record<string, LucideIcon> = {
 const navTriggerClass =
   "inline-flex h-10 items-center gap-1 rounded-lg px-3 text-[0.9375rem] font-semibold text-[#0A2620] transition-colors hover:bg-[#E6F1EA]/70 hover:text-[#0F6B52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6B52]"
 
-/* ── Restrained dark-emerald abstract visuals for each mega-menu left panel ── */
+/* ── Shared mega-menu building blocks (Services, Industries, Company) ── */
 
-function ServicesPanelVisual() {
-  return (
-    <div
-      aria-hidden
-      className="mt-4 rounded-[10px] border border-[#1C4A3D] bg-[#071C17]/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
-    >
-      <div className="flex items-center justify-between border-b border-[#1C4A3D] pb-2">
-        <span className="font-mono text-[0.6875rem] text-[#B4C4BC]">agent.workflow</span>
-        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#164336] px-2 py-0.5 text-[0.625rem] font-semibold text-[#8FE0BF]">
-          <span className="size-1.5 rounded-full bg-[#8FE0BF]" /> Active
-        </span>
-      </div>
-      <div className="mt-2 space-y-1.5">
-        <div className="flex items-center justify-between rounded-lg bg-[#0F3329] px-2.5 py-1.5 text-xs">
-          <span className="text-[#F7F5EE]">Lead triage &amp; routing</span>
-          <span className="font-mono text-[0.6875rem] text-[#F0C75E]">98.4%</span>
-        </div>
-        <div className="flex items-center justify-between rounded-lg bg-[#164336]/75 px-2.5 py-1.5 text-xs">
-          <span className="text-[#B4C4BC]">ERP sync · automated</span>
-          <span className="font-mono text-[0.6875rem] text-[#8FE0BF]">1.2s</span>
-        </div>
-      </div>
-    </div>
-  )
+type MenuItem = {
+  label: string
+  href: string
+  description: string
+  icon: LucideIcon
+  children?: readonly NavLink[]
 }
 
-function IndustriesPanelVisual() {
-  return (
-    <div
-      aria-hidden
-      className="mt-4 rounded-[10px] border border-[#1C4A3D] bg-[#071C17]/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
-    >
-      <div className="flex items-center justify-between border-b border-[#1C4A3D] pb-2">
-        <span className="font-mono text-[0.6875rem] text-[#B4C4BC]">architecture.domain</span>
-        <span className="text-[0.625rem] font-semibold text-[#F0C75E]">8+ Verticals</span>
-      </div>
-      <div className="mt-2.5 space-y-2">
-        {[
-          ["Compliance & Security", "w-[92%]", "bg-[#0F6B52]"],
-          ["Workflow Automation", "w-[84%]", "bg-[#8FE0BF]"],
-          ["Scalable Infrastructure", "w-[96%]", "bg-[#D4A537]"],
-        ].map(([label, width, barColor]) => (
-          <div key={label} className="space-y-1">
-            <div className="flex justify-between text-[0.6875rem] text-[#B4C4BC]">
-              <span>{label}</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0F3329]">
-              <div className={cn("h-full rounded-full", width, barColor)} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function CompanyPanelVisual() {
-  return (
-    <div
-      aria-hidden
-      className="mt-4 rounded-[10px] border border-[#1C4A3D] bg-[#071C17]/90 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)]"
-    >
-      <div className="flex items-center justify-between border-b border-[#1C4A3D] pb-1.5">
-        <span className="font-mono text-[0.6875rem] text-[#B4C4BC]">network.global</span>
-        <span className="text-[0.625rem] font-semibold text-[#F0C75E]">4 Regions</span>
-      </div>
-      <svg viewBox="0 0 240 64" className="mt-2 h-14 w-full" fill="none">
-        <path
-          d="M28 42 Q 82 12, 126 30 T 212 22"
-          stroke="#1C4A3D"
-          strokeWidth="1.5"
-          strokeDasharray="3 3"
-        />
-        <path d="M28 42 Q 110 54, 174 40" stroke="#0F6B52" strokeWidth="1.2" />
-        {[
-          { cx: 28, cy: 42, label: "USA", gold: false },
-          { cx: 88, cy: 23, label: "CAN", gold: false },
-          { cx: 148, cy: 29, label: "UK", gold: false },
-          { cx: 212, cy: 22, label: "IND", gold: true },
-        ].map((n) => (
-          <g key={n.label}>
-            <circle
-              cx={n.cx}
-              cy={n.cy}
-              r="4.5"
-              fill={n.gold ? "#F0C75E" : "#0F6B52"}
-              stroke="#071C17"
-              strokeWidth="2"
-            />
-            <text
-              x={n.cx}
-              y={n.cy + 14}
-              textAnchor="middle"
-              className="fill-[#B4C4BC] font-mono text-[8px]"
-            >
-              {n.label}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
-  )
-}
-
-function BottomStrip({
-  heading,
-  text,
-}: {
+type MenuPanel = {
+  eyebrow: string
   heading: string
-  text: string
+  text?: string
+  cta: { label: string; href: string }
+  link: { label: string; href: string }
+}
+
+/** Left panel: two-column list of icon + title + description links. */
+function MenuItems({ items, onNavigate }: { items: MenuItem[]; onNavigate: () => void }) {
+  return (
+    <ul className="grid gap-1.5 p-3 md:grid-cols-2 lg:p-4">
+      {items.map(({ label, href, description, icon: Icon, children }) => (
+        <li key={label} role="none">
+          <div className="group rounded-xl transition-colors duration-200 hover:bg-[#F3EFE4] has-[:focus-visible]:bg-[#F3EFE4]">
+            <Link
+              href={href}
+              role="menuitem"
+              onClick={onNavigate}
+              className="flex items-start gap-4 rounded-xl px-4 py-3.5 outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B52]"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#E6F1EA] bg-[#F1F7F3] text-[#0F6B52] shadow-[0_6px_14px_-8px_rgb(15_107_82/0.45)] transition-colors duration-200 group-hover:bg-white">
+                <Icon aria-hidden className="size-[1.125rem]" strokeWidth={1.9} />
+              </span>
+              <span className="min-w-0 flex-1 pt-0.5">
+                <span className="block text-[1.0625rem] leading-snug font-semibold text-[#0A2620]">
+                  {label}
+                </span>
+                <span className="mt-1 block text-[0.875rem] leading-snug text-[#4F5D57]">
+                  {description}
+                </span>
+              </span>
+            </Link>
+
+            {children && (
+              <div className="ml-[4.75rem] flex flex-wrap gap-1.5 pr-4 pb-3.5">
+                {children.map((child) => (
+                  <Link
+                    key={child.label}
+                    href={child.href}
+                    role="menuitem"
+                    onClick={onNavigate}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E7E2D4] bg-[#FAF8F2] px-2.5 py-1 text-xs font-medium text-[#0A2620] transition-colors duration-200 hover:border-[#0F6B52] hover:text-[#0F6B52] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0F6B52]"
+                  >
+                    <MapPin aria-hidden className="size-3 text-[#D4A537]" />
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
+ * Right panel: light cream by default; turns deep emerald with light text while
+ * hovered or while keyboard focus is inside it.
+ */
+function MenuAside({ panel, onNavigate }: { panel: MenuPanel; onNavigate: () => void }) {
+  return (
+    <div className="group/aside flex flex-col justify-between gap-8 border-t border-[#E7E2D4] bg-[#F3EFE4]/85 p-7 transition-colors duration-300 hover:bg-[#0B4A3A] has-[:focus-visible]:bg-[#0B4A3A] lg:border-t-0 lg:border-l">
+      <div>
+        <p className="text-sm font-semibold text-[#4F5D57] transition-colors duration-300 group-hover/aside:text-[#B4C4BC] group-has-[:focus-visible]/aside:text-[#B4C4BC]">
+          {panel.eyebrow}
+        </p>
+        <p className="mt-2.5 text-[1.5rem] leading-tight font-bold tracking-tight text-[#0A2620] transition-colors duration-300 group-hover/aside:text-white group-has-[:focus-visible]/aside:text-white">
+          {panel.heading}
+        </p>
+        {panel.text && (
+          <p className="mt-3 text-[0.875rem] leading-relaxed text-[#4F5D57] transition-colors duration-300 group-hover/aside:text-[#D7E3DC] group-has-[:focus-visible]/aside:text-[#D7E3DC]">
+            {panel.text}
+          </p>
+        )}
+      </div>
+
+      <div className="flex flex-col items-start gap-3">
+        <Link
+          href={panel.cta.href}
+          role="menuitem"
+          onClick={onNavigate}
+          className="group/cta inline-flex items-center gap-2 rounded-full bg-[#0B4A3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-300 group-hover/aside:bg-[#D4A537] group-hover/aside:text-[#0A2620] group-has-[:focus-visible]/aside:bg-[#D4A537] group-has-[:focus-visible]/aside:text-[#0A2620] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {panel.cta.label}
+          <ArrowRight
+            aria-hidden
+            className="size-4 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+          />
+        </Link>
+        <Link
+          href={panel.link.href}
+          role="menuitem"
+          onClick={onNavigate}
+          className="text-sm font-semibold text-[#0A2620] underline decoration-[#0F6B52] decoration-2 underline-offset-4 transition-colors duration-300 group-hover/aside:text-white group-hover/aside:decoration-[#D4A537] group-has-[:focus-visible]/aside:text-white group-has-[:focus-visible]/aside:decoration-[#D4A537] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {panel.link.label}
+        </Link>
+      </div>
+    </div>
+  )
+}
+
+function MegaMenu({
+  items,
+  panel,
+  onNavigate,
+}: {
+  items: MenuItem[]
+  panel: MenuPanel
+  onNavigate: () => void
 }) {
   return (
-    <div className="relative border-t border-[#1C4A3D] bg-[linear-gradient(90deg,rgb(7_28_23/0.9)_0%,rgb(15_51_41/0.86)_55%,rgb(11_74_58/0.86)_100%)] px-6 py-3 lg:px-8">
-      <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-2.5">
-          <span className="h-3.5 w-1 rounded-full bg-[#F0C75E]" aria-hidden />
-          <p className="text-sm font-semibold text-[#F7F5EE]">{heading}</p>
-        </div>
-        <p className="text-xs text-[#B4C4BC] sm:text-[0.8125rem]">{text}</p>
+    <div
+      role="menu"
+      className="mega-menu absolute top-full left-1/2 z-50 w-[88vw] max-w-[75rem] -translate-x-1/2 pt-2 sm:w-[86vw] lg:w-[84vw]"
+    >
+      <div className="relative isolate grid overflow-hidden rounded-[18px] border border-[#E7E2D4] bg-white shadow-[0_24px_60px_-28px_rgb(10_38_32/0.35)] lg:grid-cols-[2fr_1fr]">
+        {/* Same living neural-network backdrop as the footer, recoloured for the light panel */}
+        <NeuralCanvas
+          density={0.6}
+          rgb="15 107 82"
+          pulseRgb="212 165 55"
+          className="-z-10 [mask-image:linear-gradient(to_bottom,transparent,black_60%)] opacity-40"
+        />
+        <MenuItems items={items} onNavigate={onNavigate} />
+        <MenuAside panel={panel} onNavigate={onNavigate} />
       </div>
     </div>
   )
+}
+
+/* ── Menu content (links come from the shared navigation config) ── */
+
+const servicesItems: MenuItem[] = headerServicesNav.map((item) => ({
+  ...item,
+  icon: serviceIconMap[item.iconSlug] ?? Bot,
+}))
+
+const industriesItems: MenuItem[] = headerIndustriesNav.map((item) => ({
+  ...item,
+  icon: industryIconMap[item.label] ?? Building2,
+}))
+
+const companyItems: MenuItem[] = headerCompanyNav.map((item) => ({
+  ...item,
+  icon: companyIconMap[item.label] ?? Users,
+}))
+
+const servicesPanel: MenuPanel = {
+  eyebrow: "InDemandLabs · Services",
+  heading: "Intelligent Solutions. Real Business Impact.",
+  text: "AI, automation and digital technologies engineered to help businesses operate smarter and grow faster.",
+  cta: { label: "Discover Our Services", href: "/services" },
+  link: { label: "Book a consultation", href: "/book-consultation" },
+}
+
+const industriesPanel: MenuPanel = {
+  eyebrow: "InDemandLabs · Industries",
+  heading: "Technology Built Around Your Industry.",
+  text: "Purpose-driven digital solutions designed around the unique challenges of different industries.",
+  cta: { label: "Explore Our Industries", href: "/industries" },
+  link: { label: "Talk to us", href: "/contact" },
+}
+
+const companyPanel: MenuPanel = {
+  eyebrow: "InDemandLabs · Company",
+  heading: "Meet the People and Vision Behind the Technology.",
+  text: "Discover our approach, explore our work and learn how we create meaningful digital impact.",
+  cta: { label: "Discover InDemandLabs", href: "/about" },
+  link: { label: "Contact us", href: "/contact" },
+}
+
+const menus: Record<MenuKey, { label: string; items: MenuItem[]; panel: MenuPanel }> = {
+  services: { label: "Services", items: servicesItems, panel: servicesPanel },
+  industries: { label: "Industries", items: industriesItems, panel: industriesPanel },
+  company: { label: "Company", items: companyItems, panel: companyPanel },
 }
 
 export function DesktopNav() {
   const pathname = usePathname()
-  const [openMenu, setOpenMenu] = useState<MenuKey>(null)
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
   const navRef = useRef<HTMLElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -208,7 +273,7 @@ export function DesktopNav() {
     setOpenMenu(null)
   }
 
-  const handleEnter = (key: Exclude<MenuKey, null>) => {
+  const handleEnter = (key: MenuKey) => {
     clearTimer()
     setOpenMenu(key)
   }
@@ -239,378 +304,57 @@ export function DesktopNav() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const isServicesActive = pathname === "/services" || pathname.startsWith("/services/")
-  const isIndustriesActive = pathname === "/industries" || pathname.startsWith("/industries/")
-  const isCompanyActive =
-    pathname === "/about" || pathname.startsWith("/work") || pathname.startsWith("/blog")
+  const activeMenu: Record<MenuKey, boolean> = {
+    services: pathname === "/services" || pathname.startsWith("/services/"),
+    industries: pathname === "/industries" || pathname.startsWith("/industries/"),
+    company:
+      pathname === "/about" ||
+      pathname === "/global-presence" ||
+      pathname.startsWith("/work") ||
+      pathname.startsWith("/blog"),
+  }
   const isContactActive = pathname === "/contact"
+
+  const renderMenu = (key: MenuKey): ReactNode => {
+    const menu = menus[key]
+    const isOpen = openMenu === key
+    return (
+      <div key={key} onMouseEnter={() => handleEnter(key)} onMouseLeave={handleLeave}>
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-haspopup="menu"
+          onClick={() => setOpenMenu((m) => (m === key ? null : key))}
+          className={cn(
+            navTriggerClass,
+            (isOpen || activeMenu[key]) && "bg-[#E6F1EA]/80 text-[#0F6B52]",
+          )}
+        >
+          {menu.label}
+          <ChevronDown
+            aria-hidden
+            className={cn(
+              "size-3.5 text-[#4F5D57] transition-transform duration-200",
+              isOpen && "rotate-180 text-[#0F6B52]",
+            )}
+          />
+        </button>
+
+        {isOpen && <MegaMenu items={menu.items} panel={menu.panel} onNavigate={closeAll} />}
+      </div>
+    )
+  }
 
   return (
     <nav ref={navRef} aria-label="Main" className="hidden items-center gap-1 lg:flex xl:gap-2">
-      {/* 1. Services Mega Menu */}
-      <div onMouseEnter={() => handleEnter("services")} onMouseLeave={handleLeave}>
-        <button
-          type="button"
-          aria-expanded={openMenu === "services"}
-          aria-haspopup="menu"
-          onClick={() => setOpenMenu((m) => (m === "services" ? null : "services"))}
-          className={cn(
-            navTriggerClass,
-            (openMenu === "services" || isServicesActive) && "bg-[#E6F1EA]/80 text-[#0F6B52]",
-          )}
-        >
-          Services
-          <ChevronDown
-            aria-hidden
-            className={cn(
-              "size-3.5 text-[#4F5D57] transition-transform duration-200",
-              openMenu === "services" && "rotate-180 text-[#0F6B52]",
-            )}
-          />
-        </button>
+      {renderMenu("services")}
+      {renderMenu("industries")}
+      {renderMenu("company")}
 
-        {openMenu === "services" && (
-          <div
-            role="menu"
-            className="mega-menu absolute top-full left-1/2 z-50 w-[88vw] max-w-[75rem] -translate-x-1/2 before:absolute before:-top-2 before:inset-x-0 before:h-2 sm:w-[86vw] lg:w-[84vw]"
-          >
-            <div className="relative isolate overflow-hidden rounded-[14px] border border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE] shadow-[0_32px_80px_-20px_rgb(7_28_23/0.85)]">
-              <NeuralCanvas
-                density={0.55}
-                className="pointer-events-none -z-10 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)] opacity-45"
-              />
-              <div className="grid lg:grid-cols-[31%_69%]">
-                {/* Left Panel: Brand Introduction */}
-                <div className="flex flex-col justify-between border-b border-[#1C4A3D] bg-[#0F3329]/65 px-6 py-5 lg:border-r lg:border-b-0 lg:px-8 lg:py-6">
-                  <div>
-                    <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-[#F0C75E] uppercase">
-                      INDEMANDLABS · SERVICES
-                    </p>
-                    <h3 className="mt-2 text-lg leading-snug font-bold text-[#F7F5EE] lg:text-xl">
-                      Intelligent Solutions. Real Business Impact.
-                    </h3>
-                    <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#B4C4BC]">
-                      AI, automation and digital technologies engineered to help businesses operate
-                      smarter and grow faster.
-                    </p>
-                    <ServicesPanelVisual />
-                  </div>
-
-                  <div className="mt-4">
-                    <Link
-                      href="/services"
-                      role="menuitem"
-                      onClick={closeAll}
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-[#F0C75E] transition-colors hover:text-[#F7F5EE]"
-                    >
-                      Discover Our Services
-                      <ArrowRight
-                        aria-hidden
-                        className="size-4 transition-transform duration-150 group-hover:translate-x-1"
-                      />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right Panel: 2-Column Capabilities */}
-                <div className="px-5 py-5 lg:px-6 lg:py-6">
-                  <p className="mb-3.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-[#B4C4BC] uppercase">
-                    OUR CAPABILITIES
-                  </p>
-                  <ul className="grid gap-x-6 gap-y-2.5 md:grid-cols-2">
-                    {headerServicesNav.map((item) => {
-                      const Icon = serviceIconMap[item.iconSlug] ?? Bot
-                      return (
-                        <li key={item.label} role="none">
-                          <Link
-                            href={item.href}
-                            role="menuitem"
-                            onClick={closeAll}
-                            className="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-[#0F3329]/85"
-                          >
-                            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-[#1C4A3D] bg-[#164336] text-[#8FE0BF] transition-colors duration-150 group-hover:border-[#0F6B52] group-hover:bg-[#0F6B52] group-hover:text-white">
-                              <Icon aria-hidden className="size-4" strokeWidth={2} />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#F7F5EE] transition-colors group-hover:text-[#F0C75E]">
-                                <span>{item.label}</span>
-                                <ArrowRight
-                                  aria-hidden
-                                  className="size-3.5 -translate-x-1 opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
-                                />
-                              </span>
-                              <span className="mt-0.5 block text-[0.8125rem] leading-snug text-[#B4C4BC]">
-                                {item.description}
-                              </span>
-                            </span>
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </div>
-
-              <BottomStrip
-                heading="Intelligence at the core of everything we build."
-                text="Helping businesses simplify operations, improve efficiency and accelerate growth."
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 2. Industries Mega Menu */}
-      <div onMouseEnter={() => handleEnter("industries")} onMouseLeave={handleLeave}>
-        <button
-          type="button"
-          aria-expanded={openMenu === "industries"}
-          aria-haspopup="menu"
-          onClick={() => setOpenMenu((m) => (m === "industries" ? null : "industries"))}
-          className={cn(
-            navTriggerClass,
-            (openMenu === "industries" || isIndustriesActive) &&
-              "bg-[#E6F1EA]/80 text-[#0F6B52]",
-          )}
-        >
-          Industries
-          <ChevronDown
-            aria-hidden
-            className={cn(
-              "size-3.5 text-[#4F5D57] transition-transform duration-200",
-              openMenu === "industries" && "rotate-180 text-[#0F6B52]",
-            )}
-          />
-        </button>
-
-        {openMenu === "industries" && (
-          <div
-            role="menu"
-            className="mega-menu absolute top-full left-1/2 z-50 w-[88vw] max-w-[75rem] -translate-x-1/2 before:absolute before:-top-2 before:inset-x-0 before:h-2 sm:w-[86vw] lg:w-[84vw]"
-          >
-            <div className="relative isolate overflow-hidden rounded-[14px] border border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE] shadow-[0_32px_80px_-20px_rgb(7_28_23/0.85)]">
-              <NeuralCanvas
-                density={0.55}
-                className="pointer-events-none -z-10 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)] opacity-45"
-              />
-              <div className="grid lg:grid-cols-[31%_69%]">
-                {/* Left Panel */}
-                <div className="flex flex-col justify-between border-b border-[#1C4A3D] bg-[#0F3329]/65 px-6 py-5 lg:border-r lg:border-b-0 lg:px-8 lg:py-6">
-                  <div>
-                    <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-[#F0C75E] uppercase">
-                      INDEMANDLABS · INDUSTRIES
-                    </p>
-                    <h3 className="mt-2 text-lg leading-snug font-bold text-[#F7F5EE] lg:text-xl">
-                      Technology Built Around Your Industry.
-                    </h3>
-                    <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#B4C4BC]">
-                      Purpose-driven digital solutions designed around the unique challenges of
-                      different industries.
-                    </p>
-                    <IndustriesPanelVisual />
-                  </div>
-
-                  <div className="mt-4">
-                    <Link
-                      href="/industries"
-                      role="menuitem"
-                      onClick={closeAll}
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-[#F0C75E] transition-colors hover:text-[#F7F5EE]"
-                    >
-                      Explore Our Industries
-                      <ArrowRight
-                        aria-hidden
-                        className="size-4 transition-transform duration-150 group-hover:translate-x-1"
-                      />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right Panel: 8 Industries Grid */}
-                <div className="px-5 py-5 lg:px-6 lg:py-6">
-                  <p className="mb-3.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-[#B4C4BC] uppercase">
-                    INDUSTRIES WE EMPOWER
-                  </p>
-                  <ul className="grid gap-x-5 gap-y-2 sm:grid-cols-2 xl:grid-cols-4">
-                    {headerIndustriesNav.map((item) => {
-                      const Icon = industryIconMap[item.label] ?? Building2
-                      return (
-                        <li key={item.label} role="none">
-                          <Link
-                            href={item.href}
-                            role="menuitem"
-                            onClick={closeAll}
-                            className="group flex h-full flex-col justify-start rounded-lg px-2.5 py-2.5 transition-colors duration-150 hover:bg-[#0F3329]/85"
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-[#1C4A3D] bg-[#164336] text-[#8FE0BF] transition-colors duration-150 group-hover:border-[#0F6B52] group-hover:bg-[#0F6B52] group-hover:text-white">
-                                <Icon aria-hidden className="size-4" strokeWidth={2} />
-                              </span>
-                              <span className="text-[0.875rem] font-semibold text-[#F7F5EE] transition-colors group-hover:text-[#F0C75E]">
-                                {item.label}
-                              </span>
-                            </div>
-                            <span className="mt-1.5 block text-xs leading-snug text-[#B4C4BC]">
-                              {item.description}
-                            </span>
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </div>
-
-              <BottomStrip
-                heading="Industry knowledge meets intelligent technology."
-                text="Building digital experiences that solve real-world business challenges."
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 3. Company Mega Menu */}
-      <div onMouseEnter={() => handleEnter("company")} onMouseLeave={handleLeave}>
-        <button
-          type="button"
-          aria-expanded={openMenu === "company"}
-          aria-haspopup="menu"
-          onClick={() => setOpenMenu((m) => (m === "company" ? null : "company"))}
-          className={cn(
-            navTriggerClass,
-            (openMenu === "company" || isCompanyActive) && "bg-[#E6F1EA]/80 text-[#0F6B52]",
-          )}
-        >
-          Company
-          <ChevronDown
-            aria-hidden
-            className={cn(
-              "size-3.5 text-[#4F5D57] transition-transform duration-200",
-              openMenu === "company" && "rotate-180 text-[#0F6B52]",
-            )}
-          />
-        </button>
-
-        {openMenu === "company" && (
-          <div
-            role="menu"
-            className="mega-menu absolute top-full left-1/2 z-50 w-[88vw] max-w-[75rem] -translate-x-1/2 before:absolute before:-top-2 before:inset-x-0 before:h-2 sm:w-[86vw] lg:w-[84vw]"
-          >
-            <div className="relative isolate overflow-hidden rounded-[14px] border border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE] shadow-[0_32px_80px_-20px_rgb(7_28_23/0.85)]">
-              <NeuralCanvas
-                density={0.55}
-                className="pointer-events-none -z-10 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)] opacity-45"
-              />
-              <div className="grid lg:grid-cols-[31%_69%]">
-                {/* Left Panel */}
-                <div className="flex flex-col justify-between border-b border-[#1C4A3D] bg-[#0F3329]/65 px-6 py-5 lg:border-r lg:border-b-0 lg:px-8 lg:py-6">
-                  <div>
-                    <p className="text-[0.6875rem] font-semibold tracking-[0.12em] text-[#F0C75E] uppercase">
-                      INDEMANDLABS · COMPANY
-                    </p>
-                    <h3 className="mt-2 text-lg leading-snug font-bold text-[#F7F5EE] lg:text-xl">
-                      Meet the People and Vision Behind the Technology.
-                    </h3>
-                    <p className="mt-2 text-[0.8125rem] leading-relaxed text-[#B4C4BC]">
-                      Discover our approach, explore our work and learn how we create meaningful
-                      digital impact.
-                    </p>
-                    <CompanyPanelVisual />
-                  </div>
-
-                  <div className="mt-4">
-                    <Link
-                      href="/about"
-                      role="menuitem"
-                      onClick={closeAll}
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-[#F0C75E] transition-colors hover:text-[#F7F5EE]"
-                    >
-                      Discover InDemandLabs
-                      <ArrowRight
-                        aria-hidden
-                        className="size-4 transition-transform duration-150 group-hover:translate-x-1"
-                      />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right Panel: Company Links + Integrated Global Presence Selector */}
-                <div className="px-5 py-5 lg:px-6 lg:py-6">
-                  <p className="mb-3.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-[#B4C4BC] uppercase">
-                    GET TO KNOW US
-                  </p>
-                  <ul className="grid gap-x-6 gap-y-2.5 md:grid-cols-2">
-                    {headerCompanyNav.map((item) => {
-                      const Icon = companyIconMap[item.label] ?? Users
-                      return (
-                        <li key={item.label} role="none">
-                          <div className="rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-[#0F3329]/85">
-                            <Link
-                              href={item.href}
-                              role="menuitem"
-                              onClick={closeAll}
-                              className="group flex items-start gap-3"
-                            >
-                              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-[#1C4A3D] bg-[#164336] text-[#8FE0BF] transition-colors duration-150 group-hover:border-[#0F6B52] group-hover:bg-[#0F6B52] group-hover:text-white">
-                                <Icon aria-hidden className="size-4" strokeWidth={2} />
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#F7F5EE] transition-colors group-hover:text-[#F0C75E]">
-                                  <span>{item.label}</span>
-                                  <ArrowRight
-                                    aria-hidden
-                                    className="size-3.5 -translate-x-1 opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
-                                  />
-                                </span>
-                                <span className="mt-0.5 block text-[0.8125rem] leading-snug text-[#B4C4BC]">
-                                  {item.description}
-                                </span>
-                              </span>
-                            </Link>
-
-                            {/* Integrated Global Presence Country Selector */}
-                            {item.children && (
-                              <div className="mt-2.5 ml-11 flex flex-wrap gap-1.5 border-t border-[#1C4A3D] pt-2">
-                                {item.children.map((country) => (
-                                  <Link
-                                    key={country.label}
-                                    href={country.href}
-                                    role="menuitem"
-                                    onClick={closeAll}
-                                    className="inline-flex items-center gap-1.5 rounded-md border border-[#1C4A3D] bg-[#071C17] px-2.5 py-1 text-xs font-medium text-[#F7F5EE] transition-colors hover:border-[#F0C75E] hover:bg-[#164336] hover:text-[#F0C75E]"
-                                  >
-                                    <MapPin aria-hidden className="size-3 text-[#F0C75E]" />
-                                    {country.label}
-                                  </Link>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </div>
-
-              <BottomStrip
-                heading="Building Intelligence. Creating Impact."
-                text="Driven by innovation, powered by technology and focused on business outcomes."
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 4. Contact Us */}
       <Link
         href="/contact"
         aria-current={isContactActive ? "page" : undefined}
-        className={cn(
-          navTriggerClass,
-          isContactActive && "bg-[#E6F1EA]/80 text-[#0F6B52]",
-        )}
+        className={cn(navTriggerClass, isContactActive && "bg-[#E6F1EA]/80 text-[#0F6B52]")}
       >
         Contact Us
       </Link>

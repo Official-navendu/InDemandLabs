@@ -78,6 +78,15 @@ export function ContactForm() {
     if (isIndiaTimeZone()) setValue("currency", "INR")
   }, [setValue])
 
+  // The planner sits on this page too: pick up its selection when the query changes
+  // (defaultValues only apply on first render), keeping anything already typed.
+  useEffect(() => {
+    if (!plannerProject) return
+    setValue("service", presetService ?? plannerProject.serviceSlug)
+    setValue("plannerProject", plannerProject.id)
+    setValue("plannerScope", plannerScope?.id)
+  }, [plannerProject, plannerScope, presetService, setValue])
+
   useEffect(() => {
     if (done) successRef.current?.focus()
   }, [done])

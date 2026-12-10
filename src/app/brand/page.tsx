@@ -99,7 +99,7 @@ export default function BrandPage() {
               and enterprises — with senior engineers, fixed timelines and code you own.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/#planner" className={buttonVariants({ size: "lg" })}>
+              <Link href="/contact#planner" className={buttonVariants({ size: "lg" })}>
                 Plan your project <ArrowUpRight />
               </Link>
               <Link href="/work" className={buttonVariants({ variant: "outline", size: "lg" })}>

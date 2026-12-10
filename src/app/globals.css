@@ -404,6 +404,33 @@
   display: grid;
 }
 
+/* Header scroll state: a hairline emerald → gold gradient that drifts sideways.
+   The strip is twice the header's width and holds two identical gradient periods,
+   so sliding it by half its width loops seamlessly (transform only, no repaints). */
+@keyframes header-line-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.header-gradient-line {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 200%;
+  background-image: linear-gradient(
+    90deg,
+    #0f6b52 0%,
+    #d4a537 30%,
+    #0b4a3a 60%,
+    #12866a 80%,
+    #0f6b52 100%
+  );
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: header-line-drift 9s linear infinite;
+  will-change: transform;
+}
+
 /* Scroll reveal — pure CSS progressive enhancement, zero JS. */
 @supports (animation-timeline: view()) {
   /* Slide only — no opacity fade, so text is always at full contrast (even mid-animation). */
@@ -500,7 +527,8 @@
   .reveal,
   .ticker-in,
   .bar-grow,
-  .marquee-track {
+  .marquee-track,
+  .header-gradient-line {
     animation: none !important;
   }
   *,

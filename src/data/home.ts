@@ -86,7 +86,7 @@ export const homeFaqs = [
   },
   {
     q: "How long does it take to build an MVP?",
-    a: "Most MVPs launch in 8–14 weeks: 1–2 weeks of discovery, 2–3 weeks of design (overlapping with build) and 6–10 weeks of development. Use the project planner above to see a typical timeline for your project type.",
+    a: "Most MVPs launch in 8–14 weeks: 1–2 weeks of discovery, 2–3 weeks of design (overlapping with build) and 6–10 weeks of development. Use the project planner on our contact page to see a typical timeline for your project type.",
   },
   {
     q: "Who owns the code and intellectual property?",

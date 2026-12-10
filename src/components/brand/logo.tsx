@@ -62,11 +62,14 @@ export function Logo({
   const isWhite = variant === "white"
   return (
     <Image
-      src={isWhite ? "/logo-white.png" : "/logo.png"}
+      src={isWhite ? "/logo-footer.svg" : "/logo-header.svg"}
       alt="InDemand Labs"
       width={isWhite ? 1332 : 1962}
       height={isWhite ? 272 : 401}
       priority={priority}
+      // Vector file: serve it as-is so the browser rasterises it at the drawn size
+      // (never re-encoded or resampled by the image optimiser)
+      unoptimized
       className={cn("h-8 w-auto shrink-0 object-contain sm:h-9", className)}
     />
   )

@@ -85,7 +85,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           Get a quote <ArrowUpRight aria-hidden />
         </Link>
         {detail.plannerType && (
-          <Link href="/#planner" className={buttonVariants({ variant: "outline", size: "lg" })}>
+          <Link href="/contact#planner" className={buttonVariants({ variant: "outline", size: "lg" })}>
             See a typical timeline
           </Link>
         )}

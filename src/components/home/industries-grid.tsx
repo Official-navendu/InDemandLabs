@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
-import { industryIcons } from "@/components/industries/industry-visual"
 import { SectionHeader } from "@/components/sections/section-header"
 import { industries } from "@/data/industries"
 
-/** Homepage Industries section showcasing all 8 industry verticals with direct links. */
+/** Homepage Industries section: photo cards for all 8 industry verticals with direct links. */
 export function IndustriesGrid() {
   return (
     <section aria-labelledby="home-industries-title" className="border-t border-[#E7E2D4] bg-[#F3EFE4]/55 py-16 md:py-24">
@@ -29,36 +29,40 @@ export function IndustriesGrid() {
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((ind) => {
-            const Icon = industryIcons[ind.slug]
-            return (
-              <article
-                key={ind.slug}
-                className="group relative flex flex-col justify-between rounded-2xl border border-[#E7E2D4] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F6B52]/45 hover:shadow-[0_18px_40px_-28px_rgb(10_38_32/0.25)]"
-              >
-                <div>
-                  <span className="grid size-10 place-items-center rounded-xl border border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52] transition-colors group-hover:bg-[#0F6B52] group-hover:text-[#F0C75E]">
-                    <Icon aria-hidden className="size-4.5" />
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-[#0A2620]">{ind.name}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{ind.blurb}</p>
-                </div>
-
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[1.375rem]">
+          {industries.map((ind) => (
+            <article
+              key={ind.slug}
+              className="group relative flex flex-col overflow-hidden rounded-[1.25rem] border border-[#E7E2D4] bg-white shadow-[0_2px_10px_-4px_rgb(10_38_32/0.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-26px_rgb(10_38_32/0.3)]"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#F3EFE4]">
+                <Image
+                  src={`/images/industries/${ind.slug}.jpg`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col px-5 pt-6 pb-6">
+                <h3 className="text-[1.1875rem] leading-snug font-semibold text-[#0A2620]">
+                  {ind.name}
+                </h3>
+                <p className="mt-3 text-[0.9375rem] leading-[1.55] text-[#4F5D57]">{ind.blurb}</p>
                 <Link
                   href={`/industries/${ind.slug}`}
                   aria-label={`Explore ${ind.name} industry solutions`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] after:absolute after:inset-0 group-hover:underline"
+                  className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.9375rem] font-semibold text-[#0B4A3A] after:absolute after:inset-0 focus-visible:outline-none after:rounded-[1.25rem] focus-visible:after:ring-2 focus-visible:after:ring-[#0F6B52]"
                 >
-                  Explore Industry
+                  Explore industry
                   <ArrowRight
                     aria-hidden
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   />
                 </Link>
-              </article>
-            )
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

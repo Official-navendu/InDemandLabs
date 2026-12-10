@@ -36,7 +36,7 @@ export default function ServicesPage() {
         <Link href="/contact" className={buttonVariants({ size: "lg" })}>
           Start a project <ArrowUpRight aria-hidden />
         </Link>
-        <Link href="/#planner" className={buttonVariants({ variant: "outline", size: "lg" })}>
+        <Link href="/contact#planner" className={buttonVariants({ variant: "outline", size: "lg" })}>
           Plan your timeline
         </Link>
       </PageHero>

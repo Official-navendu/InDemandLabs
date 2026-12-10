@@ -223,7 +223,7 @@ export function ProjectPlanner() {
             </dl>
             <div className="flex flex-col justify-center gap-2 p-6 md:px-8">
               <Link
-                href={`/contact?project=${type.id}&scope=${scope.id}`}
+                href={`/contact?project=${type.id}&scope=${scope.id}#contact-form`}
                 className={buttonVariants({ className: "w-full" })}
               >
                 Get a detailed estimate <ArrowUpRight aria-hidden />

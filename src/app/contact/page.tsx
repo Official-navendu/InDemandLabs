@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import { ContactForm } from "@/components/contact/contact-form"
+import { PlannerWindow } from "@/components/home/planner-window"
 import { PageHero } from "@/components/sections/page-hero"
 import { siteConfig } from "@/config/site"
 import { pageMetadata } from "@/lib/seo"
@@ -44,7 +45,7 @@ export default function ContactPage() {
       />
 
       <section className="container-page grid gap-12 py-14 md:py-20 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <div id="contact-form" className="scroll-mt-28 lg:col-span-8">
           {/* useSearchParams (prefill) needs a Suspense boundary to keep the page static */}
           <Suspense fallback={<div className="min-h-[56rem] rounded-lg border bg-surface" />}>
             <ContactForm />
@@ -121,6 +122,9 @@ export default function ContactPage() {
           </div>
         </aside>
       </section>
+
+      {/* Project planner: sits directly below the contact form */}
+      <PlannerWindow className="border-t border-[#E7E2D4] pt-14 pb-20 md:pt-20 md:pb-28" />
     </>
   )
 }

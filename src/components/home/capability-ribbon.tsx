@@ -46,15 +46,24 @@ function Track({ items, light }: { items: string[]; light?: boolean }) {
   )
 }
 
-/** Two crossing ribbons of capabilities — energy between the hero and the services. */
+const ribbon = "py-4 text-white shadow-[0_20px_40px_-20px_rgb(10_38_32/0.45)] md:py-5"
+
+/**
+ * Two parallel ribbons of capabilities — energy between the hero and the services.
+ * Both strips sit in one rotated wrapper, so they stay exactly parallel; the wrapper
+ * overhangs the viewport so the tilted ends never show, and the tilt eases off on
+ * smaller screens. Horizontal overflow is clipped without clipping the shadows.
+ */
 export function CapabilityRibbon() {
   return (
-    <section aria-label="What we build" className="relative overflow-hidden py-10 md:py-14">
-      <div className="bg-brand-gradient -mx-4 -rotate-2 py-4 text-white shadow-[0_20px_40px_-20px_rgb(10_38_32/0.45)] md:py-5">
-        <Track items={rowA} light />
-      </div>
-      <div className="marquee-reverse relative -mx-4 mt-[-0.6rem] rotate-1 bg-[var(--ink)] py-4 text-white md:py-5">
-        <Track items={rowB} />
+    <section aria-label="What we build" className="relative overflow-x-clip py-9 sm:py-11 lg:py-14">
+      <div className="-mx-16 -rotate-[0.75deg] space-y-2.5 sm:-rotate-1 sm:space-y-3 lg:-rotate-[1.5deg] lg:space-y-3.5">
+        <div className={`bg-brand-gradient ${ribbon}`}>
+          <Track items={rowA} light />
+        </div>
+        <div className={`marquee-reverse bg-[var(--ink)] ${ribbon}`}>
+          <Track items={rowB} />
+        </div>
       </div>
     </section>
   )
