@@ -5,13 +5,10 @@ import {
   AsymmetricBentoShowcase,
   AsymmetricImageSplit,
   AssistantConversationPreview,
-  DeepEmeraldCommandHero,
-  FullBleedOverlayHero,
   FullBleedVisualBand,
   InteractiveHorizontalJourney,
-  SplitHeroWithFloatingUI,
-  WideCanvasOverlapHero,
 } from "./editorial-patterns"
+import { IndustryHero, SolutionsAnchor } from "./industry-hero"
 import {
   AIIndustrySolutions,
   IndustryFAQs,
@@ -36,12 +33,7 @@ export function HealthcareLayout({ data }: { data: FlagshipIndustryPageData }) {
 
   return (
     <>
-      <SplitHeroWithFloatingUI
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-      />
+      <IndustryHero data={data} />
 
       <InteractiveHorizontalJourney
         eyebrow={ed.journeyEyebrow}
@@ -95,6 +87,7 @@ export function HealthcareLayout({ data }: { data: FlagshipIndustryPageData }) {
         surface="ivory"
       />
 
+      <SolutionsAnchor />
       <InteractiveSolutionTabs
         eyebrow={data.functions.eyebrow}
         title={data.functions.title}
@@ -161,13 +154,9 @@ export function EducationLayout({ data }: { data: FlagshipIndustryPageData }) {
 
   return (
     <>
-      <WideCanvasOverlapHero
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-      />
+      <IndustryHero data={data} />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}
@@ -272,12 +261,7 @@ export function RealEstateLayout({ data }: { data: FlagshipIndustryPageData }) {
 
   return (
     <>
-      <FullBleedOverlayHero
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-      />
+      <IndustryHero data={data} />
 
       <AsymmetricImageSplit
         eyebrow={data.overview.eyebrow}
@@ -318,6 +302,7 @@ export function RealEstateLayout({ data }: { data: FlagshipIndustryPageData }) {
         surface="ivory"
       />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}
@@ -379,13 +364,7 @@ export function FintechLayout({ data }: { data: FlagshipIndustryPageData }) {
 
   return (
     <>
-      <DeepEmeraldCommandHero
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-        highlights={ed.heroHighlights}
-      />
+      <IndustryHero data={data} />
 
       <ChallengeVsSolutionSplit
         eyebrow={data.challenges.eyebrow}
@@ -398,6 +377,7 @@ export function FintechLayout({ data }: { data: FlagshipIndustryPageData }) {
         surface="ivory"
       />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}

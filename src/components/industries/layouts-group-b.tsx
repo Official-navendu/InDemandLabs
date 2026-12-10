@@ -5,13 +5,10 @@ import {
   AsymmetricBentoShowcase,
   AsymmetricImageSplit,
   AssistantConversationPreview,
-  DeepEmeraldCommandHero,
-  FullBleedOverlayHero,
   FullBleedVisualBand,
   InteractiveHorizontalJourney,
-  SplitHeroWithFloatingUI,
-  WideCanvasOverlapHero,
 } from "./editorial-patterns"
+import { IndustryHero, SolutionsAnchor } from "./industry-hero"
 import {
   IndustryFAQs,
   IndustryUseCases,
@@ -35,12 +32,7 @@ export function HospitalityLayout({ data }: { data: FlagshipIndustryPageData }) 
 
   return (
     <>
-      <FullBleedOverlayHero
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-      />
+      <IndustryHero data={data} />
 
       <InteractiveHorizontalJourney
         eyebrow={ed.journeyEyebrow}
@@ -82,6 +74,7 @@ export function HospitalityLayout({ data }: { data: FlagshipIndustryPageData }) 
         surface="sand"
       />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}
@@ -144,13 +137,7 @@ export function LogisticsLayout({ data }: { data: FlagshipIndustryPageData }) {
 
   return (
     <>
-      <DeepEmeraldCommandHero
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-        highlights={ed.heroHighlights}
-      />
+      <IndustryHero data={data} />
 
       <WorkflowPipelineDiagram
         eyebrow={visual.workflowDiagram.eyebrow}
@@ -196,6 +183,7 @@ export function LogisticsLayout({ data }: { data: FlagshipIndustryPageData }) {
         scenarios={ed.assistantScenarios}
       />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}
@@ -257,12 +245,7 @@ export function RetailD2CLayout({ data }: { data: FlagshipIndustryPageData }) {
 
   return (
     <>
-      <WideCanvasOverlapHero
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-      />
+      <IndustryHero data={data} />
 
       <AsymmetricImageSplit
         eyebrow={data.overview.eyebrow}
@@ -315,6 +298,7 @@ export function RetailD2CLayout({ data }: { data: FlagshipIndustryPageData }) {
         ctaLabel="Upgrade Your Commerce Stack"
       />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}
@@ -377,14 +361,9 @@ export function LegalServicesLayout({ data }: { data: FlagshipIndustryPageData }
 
   return (
     <>
-      <SplitHeroWithFloatingUI
-        data={data}
-        imageSrc={ed.imageSrc}
-        imageAlt={ed.imageAlt}
-        mockup={ed.heroMockup}
-        darkTheme
-      />
+      <IndustryHero data={data} />
 
+      <SolutionsAnchor />
       <AsymmetricBentoShowcase
         eyebrow={data.solutions.eyebrow}
         title={data.solutions.title}

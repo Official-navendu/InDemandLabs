@@ -635,6 +635,14 @@ p.font-display em {
   animation: flow-dash 1.6s linear infinite;
 }
 
+/* Industry hero photo: a slow, slight settle as it fades in */
+@keyframes hero-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
 /* Agent demo: steps stream in one after another */
 @keyframes step-in {
   from {
