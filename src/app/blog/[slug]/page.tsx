@@ -4,13 +4,14 @@ import { notFound } from "next/navigation"
 
 import { AuthorAvatar, PostCover } from "@/components/blog/post-cover"
 import { PostMeta } from "@/components/blog/post-list"
+import { ShareButtons } from "@/components/blog/share-buttons"
 import { MDXContent } from "@/components/mdx/mdx-content"
 import { CtaPanel } from "@/components/sections/cta-panel"
 import { Breadcrumbs } from "@/components/sections/page-hero"
 import { JsonLd } from "@/components/seo/json-ld"
 import { authors, blogCategories } from "@/data/blog"
 import { formatDate, getPost, getPosts, getRelatedPosts } from "@/lib/content"
-import { articleSchema, pageMetadata } from "@/lib/seo"
+import { absoluteUrl, articleSchema, pageMetadata } from "@/lib/seo"
 
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }))
@@ -21,12 +22,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = getPost(slug)
   if (!post) return {}
   const meta = pageMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     path: `/blog/${slug}`,
     type: "article",
     // Long headlines skip the " · InDemand Labs" suffix so search results don't truncate them
-    absoluteTitle: post.title.length > 45,
+    absoluteTitle: (post.seoTitle ?? post.title).length > 45,
   })
   return {
     ...meta,
@@ -54,6 +55,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   if (!post) notFound()
 
   const path = `/blog/${post.slug}`
+  const url = absoluteUrl(path)
   const category = blogCategories.find((c) => c.slug === post.category)!
   const author = authors[post.author]
   const related = getRelatedPosts(post.slug)
@@ -62,8 +64,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <>
       <article>
-        <header className="border-b">
-          <div className="container-page pt-10 pb-14 md:pt-14 md:pb-20">
+        <header className="border-b border-[#E7E2D4]">
+          <div className="container-page pt-10 pb-12 md:pt-14 md:pb-16">
             <Breadcrumbs
               items={[
                 { name: "Blog", path: "/blog" },
@@ -71,14 +73,39 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 { name: post.title, path },
               ]}
             />
-            <div className="mt-12 max-w-4xl md:mt-16">
-              <PostMeta post={post} />
-              <h1 className="mt-5 text-[2.125rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.25rem]">
-                {post.title}
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                {post.description}
-              </p>
+            <div className="mt-10 grid grid-cols-1 gap-10 md:mt-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+              <div className="lg:col-span-7">
+                <Link
+                  href={`/blog/category/${category.slug}`}
+                  className="inline-flex rounded-full border border-[#E7E2D4] bg-white px-3 py-1 text-xs font-semibold tracking-wide text-[#0F6B52] transition-colors hover:border-[#0F6B52]"
+                >
+                  {category.name}
+                </Link>
+                <h1 className="mt-5 text-[1.875rem] leading-[1.15] font-semibold text-balance sm:text-[2.25rem] lg:text-[2.625rem]">
+                  {post.title}
+                </h1>
+                <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground md:text-lg">
+                  {post.description}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-2.5">
+                    <AuthorAvatar name={author.name} className="size-8 text-xs" />
+                    <span className="font-medium text-foreground">{author.name}</span>
+                  </span>
+                  <span aria-hidden>·</span>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <span aria-hidden>·</span>
+                  <span>{post.metadata.readingTime} min read</span>
+                </div>
+                <ShareButtons url={url} title={post.title} className="mt-7" label="Share" />
+              </div>
+              <div className="lg:col-span-5">
+                <PostCover
+                  slug={post.slug}
+                  category={post.category}
+                  className="aspect-[16/10] rounded-2xl shadow-[0_24px_60px_-34px_rgb(10_38_32/0.45)]"
+                />
+              </div>
             </div>
           </div>
         </header>
@@ -115,6 +142,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             </div>
 
             <footer className="mt-16 max-w-[44rem] border-t pt-8">
+              <ShareButtons url={url} title={post.title} className="mb-10" />
               <p className="eyebrow">Written by</p>
               <div className="mt-3 flex items-center gap-3">
                 <AuthorAvatar name={author.name} />

@@ -10,7 +10,7 @@ export const flagshipIndustriesA: Record<
   healthcare: {
     slug: "healthcare",
     name: "Healthcare",
-    metaTitle: "Healthcare Technology Solutions — Patient Portals, Telehealth & AI Automation",
+    metaTitle: "Healthcare Software & AI Automation",
     metaDescription:
       "Build smarter healthcare experiences with patient management systems, telehealth platforms, doctor appointment booking, and administrative AI workflows.",
     hero: {
@@ -219,7 +219,7 @@ export const flagshipIndustriesA: Record<
   education: {
     slug: "education",
     name: "Education",
-    metaTitle: "Education Technology Solutions — LMS, Admissions Automation & AI Tutors",
+    metaTitle: "Education Software, LMS & AI Automation",
     metaDescription:
       "Empower educational institutions and edtech brands with LMS platforms, student portals, automated admissions, and AI learning assistants.",
     hero: {
@@ -420,7 +420,7 @@ export const flagshipIndustriesA: Record<
   "real-estate": {
     slug: "real-estate",
     name: "Real Estate",
-    metaTitle: "Real Estate Software & AI Automation — Property Platforms & CRMs",
+    metaTitle: "Real Estate Software & AI Lead Automation",
     metaDescription:
       "Simplify property management, automate buyer lead qualification, and build connected property listing websites, real estate CRMs, and mobile apps.",
     hero: {
@@ -617,7 +617,7 @@ export const flagshipIndustriesA: Record<
   fintech: {
     slug: "fintech",
     name: "Fintech",
-    metaTitle: "Fintech Software Development — Financial Platforms, Lending & AI Workflows",
+    metaTitle: "Fintech Software Development & AI Workflows",
     metaDescription:
       "Develop connected financial applications, digital lending platforms, loan management systems, and automated onboarding & document workflows.",
     hero: {

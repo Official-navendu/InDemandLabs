@@ -10,7 +10,7 @@ export const flagshipIndustriesB: Record<
   hospitality: {
     slug: "hospitality",
     name: "Travel & Hospitality",
-    metaTitle: "Travel & Hospitality Software — Booking Engines & AI Guest Concierge",
+    metaTitle: "Hospitality Software & Booking Engines",
     metaDescription:
       "Enhance guest experiences with hotel booking websites, travel reservation platforms, hospitality management software, and AI concierge assistants.",
     hero: {
@@ -205,7 +205,7 @@ export const flagshipIndustriesB: Record<
   logistics: {
     slug: "logistics",
     name: "Logistics",
-    metaTitle: "Logistics Software Development — Fleet, Dispatch, Warehouse & Tracking",
+    metaTitle: "Logistics & Supply Chain Software",
     metaDescription:
       "Improve operational visibility with fleet management software, warehouse management systems, dispatch tools, and shipment tracking platforms.",
     hero: {
@@ -401,7 +401,7 @@ export const flagshipIndustriesB: Record<
   "retail-d2c": {
     slug: "retail-d2c",
     name: "Retail & D2C E-commerce",
-    metaTitle: "Retail & D2C E-commerce Development — Shopify, Headless & AI Commerce",
+    metaTitle: "Retail & D2C E-commerce Development",
     metaDescription:
       "Build scalable e-commerce platforms across Shopify, WooCommerce, and headless Next.js — paired with AI shopping assistants and order automation.",
     hero: {
@@ -597,7 +597,7 @@ export const flagshipIndustriesB: Record<
   "legal-services": {
     slug: "legal-services",
     name: "Legal Services",
-    metaTitle: "Legal Technology Solutions — Case Management, Portals & AI Intake",
+    metaTitle: "Legal Tech: Case Management & AI Intake",
     metaDescription:
       "Modernize legal operations with legal case management software, document management systems, client portals, and administrative AI workflows.",
     hero: {

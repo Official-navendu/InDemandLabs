@@ -82,6 +82,7 @@ export function organizationSchema(): WithContext<Organization> {
     logo: absoluteUrl("/logo.png"),
     description: siteConfig.description,
     email: contact.email,
+    telephone: contact.phoneHref.replace("tel:", ""),
     address: { "@type": "PostalAddress", addressCountry: address.country },
     areaServed: "Worldwide",
     sameAs: Object.values(socials),
@@ -89,6 +90,7 @@ export function organizationSchema(): WithContext<Organization> {
       "@type": "ContactPoint",
       contactType: "sales",
       email: contact.email,
+      telephone: contact.phoneHref.replace("tel:", ""),
       availableLanguage: ["English", "Hindi"],
     },
   }

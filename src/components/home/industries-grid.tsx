@@ -10,26 +10,18 @@ export function IndustriesGrid() {
   return (
     <section aria-labelledby="home-industries-title" className="border-t border-[#E7E2D4] bg-[#F3EFE4]/55 py-16 md:py-24">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeader
-            id="home-industries-title"
-            eyebrow="INDUSTRIES WE EMPOWER"
-            title={
-              <>
-                Domain-ready engineering across <em>eight key sectors</em>.
-              </>
-            }
-            intro="Technology, AI automation, and digital platforms tailored to the operational realities of your industry."
-          />
-          <Link
-            href="/industries"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F6B52] hover:underline"
-          >
-            View all industries <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </div>
+        <SectionHeader
+          id="home-industries-title"
+          eyebrow="Industries we empower"
+          title={
+            <>
+              Domain-ready engineering across <em>eight key sectors</em>.
+            </>
+          }
+          intro="Technology, AI automation, and digital platforms tailored to the operational realities of your industry."
+        />
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[1.375rem]">
+        <div className="mt-12 grid gap-5 md:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[1.375rem]">
           {industries.map((ind) => (
             <article
               key={ind.slug}
@@ -63,6 +55,15 @@ export function IndustriesGrid() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/industries"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6B52] hover:underline"
+          >
+            View all industries <ArrowRight aria-hidden className="size-4" />
+          </Link>
         </div>
       </div>
     </section>

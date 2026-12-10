@@ -7,17 +7,63 @@ tags: [ai, llm, production]
 ---
 
 A demo that works on five examples is not a feature. Before an LLM-powered feature reaches real
-users, we work through this checklist.
+users, we work through this checklist. It applies whether you are adding a support assistant,
+summarising documents, classifying tickets or drafting replies — and whichever model provider you
+use.
+
+The gap between demo and production is mostly about **the cases you didn't try**: unusual
+inputs, empty inputs, hostile inputs, inputs in another language, and the slow drift of a system
+whose behaviour you never measured. The checklist below is how we close that gap.
+
+## 0. Decide whether an LLM is the right tool
+
+Not every problem needs a language model. If the task has clear rules (routing by keyword,
+validating a format, calculating a total), ordinary code is cheaper, faster and fully
+predictable. LLMs earn their place where inputs are messy natural language and "good enough with
+human review" is acceptable: understanding free-text requests, extracting fields from varied
+documents, summarising long threads, or drafting text for a person to approve.
+
+It also helps to decide early **who is accountable for the output**. If a wrong answer could cause
+real harm, design the feature so the model assists a person rather than acting alone.
 
 ## 1. Define what "good" means
 
 Write down 30–100 real inputs with the output you'd accept. This becomes your **evaluation set**
 — the only reliable way to know whether a prompt or model change made things better or worse.
 
+### What goes in the evaluation set
+
+- **Typical cases** drawn from real data (with personal information removed).
+- **Edge cases:** very short and very long inputs, mixed languages, typos, irrelevant requests.
+- **Known failure modes:** questions the model should refuse, or hand to a person.
+- **Regression cases:** every production failure you discover, added as you find it.
+
+### How to score it
+
+Some outputs can be checked automatically: does the JSON validate, is the category correct, does
+the answer cite a document that exists? Others need judgement. For those, write a short rubric
+(accurate, complete, appropriate tone, no invented facts) and score a sample by hand. A second
+model can help grade at scale, but calibrate it against human scores before you trust it.
+
+Run the evaluation set on every prompt change, model upgrade and retrieval change. Treat a drop
+in score the way you would treat a failing unit test.
+
 ## 2. Ground it in your data
 
 Most hallucinations come from asking a model to answer from memory. Retrieve the relevant
 documents, pass them in, and require the answer to cite them.
+
+This pattern is usually called **retrieval-augmented generation (RAG)**. Practical points that
+decide whether it works:
+
+- **Chunk documents sensibly.** Split by headings and sections, not arbitrary character counts,
+  so each piece makes sense on its own.
+- **Keep sources fresh.** Decide how updates reach the index — a stale policy document produces
+  confidently wrong answers.
+- **Check retrieval separately.** If the right document isn't retrieved, no prompt will save the
+  answer. Measure retrieval quality on its own.
+- **Allow "I don't know".** Instruct the model to say so when the retrieved context doesn't
+  contain the answer, and test that it does.
 
 ## 3. Constrain the output
 
@@ -34,18 +80,132 @@ const result = Summary.safeParse(JSON.parse(modelOutput))
 if (!result.success) return fallbackToHuman(ticket)
 ```
 
+Validation turns a vague failure ("the model said something odd") into a specific, handled one.
+Many model APIs now support structured output or tool calling that makes valid JSON far more
+likely, but keep the validation anyway: your code should never trust an unchecked response.
+
+For free-text outputs shown to customers, constrain length and format in the prompt, and
+post-process anything that will be rendered (strip unexpected HTML, check links point to your
+own domain).
+
 ## 4. Add guardrails
 
 - Redact personal data you don't need to send.
 - Refuse or route to a human when confidence is low.
 - Rate-limit per user and set hard monthly spend caps.
 
-## 5. Watch it in production
+### Prompt injection
+
+If the model reads content you don't control — emails, web pages, uploaded files, customer
+messages — that content can contain instructions aimed at the model. Treat model output as
+untrusted input to the rest of your system:
+
+- Give the model **only the tools and data it needs** for the task.
+- Require **human approval** for actions with side effects, such as sending messages, issuing
+  refunds or changing records.
+- Keep secrets and system instructions out of anything the model can be tricked into repeating.
+
+### Privacy and data handling
+
+Check what your model provider stores and for how long, where it is processed, and whether your
+data is used for training. Redact fields the model doesn't need. If you operate in India, these
+questions overlap with the [DPDP Rules checklist](/blog/dpdp-rules-software-checklist) for any
+vendor that processes personal data on your behalf.
+
+## 5. Control latency and cost
+
+Users notice slowness before they notice quality. Practical levers:
+
+- **Stream responses** in chat-style interfaces so people see progress immediately.
+- **Use the smallest model that passes your evaluation set** for each step; reserve larger models
+  for the steps that need them.
+- **Cache** answers to repeated questions and embeddings of unchanged documents.
+- **Trim context.** Sending fewer, better-chosen documents is cheaper and often more accurate.
+- **Set timeouts and fallbacks** so a slow provider degrades gracefully instead of hanging.
+
+Estimate cost per request early, multiply by realistic volume, and set alerts well below your
+hard spend cap.
+
+## 6. Design the human hand-off
+
+A good LLM feature knows when to step aside. Decide in advance:
+
+- Which signals trigger a hand-off (low confidence, failed validation, sensitive topics, an
+  explicit request for a person).
+- Where the case goes, and what context travels with it, so the person doesn't start from zero.
+- How the person's final answer is fed back into your evaluation set.
+
+## 7. Watch it in production
 
 Log inputs, outputs, latency and cost (with privacy in mind). Review a sample every week and
 add surprising failures to your evaluation set.
 
+Useful production signals include:
+
+- **Validation failure rate** and **hand-off rate**, tracked over time.
+- **User feedback** — a simple thumbs up or down on answers, with an optional comment.
+- **Latency percentiles**, not just averages.
+- **Cost per successful outcome**, not just cost per request.
+
+When a provider updates a model, re-run your evaluation set before switching. Pin model versions
+where your provider allows it, so changes happen when you choose.
+
+## 8. Roll out gradually
+
+Launch to internal users first, then a small percentage of customers, then everyone. Keep a
+feature flag that turns the AI path off instantly and falls back to the previous experience.
+Gradual rollout is what turns surprises into small, fixable incidents instead of public ones.
+
+## A worked example: support ticket triage
+
+To make the checklist concrete, imagine adding AI triage to a support inbox. Each incoming
+ticket should get a category, a sentiment and a flag for whether a person must handle it.
+
+- **Right tool?** Yes — tickets are free text in several styles and languages, and a wrong
+  category only means a slightly slower reply, because a person still answers.
+- **Evaluation set:** a hundred recent tickets, anonymised, labelled by the support lead,
+  including angry customers, refund requests, spam and messages in Hindi and English.
+- **Grounding:** the prompt includes the list of valid categories with one-line definitions
+  taken from the team's own playbook.
+- **Constrained output:** the schema shown above, validated on every response; anything that
+  fails validation goes to the general queue.
+- **Guardrails:** card numbers and phone numbers are masked before the ticket text is sent;
+  refunds and legal threats always set `needsHuman`.
+- **Monitoring:** agents can correct the category in one click, and every correction becomes a
+  new evaluation case.
+- **Rollout:** a week where AI suggestions are shown but not applied, comparing them with the
+  agents' own choices, before triage is switched on.
+
+None of these steps is complicated on its own. Together they are the difference between a
+feature the support team trusts and one they quietly route around.
+
+## Common mistakes
+
+- **Tuning prompts by feel.** Without an evaluation set, every change is a guess.
+- **Testing only happy paths.** Real users are more creative than your demo script.
+- **Letting the model take actions without review** in the first release.
+- **Ignoring cost until the first invoice.**
+- **Treating launch as the finish line.** LLM features need ongoing evaluation as data, users and
+  models change.
+
+## The checklist, condensed
+
+1. Confirm an LLM is the right tool, and who is accountable for its output.
+2. Build an evaluation set and score every change against it.
+3. Ground answers in retrieved data and allow "I don't know".
+4. Validate structured output; sanitise free text.
+5. Add guardrails for privacy, prompt injection, rate limits and spend.
+6. Control latency and cost deliberately.
+7. Design the hand-off to people.
+8. Monitor, review weekly, and roll out gradually.
+
+If you're deciding where AI fits in your operations, our guide to
+[AI agents for small businesses](/blog/ai-agents-small-business-2026) covers which workflows pay
+off first. And if you're building a support assistant on WhatsApp, read how
+[WhatsApp Business pricing](/blog/whatsapp-business-pricing-2026) affects message design.
+
 <Callout title="Need a second pair of eyes?">
   We run short AI readiness reviews for teams shipping their first LLM feature. [Talk to
-  us](/contact?service=ai-automation).
+  us](/contact?service=ai-automation) or explore our [AI & intelligent automation
+  services](/services/ai-automation).
 </Callout>

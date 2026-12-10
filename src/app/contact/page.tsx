@@ -58,7 +58,7 @@ export default function ContactPage() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href={`https://wa.me/${contact.whatsapp}?text=${whatsappText}`}
+                  href={`${contact.whatsappUrl}?text=${whatsappText}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 rounded-md border border-[#D3E6DB] bg-[#E6F1EA] px-4 py-3.5 text-[#0B5440] transition-colors hover:bg-[#D3E6DB]"

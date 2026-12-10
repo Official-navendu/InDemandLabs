@@ -1,5 +1,6 @@
 ---
 title: "DPDP Rules: what to change in your software before May 2027"
+seoTitle: "DPDP Rules: a software checklist before May 2027"
 description: India's data protection rules are phasing in. A practical checklist for the apps, websites and CRMs that hold your customers' personal data.
 date: 2026-12-08
 category: guides
@@ -21,6 +22,21 @@ controls across all of those takes months, not weeks.
   with a lawyer, and check MeitY's latest notifications: there have been reports of discussions
   about shortening the timeline.
 </Callout>
+
+## Who this affects
+
+If your business decides why and how personal data about people in India is processed — for
+example, customer records, patient details, student information or leads from your website — the
+law treats you as a **Data Fiduciary**, and these obligations are yours. Vendors who process that
+data on your behalf (hosting providers, CRMs, email and messaging platforms, AI services) are
+**Data Processors**; you remain responsible for choosing them carefully and instructing them
+properly.
+
+This includes small businesses. A clinic with a booking app, a coaching institute with an
+admissions form, and a D2C brand with a Shopify store and a WhatsApp list all hold personal data
+that falls within scope. The Act also allows the government to designate certain organisations
+as Significant Data Fiduciaries with additional duties — check with your advisers whether that
+could apply to you.
 
 ## The timeline, in plain terms
 
@@ -79,6 +95,49 @@ If you send customer messages to an AI model, a WhatsApp provider or an analytic
 processing personal data for you. Review what they store, where, and for how long, and redact
 fields the vendor doesn't need.
 
+### 8. Take extra care with children's data
+
+The DPDP Act requires verifiable consent from a parent or lawful guardian before processing a
+child's personal data, and restricts tracking and targeted advertising aimed at children. If your
+product serves schools, coaching, gaming or family services, design age and guardian-consent
+flows deliberately, and confirm the details that apply to you with your lawyer.
+
+## What this looks like system by system
+
+The checklist above applies everywhere, but the work looks different in each system:
+
+- **Website:** consent notices beside every form, a cookie and tracking review, an up-to-date
+  privacy policy, and form submissions stored in one known place rather than scattered inboxes.
+- **Mobile apps:** clear permission requests that match what you actually use, consent captured
+  in-app with the notice version, and account deletion that genuinely deletes.
+- **CRM and sales tools:** consent status stored on each contact, automations that respect
+  withdrawal, retention rules for stale leads, and restricted export rights.
+- **WhatsApp and messaging:** recorded opt-ins, an easy opt-out that removes people from
+  broadcast lists, and limits on what support agents can export. If you run a WhatsApp assistant,
+  our guide to [WhatsApp Business pricing](/blog/whatsapp-business-pricing-2026) covers the cost
+  side of the same flows.
+- **Spreadsheets and exports:** often the biggest blind spot. Replace recurring exports with
+  access-controlled reports, and delete old copies.
+- **Analytics and advertising tools:** check which personal data is shared with them, and whether
+  consent covers that use.
+
+<Figure
+  src="/images/industries/legal-services.jpg"
+  alt="A boardroom with a long table and floor-to-ceiling city views"
+  caption="Compliance decisions sit with leadership and legal advisers; the engineering work is what makes those decisions real in your systems."
+/>
+
+## Common mistakes
+
+- **Treating it as a policy-only project.** A new privacy policy without changes to forms,
+  databases and automations doesn't change what your systems actually do.
+- **Consent banners that don't connect to anything.** If "reject" doesn't stop the tracking, the
+  banner is decoration.
+- **Forgetting backups and logs** when planning deletion and retention.
+- **Leaving vendors until last.** Contract and configuration changes with third parties take time.
+- **Waiting for final clarity.** Most of the work — data maps, access control, retention,
+  logging — is good engineering practice regardless of how details evolve.
+
 ## A sensible order of work
 
 1. **Now:** data map, consent notices on your highest-traffic forms, access control review.
@@ -87,6 +146,52 @@ fields the vendor doesn't need.
 
 Doing it in this order means the riskiest gaps close first, and the work fits into normal
 release cycles instead of a last-minute scramble.
+
+## An example: a multi-branch clinic
+
+Consider a clinic group with a website, a booking app, a WhatsApp number for reminders and a
+practice management system. Applying the checklist might look like this:
+
+- **Data map:** patient details live in the practice system, booking app database, WhatsApp
+  provider, email tool and a reception spreadsheet of call-backs.
+- **Consent:** the booking form shows a short notice explaining what is collected and why, with
+  a separate, optional tick box for health tips on WhatsApp. Both choices are recorded.
+- **Minimisation:** the online form stops asking for information the clinic only needs at the
+  visit itself.
+- **Retention:** unconverted enquiries are deleted after a set period; the call-back spreadsheet
+  is replaced by a queue in the booking system.
+- **Access:** reception sees appointments and contact details; clinical notes stay restricted to
+  clinicians; exports require a manager's role and are logged.
+- **Rights requests:** an admin screen finds a patient across the booking app and messaging
+  lists, exports their data and processes erasure where it applies.
+
+None of this requires a new product — it's a series of focused changes to systems the clinic
+already runs.
+
+## How engineering teams can help
+
+Much of DPDP readiness is software work that fits naturally into existing products:
+
+- A **consent service** that every form and app calls, storing records with notice versions.
+- A **retention scheduler** that deletes or anonymises data on agreed timelines.
+- An **access-request tool** for finding, exporting and erasing one person's data across systems.
+- **Audit logging** on views and exports of personal data.
+- **Role-based access control** reviewed against real job needs.
+
+Built once and reused, these components make compliance a property of your platform rather than a
+yearly scramble. If you're building a new [web app or SaaS product](/services/web-apps-saas) or a
+[mobile app](/services/mobile-apps), designing them in from the start is far cheaper than
+retrofitting them later. Industries that handle sensitive data — [healthcare](/industries/healthcare),
+[fintech](/industries/fintech), [education](/industries/education) and
+[legal services](/industries/legal-services) — tend to benefit most.
+
+## Conclusion
+
+The DPDP Rules give businesses time, but not as much as it seems once you count the systems
+involved. Start with a data map and your highest-traffic consent points, then work through
+records, retention, security, rights requests and vendors in order. Treat it as product and
+engineering work with legal guidance, not a document to sign off, and May 2027 becomes a
+milestone you reach calmly.
 
 <Callout title="Want a quick gap check?">
   We review websites, apps and CRMs for DPDP readiness and fix the gaps in your codebase. [Talk

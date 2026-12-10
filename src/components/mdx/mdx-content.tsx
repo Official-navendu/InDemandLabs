@@ -2,7 +2,7 @@ import Link from "next/link"
 import type { ComponentProps, ComponentType } from "react"
 import * as runtime from "react/jsx-runtime"
 
-import { Callout, Stats } from "./mdx-blocks"
+import { Callout, Figure, Stats } from "./mdx-blocks"
 
 /** Internal links use next/link; external links open safely in a new tab. */
 function Anchor({ href = "", ...props }: ComponentProps<"a">) {
@@ -10,7 +10,7 @@ function Anchor({ href = "", ...props }: ComponentProps<"a">) {
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
 }
 
-const sharedComponents = { a: Anchor, Callout, Stats }
+const sharedComponents = { a: Anchor, Callout, Figure, Stats }
 
 type MDXComponents = Record<string, ComponentType<never>>
 

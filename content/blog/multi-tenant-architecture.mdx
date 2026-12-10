@@ -1,5 +1,6 @@
 ---
 title: "Multi-tenant SaaS architecture: three patterns and when to use each"
+seoTitle: "Multi-tenant SaaS architecture: 3 patterns compared"
 description: Shared tables, schema per tenant or database per tenant — the trade-offs in isolation, cost and complexity, explained plainly.
 date: 2026-08-14
 category: engineering
@@ -7,7 +8,28 @@ tags: [saas, architecture, postgres]
 ---
 
 Every SaaS product has to decide how customers' data is kept apart. The choice is hard to
-change later, so it's worth five minutes of thought now.
+change later, so it's worth five minutes of thought now — and a little more if you expect to
+sell to larger or regulated customers.
+
+In SaaS language, each customer organisation is a **tenant**. A multi-tenant system serves many
+tenants from one codebase and, usually, shared infrastructure. The central question is how much
+infrastructure tenants share, and how the system guarantees that one tenant can never see
+another's data.
+
+## What you're actually trading off
+
+Before comparing patterns, it helps to name the forces involved:
+
+- **Isolation.** How hard is it for a bug or a mistake to expose one tenant's data to another?
+- **Operational cost.** How many databases, schemas, migrations and backups do you run?
+- **Scalability.** Can one very busy tenant slow down everyone else (the "noisy neighbour"
+  problem)?
+- **Customisation.** Can a tenant have custom fields, workflows or retention rules?
+- **Compliance.** Do customers need data in a specific region, separate encryption keys or
+  per-tenant backups and deletion?
+- **Development speed.** How much complexity does the pattern add to everyday feature work?
+
+No pattern wins on all six. The right choice depends on who your customers are.
 
 ## Pattern 1: Shared tables with a tenant ID
 
@@ -24,12 +46,44 @@ create policy tenant_isolation on projects
 **Choose it when:** you have many small customers and want the simplest operations.
 It's the right default for most MVPs.
 
+### How to make it safe
+
+The main risk with shared tables is a query that forgets the tenant filter. Row-level security
+removes most of that risk by making the database apply the filter even when application code
+doesn't. To make it work well:
+
+- **Set the tenant once per request**, from the authenticated session, at the start of a
+  transaction — never from a value the client sends.
+- **Use a database role without the bypass privilege** for the application, so policies always
+  apply. Keep the more powerful role for migrations and administration only.
+- **Index `tenant_id`**, usually as the first column of composite indexes, so filtered queries
+  stay fast as data grows.
+- **Test isolation explicitly:** automated tests that log in as tenant A and assert that tenant
+  B's records are invisible through every API endpoint.
+
+### Strengths and limits
+
+Operations are simple: one schema, one migration path, one backup. Adding a tenant is a single
+row. The limits appear at the extremes — a single huge tenant can dominate shared resources, and
+per-tenant restore or regional hosting is harder because everyone's data lives together.
+
 ## Pattern 2: Schema per tenant
 
 Each customer gets their own schema in a shared database. Isolation is stronger and
 per-customer customisation is easier, but migrations must run across every schema.
 
 **Choose it when:** you have tens to hundreds of mid-size customers with some custom needs.
+
+### What changes in practice
+
+Your application selects the tenant's schema per request (for example by setting the search path
+in PostgreSQL), and queries no longer need a tenant filter. Accidental cross-tenant reads become
+less likely because the tables are physically separate.
+
+The cost moves to operations. Every migration must run against every schema and handle partial
+failures — if schema 87 of 200 fails, you need a way to retry and to know which tenants are on
+which version. Database tooling, connection pooling and monitoring also become more involved as
+the number of schemas grows. This pattern tends to work best when tenant count stays moderate.
 
 ## Pattern 3: Database per tenant
 
@@ -38,8 +92,120 @@ residency — at the highest operational cost.
 
 **Choose it when:** enterprise customers or regulators require hard isolation.
 
+### What it makes possible
+
+- **Data residency:** host a tenant's database in the region their contract requires.
+- **Per-tenant encryption keys**, sometimes managed by the customer.
+- **Independent backups, restores and deletion** without touching anyone else's data.
+- **Performance isolation:** one tenant's heavy reporting can't slow down another's checkout.
+
+### What it costs
+
+You now run a fleet of databases. Provisioning, migrations, monitoring, upgrades and cost
+management all need automation, and cross-tenant reporting (for your own analytics) requires a
+separate pipeline. It's a strong fit for a small number of high-value customers, and an expensive
+default for thousands of small ones.
+
+## A hybrid is common — and sensible
+
+Many mature SaaS products mix patterns: most customers share tables, while a handful of
+enterprise customers get dedicated databases. This works smoothly only if the codebase was
+designed for it from the start:
+
+- **Make the tenant explicit everywhere.** Every request, background job, cache key, file path
+  and log line should carry the tenant identifier.
+- **Route data access through one layer** that knows where each tenant lives, so moving a tenant
+  doesn't mean changing feature code.
+- **Avoid cross-tenant joins** in product features, so tenants can be separated later.
+
+## Beyond the database
+
+Tenant isolation isn't only about tables. Check the other places data leaks:
+
+- **File storage:** prefix object keys by tenant and enforce access in signed URLs.
+- **Caches:** include the tenant in every cache key — a shared cache key is a classic leak.
+- **Search indexes:** filter by tenant at query time, or use separate indexes.
+- **Background jobs and queues:** pass the tenant explicitly and set it before touching data.
+- **Logs and analytics:** avoid writing personal data, and keep tenant context for debugging.
+- **AI features:** when you retrieve documents for a language model, filter retrieval by tenant
+  before anything reaches the prompt. Our [LLM production checklist](/blog/llm-feature-checklist)
+  covers the other guardrails.
+
+## The tenant lifecycle
+
+Tenancy decisions show up most clearly at the start and end of a customer relationship.
+
+### Onboarding
+
+Creating a tenant should be one automated, repeatable operation: create the tenant record, the
+first admin user, default settings and — in schema- or database-per-tenant designs — the schema
+or database itself, fully migrated. If onboarding needs a developer to run scripts by hand, it
+will become a bottleneck the moment sales picks up.
+
+### Changing plans
+
+Plan upgrades often change limits (users, storage, API calls) and sometimes features. Keep
+entitlements in data, checked in one place, rather than scattering plan checks through the
+codebase. Moving a large customer to dedicated infrastructure should be a planned migration with
+a rehearsed runbook, not an emergency.
+
+### Offboarding
+
+When a customer leaves, you need to export their data in a usable format if the contract
+requires it, delete it from primary storage, and make sure it ages out of backups on a known
+schedule. This is far easier when every table, file and cache entry carries a tenant identifier.
+
+## Moving between patterns later
+
+Teams sometimes worry that starting with shared tables locks them in. In practice, moving a
+single tenant out to a dedicated database is a well-understood operation if the groundwork is
+there: copy the tenant's rows into a new database with the same schema, switch the routing layer
+to point at it, verify, and remove the old rows. The groundwork is exactly the discipline
+described above — tenant identifiers everywhere and one data-access layer that decides where a
+tenant lives. Without it, the same move turns into a long, risky project.
+
+## Noisy neighbours
+
+In shared patterns, one tenant's heavy usage can degrade everyone's experience. Common
+mitigations include per-tenant rate limits on APIs, queues that process large imports in the
+background with fair scheduling, read replicas for reporting, and moving the largest tenants to
+dedicated resources once their usage justifies it.
+
+## Common mistakes
+
+- **Trusting a tenant ID from the client** instead of deriving it from the authenticated session.
+- **Forgetting background jobs**, which often run without the request context that set the tenant.
+- **Choosing database-per-tenant on day one** for a product that will have thousands of small
+  customers.
+- **No isolation tests.** If you don't test that tenants can't see each other's data, you're
+  relying on luck.
+- **Treating data deletion as an afterthought.** Contracts and privacy laws increasingly require
+  provable deletion when a customer leaves — see our [DPDP software
+  checklist](/blog/dpdp-rules-software-checklist) for the Indian context.
+
+## How to decide
+
+Ask three questions:
+
+1. **Who are your customers in two years?** Thousands of small teams point to shared tables; a few
+   dozen enterprises point to stronger isolation.
+2. **What will contracts require?** Data residency, dedicated keys and audit demands push towards
+   separate databases for those customers.
+3. **How much operational work can your team absorb?** Every step towards isolation adds
+   automation you must build and maintain.
+
 ## Our default
 
 Start with shared tables and row-level security, design your code so the tenant is always
 explicit, and you can move your largest customers to dedicated databases later without a
 rewrite.
+
+That default keeps your MVP fast and affordable — the cost side is covered in our guide to
+[what a SaaS MVP costs](/blog/saas-mvp-cost) — while leaving a clear path to enterprise-grade
+isolation when customers ask for it.
+
+<Callout title="Planning a SaaS platform?">
+  Our [web app & SaaS development](/services/web-apps-saas) and [cloud & DevOps](/services/cloud-devops)
+  teams design tenancy, security and infrastructure to fit your customers. [Talk to
+  us](/contact?service=web-apps-saas).
+</Callout>

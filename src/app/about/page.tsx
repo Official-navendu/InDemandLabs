@@ -46,7 +46,7 @@ import { faqSchema, pageMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = pageMetadata({
-  title: "About InDemandLabs — AI-First Software & Automation Company",
+  title: "About Us — AI-First Software Studio",
   description:
     "InDemandLabs builds intelligent automation, custom web and mobile software, and digital growth systems for startups, growing businesses, and enterprises worldwide.",
   path: "/about",

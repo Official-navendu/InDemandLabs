@@ -1,5 +1,6 @@
 ---
 title: "Design systems for startups: when (and when not) to build one"
+seoTitle: "Design systems for startups: when to build one"
 description: A design system can speed up a growing team — or slow down a tiny one. How to tell which stage you're at, and what to build first.
 date: 2026-07-22
 category: product-design
@@ -7,7 +8,25 @@ tags: [design, design-systems, ux]
 ---
 
 "We need a design system" is often said too early — and acted on too late. Here's a practical
-way to decide.
+way to decide, what to build first, and how to keep the system useful instead of letting it
+become a museum of components nobody uses.
+
+## What a design system actually is
+
+A design system is the shared set of decisions, components and rules that lets a team build
+consistent interfaces without re-deciding the basics every time. It usually has three layers:
+
+- **Foundations (design tokens):** colour, typography, spacing, radius, shadows and motion,
+  defined once and used by both design files and code.
+- **Components:** reusable building blocks such as buttons, form fields, dialogs and tables,
+  built once with their states (hover, focus, disabled, error, loading) and accessibility
+  behaviour included.
+- **Guidelines:** short rules about when to use which component, how to write interface copy,
+  and what accessibility standards every screen must meet.
+
+A Figma library on its own is not a design system, and neither is a folder of React components.
+The value comes from the two matching — designers and engineers using the same names, the same
+tokens and the same components.
 
 ## Signs you need one
 
@@ -15,10 +34,25 @@ way to decide.
 - Engineers rebuild buttons, inputs and modals in every feature.
 - Small UI changes take days because they touch dozens of screens.
 
+### Other signals worth noticing
+
+- **Accessibility bugs keep recurring.** Focus states, contrast and keyboard behaviour get fixed
+  in one place and broken in another.
+- **Code review keeps catching visual inconsistencies.** Reviewers spend time on pixel details
+  instead of logic.
+- **You're about to add a second product or platform.** A web app plus a mobile app, or a
+  customer app plus an internal tool, is the classic moment when shared foundations pay off.
+- **New hires take weeks to produce consistent UI.** A system shortens onboarding because the
+  right answer is already written down.
+
 ## Signs you don't (yet)
 
 - You're still searching for product–market fit and the UI changes weekly.
 - One designer and two engineers can keep everything in their heads.
+
+In that stage, speed of learning matters more than consistency. Use a well-maintained component
+library, keep a small set of colour and spacing variables, and spend your design time on
+understanding users. A premature system freezes decisions you haven't finished making.
 
 ## Start small
 
@@ -30,7 +64,136 @@ You don't need a 200-component library. Start with:
 
 Grow it only when a pattern appears three times.
 
+### Getting tokens right
+
+Name tokens by purpose, not by value. `color-text-muted` survives a rebrand; `grey-500` does not.
+A practical structure has two levels: a small palette of raw values, and semantic tokens
+(`surface`, `text-primary`, `border-subtle`, `accent`) that point to them. Components only use
+semantic tokens, which makes themes, dark mode and future brand changes far cheaper.
+
+### Building the first components
+
+For each component, define every state before it ships: default, hover, focus-visible, active,
+disabled, loading and error where relevant. Bake in accessibility from the start — proper labels,
+keyboard support, visible focus and sufficient contrast. Fixing these once in a shared component
+is the single biggest accessibility win a small team can get.
+
+### Writing rules people will read
+
+Keep guidance short and example-led. "Use a primary button for the one main action on a screen;
+use secondary buttons for everything else" is more useful than a page of theory. Put the rules
+next to the components (in Storybook, your docs site or the Figma file) so they are found when
+they are needed.
+
+## Build, adopt or adapt?
+
+Most startups should not build a design system from scratch. There are three realistic options:
+
+- **Adopt** an established library as-is. Fastest, but your product will look like many others.
+- **Adapt** an unstyled or lightly styled component library and apply your own tokens. This is
+  our default recommendation: you get accessible behaviour for free and keep your own visual
+  identity.
+- **Build** your own components. Justified when your product has highly specialised interfaces
+  (data-dense dashboards, editors, design tools) that generic libraries handle poorly.
+
+## Accessibility belongs in the system, not in each feature
+
+Accessibility is one of the strongest arguments for a design system in a small team. When every
+feature builds its own dropdown, every feature can get keyboard navigation, focus management and
+screen reader labels wrong in its own way. When there is one dropdown, it only has to be right
+once.
+
+Practical things to settle at the system level:
+
+- **Colour contrast.** Check text and interactive elements against WCAG contrast guidance when
+  you define tokens, so individual screens can't accidentally fail it.
+- **Focus styles.** Define one clearly visible focus indicator and never remove it in components.
+- **Hit areas.** Set a minimum touch target size for buttons, icons and links on mobile.
+- **Form patterns.** Labels, help text, required markers and error messages should follow one
+  pattern, announced correctly to assistive technology.
+- **Motion.** Respect the user's reduced-motion preference in every animated component.
+
+Getting these right in shared components protects every future feature, including the ones built
+in a hurry before a launch.
+
+## Design systems across web and mobile
+
+If you ship both a web app and a mobile app, the system's job changes slightly. Components can't
+always be shared as code between platforms, but **tokens and rules can**. Keep one source of
+colour, type and spacing decisions, generate platform-specific values from it, and accept that a
+native date picker on iOS should look like iOS. Consistency means the product feels like one
+brand with one set of behaviours — not that every pixel is identical everywhere.
+
+This is particularly relevant when a [mobile app](/services/mobile-apps) is added to an existing
+web product. Agreeing on shared foundations before the mobile work starts avoids two slightly
+different brands evolving in parallel.
+
+## How designers and engineers work with it day to day
+
+The system only saves time if it sits in the normal workflow:
+
+- **Designers** start new screens from library components and only draw something new when the
+  library genuinely lacks it — and flag it as a candidate for the system.
+- **Engineers** build features from coded components, and raise a request instead of quietly
+  creating a one-off variant.
+- **Reviews** check for system usage: a pull request that introduces a hard-coded colour or a new
+  button style gets a comment, just like a missing test would.
+- **Releases** of the system are small and frequent, so feature teams can upgrade without fear.
+
+## Common mistakes
+
+- **Designing a system before designing a product.** Components should come from real screens,
+  not from imagined future needs.
+- **Letting Figma and code drift apart.** If the design file says one thing and the codebase
+  another, people stop trusting both. Treat the coded components as the source of truth and
+  update design files to match.
+- **Too many variants.** Seven button styles are a sign of undecided design, not flexibility.
+- **No owner.** A system without someone responsible for it decays within months. It doesn't need
+  a full-time team — a designer and an engineer with a few hours a week is enough at first.
+- **Skipping documentation of "why".** Without the reasoning, people work around components
+  instead of using them.
+
+## Keeping it alive
+
+Treat the design system like a product with its own small roadmap:
+
+1. **Collect requests** from feature teams in one place.
+2. **Promote patterns** into the system only after they have proved useful in real features.
+3. **Version changes** and announce them, especially breaking ones.
+4. **Measure adoption** by checking how much of the interface uses system components and tokens.
+5. **Retire** components that nobody uses, so the system stays small enough to understand.
+
+## How a design system pays back
+
+The benefits are mostly about time and quality. Teams spend less time debating basic decisions,
+features ship with fewer visual and accessibility bugs, and redesigns become a matter of changing
+tokens rather than rewriting screens. Those benefits grow with team size and product surface,
+which is exactly why timing matters: too early and you pay the cost without the benefit, too
+late and you pay for a painful clean-up first.
+
 <Callout title="Design + engineering, one team">
   Our [UI/UX design](/services/ui-ux-design) and engineering teams build design systems that ship as
   real, accessible components.
 </Callout>
+
+## A practical first month
+
+If you've decided it's time, a realistic first month looks like this:
+
+- **Week 1:** audit existing screens, list duplicated components, and agree on token names.
+- **Week 2:** implement tokens in code and design files; rebuild the button and form inputs.
+- **Week 3:** add dialog, toast, card, table and tabs, each with full states and keyboard support.
+- **Week 4:** write the one-page rules, migrate one real feature onto the system, and fix what
+  that migration reveals.
+
+From there, grow the system as your product grows. If you're building a new
+[SaaS product](/services/web-apps-saas) or a [website](/services/websites) and want a system that
+designers and engineers actually share, [talk to us](/contact?service=ui-ux-design) about where
+to start.
+
+## Conclusion
+
+A design system is a tool for scale, not a badge of maturity. Build it when inconsistency and
+duplicated work are slowing you down, start with tokens and a handful of well-made components,
+and grow it from real product needs. Done that way, it makes every future feature faster to
+design, easier to build and more accessible for the people using it.

@@ -142,7 +142,7 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
   "ai-automation": {
     slug: "ai-automation",
     name: "AI & Intelligent Automation",
-    metaTitle: "AI & Intelligent Automation Services — Custom AI Agents & Workflows",
+    metaTitle: "AI Agents & Intelligent Automation Services",
     metaDescription:
       "AI-powered business transformation beyond basic chatbots: custom AI agents, voice AI, CRM and WhatsApp workflow automation, and enterprise system integrations.",
     hero: {
@@ -595,7 +595,7 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
   websites: {
     slug: "websites",
     name: "Website Development",
-    metaTitle: "Website Development Services — High-Performance Business Websites",
+    metaTitle: "Website Development Services",
     metaDescription:
       "Business-focused website development with Next.js, React, WordPress, Shopify, and WooCommerce — engineered for credibility, speed, Core Web Vitals, and conversion.",
     hero: {
@@ -867,7 +867,7 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
   "mobile-apps": {
     slug: "mobile-apps",
     name: "App Development",
-    metaTitle: "App Development Services — Web, SaaS & Mobile Applications",
+    metaTitle: "Web, SaaS & Mobile App Development",
     metaDescription:
       "Custom web applications, SaaS platforms, and iOS/Android mobile apps built around your business processes, user experience, and scalable cloud architecture.",
     hero: {
@@ -1145,9 +1145,9 @@ export const flagshipServices: Record<FlagshipSlug, FlagshipServicePageData> = {
   "digital-marketing": {
     slug: "digital-marketing",
     name: "Digital Marketing & Growth",
-    metaTitle: "Digital Marketing & Growth — SEO, AEO/GEO, Paid Ads & CRO",
+    metaTitle: "Digital Marketing: SEO, AEO/GEO & Paid Ads",
     metaDescription:
-      "Complete digital growth strategy focused on qualified traffic, leads, and conversions: technical SEO, Answer Engine & Generative Engine Optimization (AEO/GEO), Google & Meta Ads, and CRO.",
+      "Digital growth focused on qualified traffic, leads and conversions: technical SEO, AI search optimization (AEO/GEO), Google & Meta Ads, and CRO.",
     hero: {
       eyebrow: "Digital Marketing & Growth",
       headline: "Build Visibility. Attract the Right Audience. Drive Sustainable Growth.",

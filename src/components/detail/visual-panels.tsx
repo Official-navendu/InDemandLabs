@@ -37,7 +37,7 @@ export function ChallengeVsSolutionSplit({
           {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
         </div>
 
-        <RevealBlock className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+        <RevealBlock className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left 7 cols: Business Friction Points */}
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {challenges.map((ch, idx) => (
@@ -184,7 +184,7 @@ export function MultiDeviceComposition({
         surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
       )}
     >
-      <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
@@ -203,11 +203,11 @@ export function MultiDeviceComposition({
         <RevealBlock aria-hidden className="relative lg:col-span-7">
           <div className="overflow-hidden rounded-2xl border border-[#E7E2D4] bg-white shadow-[0_24px_60px_-34px_rgb(10_38_32/0.3)]">
             <div className="flex items-center justify-between border-b border-[#E7E2D4] bg-[#FAF8F2] px-4 py-2.5">
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-[#D6CFBB]" />
                 <span className="size-2.5 rounded-full bg-[#D6CFBB]" />
                 <span className="size-2.5 rounded-full bg-[#D6CFBB]" />
-                <span className="ml-2 font-mono text-[0.6875rem] text-[#4F5D57]">{desktopUrl}</span>
+                <span className="ml-2 truncate font-mono text-[0.6875rem] text-[#4F5D57]">{desktopUrl}</span>
               </div>
               <span className="rounded-full bg-[#E6F1EA] px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold text-[#0F6B52]">
                 Concept Interface

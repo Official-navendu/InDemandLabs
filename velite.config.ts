@@ -28,6 +28,8 @@ const posts = defineCollection({
     .object({
       path: s.path(),
       title: s.string().max(110),
+      /** Optional shorter title for search results (the H1 keeps `title`) */
+      seoTitle: s.string().max(60).optional(),
       description: s.string().max(200),
       date: s.isodate(),
       updated: s.isodate().optional(),

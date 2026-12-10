@@ -145,6 +145,7 @@ export const footerNav = {
     { label: "About Us", href: "/about" },
     { label: "Our Work", href: "/work" },
     { label: "Global Presence", href: "/global-presence" },
+    { label: "Engagement & Pricing", href: "/engagement" },
     { label: "Insights & Blogs", href: "/blog" },
   ],
   legal: [

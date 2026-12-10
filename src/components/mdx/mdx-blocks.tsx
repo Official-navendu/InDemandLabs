@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 /** Components available inside MDX content files. */
 
 export function Callout({ title, children }: { title?: string; children: React.ReactNode }) {
@@ -23,5 +25,39 @@ export function Stats({ items }: { items: { value: string; label: string }[] }) 
         </div>
       ))}
     </dl>
+  )
+}
+
+/**
+ * A captioned, lazily loaded image inside an article. Only point `src` at files that
+ * exist in /public; `alt` describes the image for screen readers.
+ */
+export function Figure({
+  src,
+  alt,
+  caption,
+  width = 1600,
+  height = 1000,
+}: {
+  src: string
+  alt: string
+  caption?: string
+  width?: number
+  height?: number
+}) {
+  return (
+    <figure className="not-prose my-10">
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(min-width: 1024px) 44rem, 92vw"
+        className="aspect-[16/9] w-full rounded-xl border border-[#E7E2D4] object-cover"
+      />
+      {caption && (
+        <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</figcaption>
+      )}
+    </figure>
   )
 }

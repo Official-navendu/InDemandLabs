@@ -66,7 +66,7 @@ export function IndustryOverview({
 }) {
   return (
     <section className="border-y border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-22">
-      <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A2620] md:text-3xl">
@@ -538,7 +538,7 @@ export function IndustryFAQs({
 }) {
   return (
     <section aria-labelledby={id} className="bg-[#FAF8F2] py-16 md:py-24">
-      <div className="container-page grid gap-10 lg:grid-cols-12">
+      <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="eyebrow mb-4">FAQ</p>
           <h2 id={id} className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">

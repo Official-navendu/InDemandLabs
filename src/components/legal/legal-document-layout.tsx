@@ -193,7 +193,7 @@ export function LegalDocumentLayout({
                     {siteConfig.contact.email}
                   </a>
                   <a
-                    href={`tel:${siteConfig.contact.phone}`}
+                    href={siteConfig.contact.phoneHref}
                     className="inline-flex items-center gap-2 text-[#0F6B52] hover:underline"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />

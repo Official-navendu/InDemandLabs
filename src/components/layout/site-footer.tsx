@@ -76,7 +76,7 @@ function SocialIcons() {
     },
     {
       name: "WhatsApp",
-      href: `https://wa.me/${contact.whatsapp}`,
+      href: contact.whatsappUrl,
       hoverClass: "hover:border-[#25D366] hover:bg-[#25D366] hover:text-white",
       svg: (
         <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden>
@@ -189,7 +189,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href={`tel:${contact.phone}`}
+                  href={contact.phoneHref}
                   className="inline-flex items-center gap-2 font-medium text-[#B4C4BC] transition-colors hover:text-[#F0C75E]"
                 >
                   <Phone aria-hidden className="size-4 shrink-0 text-[#F0C75E]" />
@@ -225,7 +225,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href={`tel:${contact.phone}`}
+                  href={contact.phoneHref}
                   className="inline-flex items-center gap-2 font-medium text-[#B4C4BC] transition-colors hover:text-[#F0C75E]"
                 >
                   <Phone aria-hidden className="size-4 shrink-0 text-[#F0C75E]" />

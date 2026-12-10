@@ -82,7 +82,7 @@ function MockupSurface({
           <span className="h-1.5 w-1.5 rounded-full bg-[#D4A537]" />
           {card.badge}
         </span>
-        <span className={`text-[11px] font-medium ${dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}`}>
+        <span className={`text-xs font-medium ${dark ? "text-[#B4C4BC]" : "text-[#4F5D57]"}`}>
           Illustrative UI
         </span>
       </div>
@@ -120,7 +120,7 @@ function MockupSurface({
         ))}
       </div>
       {card.footerNote && (
-        <p className={`mt-3 text-[11px] ${dark ? "text-[#9AA59F]" : "text-[#4F5D57]"}`}>{card.footerNote}</p>
+        <p className={`mt-3 text-xs ${dark ? "text-[#9AA59F]" : "text-[#4F5D57]"}`}>{card.footerNote}</p>
       )}
     </div>
   )
@@ -149,7 +149,7 @@ export function SplitHeroWithFloatingUI({
       }
     >
       <div className="mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-20 lg:pt-32">
-        <div className={darkTheme ? "[&_a]:text-[#B4C4BC] [&_li]:text-[#B4C4BC]" : ""}>
+        <div className={darkTheme ? "[&_a]:text-[#B4C4BC] [&_li]:text-[#B4C4BC] [&_[aria-current]]:text-[#F7F5EE]" : ""}>
           <Breadcrumbs
             items={[
               { name: "Industries", path: "/industries" },
@@ -171,7 +171,9 @@ export function SplitHeroWithFloatingUI({
             </span>
             <h1
               className={`mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight sm:text-[44px] lg:text-[50px] ${
-                darkTheme ? "text-[#F7F5EE]" : "text-[#0A2620]"
+                darkTheme
+                  ? "text-[#F7F5EE] [&_em]:bg-[linear-gradient(115deg,#8fe0bf_0%,#f4c96b_100%)]!"
+                  : "text-[#0A2620]"
               }`}
             >
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
@@ -248,7 +250,7 @@ export function FullBleedOverlayHero({
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-20 lg:pt-36">
-        <div className="[&_a]:text-[#CFE3D7] [&_li]:text-[#CFE3D7]">
+        <div className="[&_a]:text-[#CFE3D7] [&_li]:text-[#CFE3D7] [&_[aria-current]]:text-[#F7F5EE]">
           <Breadcrumbs
             items={[
               { name: "Industries", path: "/industries" },
@@ -262,7 +264,7 @@ export function FullBleedOverlayHero({
             <span className="inline-flex items-center gap-2 rounded-full border border-[#2A5E4E] bg-[#0F3329]/90 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F0C75E]">
               {data.name}
             </span>
-            <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#F7F5EE] sm:text-[46px] lg:text-[52px]">
+            <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#F7F5EE] [&_em]:bg-[linear-gradient(115deg,#8fe0bf_0%,#f4c96b_100%)]! sm:text-[46px] lg:text-[52px]">
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
             </h1>
             <p className="mt-5 max-w-2xl text-[16px] leading-[1.65] text-[#E2EFE7] sm:text-[17px]">
@@ -297,7 +299,7 @@ export function DeepEmeraldCommandHero({
   return (
     <section className="relative overflow-hidden border-b border-[#1C4A3D] bg-[#0A2620] text-[#F7F5EE]">
       <div className="mx-auto max-w-7xl px-6 pb-16 pt-28 sm:px-8 lg:px-10 lg:pb-20 lg:pt-32">
-        <div className="[&_a]:text-[#B4C4BC] [&_li]:text-[#B4C4BC]">
+        <div className="[&_a]:text-[#B4C4BC] [&_li]:text-[#B4C4BC] [&_[aria-current]]:text-[#F7F5EE]">
           <Breadcrumbs
             items={[
               { name: "Industries", path: "/industries" },
@@ -311,7 +313,7 @@ export function DeepEmeraldCommandHero({
             <span className="inline-flex items-center gap-2 rounded-full border border-[#2A5E4E] bg-[#0F3329] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F0C75E]">
               {data.name}
             </span>
-            <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#F7F5EE] sm:text-[44px] lg:text-[50px]">
+            <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#F7F5EE] [&_em]:bg-[linear-gradient(115deg,#8fe0bf_0%,#f4c96b_100%)]! sm:text-[44px] lg:text-[50px]">
               <AccentText text={data.hero.headline} accent={data.hero.accent} />
             </h1>
             <p className="mt-5 max-w-xl text-[16px] leading-[1.65] text-[#B4C4BC] sm:text-[17px]">
@@ -735,7 +737,7 @@ export function AssistantConversationPreview({
                 <span className="text-[13px] font-bold text-[#F7F5EE]">
                   Illustrative Assistant Workflow
                 </span>
-                <span className="rounded-full bg-[#164336] px-3 py-1 text-[11px] font-semibold text-[#F0C75E]">
+                <span className="rounded-full bg-[#164336] px-3 py-1 text-xs font-semibold text-[#F0C75E]">
                   Simulated Preview
                 </span>
               </div>

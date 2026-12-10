@@ -15,7 +15,7 @@ import { homeFaqs } from "@/data/home"
 import { faqSchema, pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: `${siteConfig.name} — AI agents, automation & software development company in India`,
+  title: `${siteConfig.name} — AI Agents & Software Development, India`,
   description:
     "AI agents, workflow automation, SaaS, web and mobile apps — designed and built by a senior studio in India for startups, SMBs and enterprises worldwide.",
   path: "/",

@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata: Metadata = pageMetadata({
   title: "Global Presence — Markets We Serve",
   description:
-    "InDemandLabs delivers AI automation, software engineering, and digital growth services remotely for organizations across the United States, United Kingdom, Canada, and India.",
+    "InDemandLabs delivers AI automation, software engineering and digital growth services remotely to organizations in the US, UK, Canada and India.",
   path: "/global-presence",
 })
 

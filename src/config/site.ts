@@ -13,9 +13,12 @@ export const siteConfig = {
   contact: {
     email: "info@indemandlabs.com",
     careersEmail: "careers@indemandlabs.com",
-    phone: "9315354029",
-    whatsapp: "918434400184",
-    whatsappDisplay: "+91 84344 00184",
+    /** One number for calls and WhatsApp. Change it here and every page follows. */
+    phone: "+91 93153 54029",
+    phoneHref: "tel:+919315354029",
+    whatsapp: "919315354029",
+    whatsappDisplay: "+91 93153 54029",
+    whatsappUrl: "https://wa.me/919315354029",
     bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://cal.com/indemandlabs/intro",
   },
   address: {

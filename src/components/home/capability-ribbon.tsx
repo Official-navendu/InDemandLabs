@@ -48,16 +48,11 @@ function Track({ items, light }: { items: string[]; light?: boolean }) {
 
 const ribbon = "py-4 text-white shadow-[0_20px_40px_-20px_rgb(10_38_32/0.45)] md:py-5"
 
-/**
- * Two parallel ribbons of capabilities — energy between the hero and the services.
- * Both strips sit in one rotated wrapper, so they stay exactly parallel; the wrapper
- * overhangs the viewport so the tilted ends never show, and the tilt eases off on
- * smaller screens. Horizontal overflow is clipped without clipping the shadows.
- */
+/** Two straight, parallel ribbons of capabilities between the hero and the services. */
 export function CapabilityRibbon() {
   return (
-    <section aria-label="What we build" className="relative overflow-x-clip py-9 sm:py-11 lg:py-14">
-      <div className="-mx-16 -rotate-[0.75deg] space-y-2.5 sm:-rotate-1 sm:space-y-3 lg:-rotate-[1.5deg] lg:space-y-3.5">
+    <section aria-label="What we build" className="relative overflow-x-clip py-8 sm:py-10 lg:py-12">
+      <div className="space-y-2.5 sm:space-y-3">
         <div className={`bg-brand-gradient ${ribbon}`}>
           <Track items={rowA} light />
         </div>
