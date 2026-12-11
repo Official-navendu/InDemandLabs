@@ -56,7 +56,9 @@ export function Figure({
         className="aspect-[16/9] w-full rounded-xl border border-[#E7E2D4] object-cover"
       />
       {caption && (
-        <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</figcaption>
+        <figcaption className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
+          {caption}
+        </figcaption>
       )}
     </figure>
   )

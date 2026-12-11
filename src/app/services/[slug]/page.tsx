@@ -85,7 +85,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           Get a quote <ArrowUpRight aria-hidden />
         </Link>
         {detail.plannerType && (
-          <Link href="/contact#planner" className={buttonVariants({ variant: "outline", size: "lg" })}>
+          <Link
+            href="/contact#planner"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
+          >
             See a typical timeline
           </Link>
         )}
@@ -166,7 +169,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <p className="eyebrow mb-5">Technology</p>
-            <h2 className="text-[1.625rem] md:text-[2.125rem]">Tools we use</h2>
+            <h2 className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]">
+              Tools we use
+            </h2>
             <ul className="mt-8 flex flex-wrap gap-2">
               {detail.tech.map((t) => (
                 <li key={t} className="rounded-full border px-3.5 py-1.5 font-mono text-sm">
@@ -177,7 +182,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </div>
           <div>
             <p className="eyebrow mb-5">Deliverables</p>
-            <h2 className="text-[1.625rem] md:text-[2.125rem]">What you walk away with</h2>
+            <h2 className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]">
+              What you walk away with
+            </h2>
             <ul className="mt-8 border-t">
               {detail.deliverables.map((d) => (
                 <li key={d} className="flex items-center gap-3 border-b py-3.5">
@@ -195,7 +202,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-5">FAQ</p>
-            <h2 id="faq-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+            <h2
+              id="faq-title"
+              className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               {service.name} questions
             </h2>
           </div>
@@ -221,7 +231,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                       className="size-4 transition-transform group-hover:translate-x-1"
                     />
                   </span>
-                  <span className="mt-1.5 block text-sm text-muted-foreground">{rel.blurb}</span>
+                  <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-muted-foreground">
+                    {rel.blurb}
+                  </span>
                 </Link>
               </li>
             )

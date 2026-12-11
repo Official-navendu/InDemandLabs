@@ -153,7 +153,7 @@ export function AgentDemo() {
                   <dd className="mt-1 font-bold">{demo.after}</dd>
                 </div>
               </dl>
-              <p className="mt-3 text-xs text-muted-foreground">
+              <p className="mt-3 text-sm text-muted-foreground">
                 Illustrative example of a typical workflow.
               </p>
             </div>
@@ -174,7 +174,7 @@ export function AgentDemo() {
                     style={{ "--i": i + 1 } as React.CSSProperties}
                     className="step-in relative flex gap-4"
                   >
-                    <span className="bg-[#0F6B52] relative z-10 grid size-7 shrink-0 place-items-center rounded-full border border-[#2A5E4E] text-xs font-bold text-white">
+                    <span className="relative z-10 grid size-7 shrink-0 place-items-center rounded-full border border-[#2A5E4E] bg-[#0F6B52] text-xs font-bold text-white">
                       {i + 1}
                     </span>
                     <span className="pt-0.5">

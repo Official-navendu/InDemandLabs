@@ -123,11 +123,10 @@ export function SiteFooter() {
         {/* Top brand identity bar (does not add a 5th column) */}
         <div className="mb-10 flex flex-col gap-3 border-b border-[#1C4A3D] pb-8 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" aria-label="InDemand Labs — home" className="inline-block w-fit">
-            <Logo variant="white" className="h-9 w-auto sm:h-10" />
+            <Logo variant="white" className="h-12 w-auto" taglineClassName="text-[10px]" />
           </Link>
-          <p className="max-w-md text-sm text-[#B4C4BC]">
-            {siteConfig.tagline} AI automation, web platforms, and digital growth for clients
-            globally.
+          <p className="max-w-md text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+            AI automation, web platforms, and digital growth for clients globally.
           </p>
         </div>
 
@@ -249,7 +248,7 @@ export function SiteFooter() {
 
       {/* Copyright Bar */}
       <div className="relative border-t border-[#1C4A3D] bg-[var(--dark-bg)]">
-        <div className="container-page flex flex-col gap-4 py-6 text-xs text-[#B4C4BC] sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-4 py-6 text-sm text-[#B4C4BC] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 InDemand Labs. · Serving clients globally.</p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {footerNav.legal.map((l) => (

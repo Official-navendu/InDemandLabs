@@ -116,7 +116,7 @@ export function ProjectPlanner() {
           <div className="flex flex-wrap items-start justify-between gap-6 border-b p-6 md:p-8">
             <div className="max-w-md">
               <p className="font-display text-xl font-bold md:text-2xl">{type.label}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{type.summary}</p>
+              <p className="mt-2 text-[0.9375rem] text-muted-foreground">{type.summary}</p>
             </div>
             <div className="sm:text-right">
               <p className="font-display text-4xl leading-none font-extrabold md:text-5xl">
@@ -203,13 +203,13 @@ export function ProjectPlanner() {
           </div>
 
           {/* Totals */}
-          <div className="grid border-t sm:grid-cols-3">
+          <div className="grid border-t sm:grid-cols-2">
             <dl className="contents">
-              <div className="border-b p-6 sm:border-r sm:border-b-0 md:px-8">
+              <div className="border-b p-6 sm:border-r md:px-8">
                 <dt className="eyebrow">Typical team</dt>
-                <dd className="mt-2 text-sm leading-relaxed">{type.team.join(" · ")}</dd>
+                <dd className="mt-2 text-[0.9375rem] leading-relaxed">{type.team.join(" · ")}</dd>
               </div>
-              <div className="border-b p-6 sm:border-r sm:border-b-0 md:px-8">
+              <div className="border-b p-6 md:px-8">
                 <dt className="eyebrow">Indicative budget</dt>
                 <dd className="mt-2">
                   <span className="font-display text-xl tabular-nums">
@@ -221,16 +221,16 @@ export function ProjectPlanner() {
                 </dd>
               </div>
             </dl>
-            <div className="flex flex-col justify-center gap-2 p-6 md:px-8">
+            <div className="flex flex-col items-stretch gap-3 p-6 sm:col-span-2 sm:flex-row-reverse sm:items-center sm:justify-between md:px-8">
               <Link
                 href={`/contact?project=${type.id}&scope=${scope.id}#contact-form`}
-                className={buttonVariants({ className: "w-full" })}
+                className={buttonVariants({ className: "h-11 w-full sm:w-auto sm:px-6" })}
               >
                 Get a detailed estimate <ArrowUpRight aria-hidden />
               </Link>
               <Link
                 href={`/services/${type.serviceSlug}`}
-                className="text-center text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                className="text-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
               >
                 How we build this
               </Link>
@@ -243,7 +243,7 @@ export function ProjectPlanner() {
           </p>
         </div>
       </div>
-      <p className="mt-6 text-xs text-muted-foreground">
+      <p className="mt-6 text-sm text-muted-foreground">
         Timelines and budgets are indicative for a typical project. Your fixed quote comes after a
         free discovery call.
       </p>

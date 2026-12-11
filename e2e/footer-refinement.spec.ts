@@ -20,7 +20,7 @@ test.describe("Footer Layout Refinement QA", () => {
 
     // Contact Details: email + phone + 5 social icons
     await expect(footer.locator('a[href="mailto:info@indemandlabs.com"]').first()).toBeVisible()
-    await expect(footer.locator('a[href="tel:9315354029"]').first()).toBeVisible()
+    await expect(footer.locator('a[href="tel:+919315354029"]').first()).toBeVisible()
 
     for (const social of ["Facebook", "LinkedIn", "Instagram", "X", "WhatsApp"]) {
       const iconLink = footer.getByRole("link", { name: `InDemand Labs on ${social}` }).first()
@@ -32,8 +32,8 @@ test.describe("Footer Layout Refinement QA", () => {
     // Copyright bar text & exact 3 legal links (no social text links in copyright bar)
     await expect(footer).toContainText("© 2026 InDemand Labs. · Serving clients globally.")
     const legalLinks = [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "/terms" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
       { label: "Cookie Policy", href: "/cookie-policy" },
     ]
     for (const l of legalLinks) {
@@ -68,7 +68,7 @@ test.describe("Footer Layout Refinement QA", () => {
 
     // Contact Details is visible directly without accordion
     await expect(footer.getByRole("heading", { level: 2, name: "Contact Details" })).toBeVisible()
-    await expect(footer.locator('a[href="tel:9315354029"]:visible')).toHaveCount(1)
+    await expect(footer.locator('a[href="tel:+919315354029"]:visible')).toHaveCount(1)
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 1,

@@ -32,13 +32,13 @@ export function SectionHeader({
       <Kicker tone={tone} className="mb-5">
         {eyebrow}
       </Kicker>
-      <h2 id={id} className="text-[1.75rem] leading-[1.2] sm:text-[2rem] lg:text-[2.5rem]">
+      <h2 id={id} className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]">
         {title}
       </h2>
       {intro && (
         <p
           className={cn(
-            "mt-4 text-[0.95rem] leading-[1.65] text-muted-foreground md:text-[1.0625rem]",
+            "mt-5 text-lg leading-relaxed text-muted-foreground",
             center && "mx-auto max-w-2xl",
           )}
         >

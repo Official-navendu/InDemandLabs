@@ -69,7 +69,7 @@ export function IndustryOverview({
       <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A2620] md:text-3xl">
+          <h2 className="mt-3 text-[1.875rem] leading-[1.1] font-bold tracking-tight text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]">
             {title}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#4F5D57]">{description}</p>
@@ -81,7 +81,7 @@ export function IndustryOverview({
               className="rounded-2xl border border-[#E7E2D4] bg-white p-5 shadow-[0_12px_28px_-24px_rgb(10_38_32/0.16)]"
             >
               <h3 className="text-base font-bold text-[#0A2620]">{h.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{h.detail}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{h.detail}</p>
             </div>
           ))}
         </div>
@@ -110,15 +110,12 @@ export function IndustryChallenges({
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
-            <li
-              key={item.title}
-              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
-            >
+            <li key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
               <span className="font-mono text-xs font-semibold text-[#0F6B52]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-2 text-lg font-bold text-[#0A2620]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{item.detail}</p>
             </li>
           ))}
         </ol>
@@ -171,7 +168,7 @@ export function IndustrySolutions({
                 <Layers aria-hidden className="size-4" />
               </span>
               <h3 className="mt-4 text-lg font-bold text-[#0A2620]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{item.detail}</p>
             </article>
           ))}
         </div>
@@ -205,26 +202,28 @@ export function AIIndustrySolutions({
               <Bot aria-hidden className="size-4" />
               {eyebrow}
             </p>
-            <h2 id={id} className="mt-3 text-2xl font-bold text-[#F7F5EE] md:text-3xl">
+            <h2
+              id={id}
+              className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#F7F5EE] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               {title}
             </h2>
-            {intro && <p className="mt-3 text-sm leading-relaxed text-[#B4C4BC] md:text-base">{intro}</p>}
+            {intro && <p className="mt-3 text-lg leading-relaxed text-[#B4C4BC]">{intro}</p>}
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-5"
-              >
+              <div key={item.title} className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-5">
                 <h3 className="text-base font-bold text-[#F7F5EE]">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#B4C4BC]">{item.detail}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+                  {item.detail}
+                </p>
               </div>
             ))}
           </div>
 
           {guardrailNote && (
-            <p className="mt-6 rounded-xl border border-[#2A5E4E] bg-[#071C17] px-4 py-3 text-xs leading-relaxed text-[#B4C4BC]">
+            <p className="mt-6 rounded-xl border border-[#2A5E4E] bg-[#071C17] px-4 py-3 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
               <span className="font-semibold text-[#F0C75E]">Operational scope:</span>{" "}
               {guardrailNote}
             </p>
@@ -259,13 +258,10 @@ export function SoftwarePlatforms({
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {groups.map((grp) => (
-            <article
-              key={grp.title}
-              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
-            >
+            <article key={grp.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
               <h3 className="text-lg font-bold text-[#0A2620]">{grp.title}</h3>
-              <p className="mt-1.5 text-sm text-[#4F5D57]">{grp.subtitle}</p>
-              <ul className="mt-5 space-y-2.5 border-t border-[#E7E2D4] pt-4 text-sm text-[#0A2620]">
+              <p className="mt-1.5 text-[0.9375rem] text-[#4F5D57]">{grp.subtitle}</p>
+              <ul className="mt-5 space-y-2.5 border-t border-[#E7E2D4] pt-4 text-[0.9375rem] text-[#0A2620]">
                 {grp.items.map((it) => (
                   <li key={it} className="flex items-start gap-2.5">
                     <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#0F6B52]" />
@@ -301,12 +297,11 @@ export function BusinessFunctions({
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
-            <div
-              key={item.fn}
-              className="rounded-2xl border border-[#E7E2D4] bg-white p-5"
-            >
+            <div key={item.fn} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
               <p className="font-mono text-xs font-semibold text-[#0F6B52] uppercase">{item.fn}</p>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
+              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                {item.detail}
+              </p>
             </div>
           ))}
         </div>
@@ -349,7 +344,7 @@ export function IndustryUseCases({
                   Illustrative Workflow
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-[#0A2620]">{uc.title}</h3>
-                <ol className="mt-4 space-y-2 text-sm text-[#4F5D57]">
+                <ol className="mt-4 space-y-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
                   {uc.steps.map((s, idx) => (
                     <li key={s} className="flex gap-2.5">
                       <span className="font-mono text-xs font-semibold text-[#0F6B52]">
@@ -360,13 +355,13 @@ export function IndustryUseCases({
                   ))}
                 </ol>
               </div>
-              <p className="mt-5 border-t border-[#E7E2D4] pt-3 text-xs leading-relaxed text-[#0B4A3A]">
+              <p className="mt-5 border-t border-[#E7E2D4] pt-3 text-[0.9375rem] leading-relaxed text-[#0B4A3A]">
                 <span className="font-semibold">Expected benefit:</span> {uc.benefit}
               </p>
             </article>
           ))}
         </div>
-        <p className="mt-6 text-xs text-[#4F5D57]">
+        <p className="mt-6 text-sm text-[#4F5D57]">
           Note: Workflows shown above are illustrative concept examples; actual integrations and
           automations are configured to match your project requirements.
         </p>
@@ -397,7 +392,7 @@ export function IntegrationSection({
           {items.map((it) => (
             <div key={it.name} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
               <h3 className="text-sm font-bold text-[#0A2620]">{it.name}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{it.detail}</p>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{it.detail}</p>
             </div>
           ))}
         </div>
@@ -430,20 +425,29 @@ export function SecuritySection({
             <ShieldCheck aria-hidden className="size-5" />
             <p className="font-mono text-xs font-semibold tracking-wider uppercase">{eyebrow}</p>
           </div>
-          <h2 id={id} className="mt-2 text-2xl font-bold text-[#F7F5EE] md:text-3xl">
+          <h2
+            id={id}
+            className="mt-2 text-[1.875rem] leading-[1.1] font-bold text-[#F7F5EE] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {title}
           </h2>
-          {intro && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#B4C4BC]">{intro}</p>}
+          {intro && (
+            <p className="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+              {intro}
+            </p>
+          )}
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((sec) => (
               <div key={sec.title} className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-4">
                 <h3 className="text-sm font-bold text-[#F7F5EE]">{sec.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#B4C4BC]">{sec.detail}</p>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+                  {sec.detail}
+                </p>
               </div>
             ))}
           </div>
           {note && (
-            <p className="mt-6 border-t border-[#1C4A3D] pt-4 text-xs leading-relaxed text-[#B4C4BC]">
+            <p className="mt-6 border-t border-[#1C4A3D] pt-4 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
               {note}
             </p>
           )}
@@ -479,7 +483,9 @@ export function ImplementationProcess({
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-bold text-[#0A2620] md:col-span-4">{step.name}</h3>
-              <p className="text-sm leading-relaxed text-[#4F5D57] md:col-span-7">{step.detail}</p>
+              <p className="text-[0.9375rem] leading-relaxed text-[#4F5D57] md:col-span-7">
+                {step.detail}
+              </p>
             </li>
           ))}
         </ol>
@@ -541,7 +547,10 @@ export function IndustryFAQs({
       <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="eyebrow mb-4">FAQ</p>
-          <h2 id={id} className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
+          <h2
+            id={id}
+            className="text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {title}
           </h2>
         </div>
@@ -558,7 +567,10 @@ export function RelatedServices({
   items: readonly { slug: ServiceSlug; explanation: string }[]
 }) {
   return (
-    <section aria-labelledby="industry-related-services-title" className="bg-[#F3EFE4] py-16 md:py-20">
+    <section
+      aria-labelledby="industry-related-services-title"
+      className="bg-[#F3EFE4] py-16 md:py-20"
+    >
       <div className="container-page">
         <h2 id="industry-related-services-title" className="eyebrow mb-6">
           Related Services
@@ -578,11 +590,13 @@ export function RelatedServices({
                     <Icon aria-hidden className="size-4" />
                   </span>
                   <h3 className="mt-4 text-base font-bold text-[#0A2620]">{svc.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.explanation}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                    {item.explanation}
+                  </p>
                 </div>
                 <Link
                   href={`/services/${item.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] after:absolute after:inset-0 group-hover:underline"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] group-hover:underline after:absolute after:inset-0"
                 >
                   Explore Service <ArrowRight aria-hidden className="size-3.5" />
                 </Link>
@@ -616,10 +630,7 @@ export function RelatedIndustries({
           return (
             <li
               key={slug}
-              className={cn(
-                "border-b border-[#E7E2D4] md:pr-8",
-                i > 0 && "md:border-l md:pl-8",
-              )}
+              className={cn("border-b border-[#E7E2D4] md:pr-8", i > 0 && "md:border-l md:pl-8")}
             >
               <Link href={`/industries/${slug}`} className="group block py-6">
                 <span className="flex items-center justify-between text-lg font-bold text-[#0A2620] transition-colors group-hover:text-[#0F6B52]">
@@ -632,7 +643,9 @@ export function RelatedIndustries({
                     className="size-4 text-[#0F6B52] transition-transform group-hover:translate-x-1"
                   />
                 </span>
-                <span className="mt-2 block text-sm text-[#4F5D57]">{ind.blurb}</span>
+                <span className="mt-2 block text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {ind.blurb}
+                </span>
               </Link>
             </li>
           )
@@ -657,7 +670,10 @@ export function IndustryCTA({
       title={title}
       text={text}
       primary={{ label: "Book a Consultation", href: `/contact?industry=${slug}` }}
-      secondary={{ label: "Discuss Your Project", href: `/contact?industry=${slug}&intent=project` }}
+      secondary={{
+        label: "Discuss Your Project",
+        href: `/contact?industry=${slug}&intent=project`,
+      }}
     />
   )
 }

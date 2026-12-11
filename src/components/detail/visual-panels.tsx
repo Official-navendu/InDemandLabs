@@ -33,8 +33,10 @@ export function ChallengeVsSolutionSplit({
       <div className="container-page">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          <h2 className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]">
+            {title}
+          </h2>
+          {intro && <p className="mt-3 text-lg leading-relaxed text-[#4F5D57]">{intro}</p>}
         </div>
 
         <RevealBlock className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
@@ -50,7 +52,9 @@ export function ChallengeVsSolutionSplit({
                     {String(idx + 1).padStart(2, "0")} · Challenge
                   </span>
                   <h3 className="mt-2 text-base font-bold text-[#0A2620]">{ch.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{ch.detail}</p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                    {ch.detail}
+                  </p>
                 </div>
               </article>
             ))}
@@ -63,16 +67,20 @@ export function ChallengeVsSolutionSplit({
                 <Layers aria-hidden className="size-4" />
                 InDemandLabs Approach
               </span>
-              <h3 className="mt-3 text-xl font-bold text-[#F7F5EE] md:text-2xl">
-                {solutionTitle}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#B4C4BC]">{solutionSummary}</p>
+              <h3 className="mt-3 text-xl font-bold text-[#F7F5EE] md:text-2xl">{solutionTitle}</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+                {solutionSummary}
+              </p>
             </div>
 
             <ul className="mt-6 space-y-2.5 border-t border-[#1C4A3D] pt-5">
               {solutionPillars.map((p) => (
-                <li key={p} className="flex items-start gap-2.5 text-sm text-[#F7F5EE]">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#8FE0BF]" strokeWidth={2.5} />
+                <li key={p} className="flex items-start gap-2.5 text-[0.9375rem] text-[#F7F5EE]">
+                  <Check
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0 text-[#8FE0BF]"
+                    strokeWidth={2.5}
+                  />
                   <span>{p}</span>
                 </li>
               ))}
@@ -113,8 +121,10 @@ export function WorkflowPipelineDiagram({
             <Workflow aria-hidden className="size-4" />
             {eyebrow}
           </p>
-          <h2 className="mt-2 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          <h2 className="mt-2 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]">
+            {title}
+          </h2>
+          {intro && <p className="mt-3 text-lg leading-relaxed text-[#4F5D57]">{intro}</p>}
         </div>
 
         <RevealBlock className="mt-10 rounded-[1.75rem] border border-[#1C4A3D] bg-[#0A2620] p-6 text-[#F7F5EE] md:p-8">
@@ -126,23 +136,20 @@ export function WorkflowPipelineDiagram({
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   {idx < steps.length - 1 && (
-                    <ArrowRight
-                      aria-hidden
-                      className="hidden size-4 text-[#8FE0BF]/70 md:block"
-                    />
+                    <ArrowRight aria-hidden className="hidden size-4 text-[#8FE0BF]/70 md:block" />
                   )}
                 </div>
                 <p className="mt-3 font-mono text-[0.65rem] tracking-wider text-[#8FE0BF] uppercase">
                   {s.stage}
                 </p>
                 <h3 className="mt-1 text-sm font-bold text-[#F7F5EE]">{s.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#B4C4BC]">{s.detail}</p>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">{s.detail}</p>
               </div>
             ))}
           </div>
 
           {oversightNote && (
-            <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#2A5E4E] bg-[#071C17] px-4 py-3 text-xs leading-relaxed text-[#B4C4BC]">
+            <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#2A5E4E] bg-[#071C17] px-4 py-3 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
               <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-[#F0C75E]" />
               <span>{oversightNote}</span>
             </div>
@@ -187,12 +194,21 @@ export function MultiDeviceComposition({
       <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">{title}</h2>
-          <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{description}</p>
+          <h2 className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]">
+            {title}
+          </h2>
+          <p className="mt-3 text-lg leading-relaxed text-[#4F5D57]">{description}</p>
           <ul className="mt-6 space-y-2.5">
             {highlights.map((h) => (
-              <li key={h} className="flex items-start gap-2.5 text-sm font-medium text-[#0A2620]">
-                <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
+              <li
+                key={h}
+                className="flex items-start gap-2.5 text-[0.9375rem] font-medium text-[#0A2620]"
+              >
+                <Check
+                  aria-hidden
+                  className="mt-0.5 size-4 shrink-0 text-[#0F6B52]"
+                  strokeWidth={2.5}
+                />
                 <span>{h}</span>
               </li>
             ))}
@@ -207,7 +223,9 @@ export function MultiDeviceComposition({
                 <span className="size-2.5 rounded-full bg-[#D6CFBB]" />
                 <span className="size-2.5 rounded-full bg-[#D6CFBB]" />
                 <span className="size-2.5 rounded-full bg-[#D6CFBB]" />
-                <span className="ml-2 truncate font-mono text-[0.6875rem] text-[#4F5D57]">{desktopUrl}</span>
+                <span className="ml-2 truncate font-mono text-[0.6875rem] text-[#4F5D57]">
+                  {desktopUrl}
+                </span>
               </div>
               <span className="rounded-full bg-[#E6F1EA] px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold text-[#0F6B52]">
                 Concept Interface
@@ -282,10 +300,13 @@ export function AnimatedProcessTimeline({
       <div className="container-page">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 id={id} className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">
+          <h2
+            id={id}
+            className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {title}
           </h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          {intro && <p className="mt-3 text-lg leading-relaxed text-[#4F5D57]">{intro}</p>}
         </div>
 
         <RevealBlock className="mt-12">
@@ -299,10 +320,12 @@ export function AnimatedProcessTimeline({
                   <span className="inline-flex size-8 items-center justify-center rounded-full bg-[#0F6B52] font-mono text-xs font-bold text-white">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="h-px flex-1 bg-[#E7E2D4] ml-3" />
+                  <span className="ml-3 h-px flex-1 bg-[#E7E2D4]" />
                 </div>
                 <h3 className="mt-4 text-base font-bold text-[#0A2620]">{step.name}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{step.detail}</p>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {step.detail}
+                </p>
               </li>
             ))}
           </ol>

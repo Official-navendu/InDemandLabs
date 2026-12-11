@@ -23,7 +23,7 @@ export default function NotFound() {
       <div className="container-page relative grid gap-12 py-20 md:py-32 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <p className="eyebrow mb-6">Error 404 · Route not found</p>
-          <h1 className="text-[4.5rem] leading-[0.95] sm:text-[6.5rem] lg:text-[8rem]">
+          <h1 className="text-[5.5rem] leading-[0.9] sm:text-[8rem] lg:text-[11rem]">
             4<span className="text-accent-text">0</span>4
           </h1>
           <p className="mt-6 max-w-lg font-display text-2xl leading-snug md:text-3xl">

@@ -16,6 +16,7 @@ export type LegalSection = {
 export type LegalDocumentProps = {
   title: string
   canonicalPath: string
+  /** Kept for callers; the label chip above the title is no longer shown */
   eyebrow?: string
   introduction: string
   effectiveDate: string
@@ -36,7 +37,6 @@ const legalCrossLinks = [
 export function LegalDocumentLayout({
   title,
   canonicalPath,
-  eyebrow = "Legal & Governance",
   introduction,
   effectiveDate,
   lastUpdated,
@@ -49,21 +49,16 @@ export function LegalDocumentLayout({
     <div id="top" className="bg-[#FAF8F2] text-[#0A2620]">
       {/* Clean Legal Hero */}
       <section className="border-b border-[#E7E2D4] bg-[#FAF8F2]">
-        <div className="mx-auto max-w-7xl px-6 pb-12 pt-28 sm:px-8 lg:px-10 lg:pb-14 lg:pt-32">
+        <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 lg:px-10 lg:pt-32 lg:pb-14">
           <Breadcrumbs items={[{ name: title, path: canonicalPath }]} />
 
-          <div className="mt-5 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D6CFBB] bg-[#E6F1EA] px-3.5 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0B5440]">
-              {eyebrow}
-            </span>
-            <h1 className="mt-4 text-[32px] font-extrabold leading-[1.15] tracking-tight text-[#0A2620] sm:text-[42px]">
+          <div className="max-w-3xl">
+            <h1 className="text-[2.125rem] leading-[1.08] font-bold text-[#0A2620] sm:text-[2.75rem] lg:text-[3.25rem]">
               {title}
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.65] text-[#4F5D57] sm:text-[17px]">
-              {introduction}
-            </p>
+            <p className="mt-5 text-lg leading-relaxed text-[#4F5D57]">{introduction}</p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13px] text-[#4F5D57]">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-[#4F5D57]">
               <span className="inline-flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-[#0F6B52]" aria-hidden="true" />
                 <strong className="font-semibold text-[#0A2620]">Effective Date:</strong>{" "}
@@ -86,16 +81,16 @@ export function LegalDocumentLayout({
         {/* Draft Review Banner */}
         <div className="mb-10 flex items-start gap-3.5 rounded-2xl border border-[#D4A537]/50 bg-[#F3EFE4] p-4 sm:p-5">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#9A6F10]" aria-hidden="true" />
-          <p className="text-[13.5px] leading-[1.6] text-[#3C4A44]">{draftNotice}</p>
+          <p className="text-sm leading-[1.6] text-[#3C4A44]">{draftNotice}</p>
         </div>
 
         {/* Mobile Table of Contents */}
         <details className="mb-8 rounded-2xl border border-[#E7E2D4] bg-white p-4 lg:hidden">
-          <summary className="cursor-pointer text-[14px] font-bold text-[#0A2620]">
+          <summary className="cursor-pointer text-sm font-bold text-[#0A2620]">
             Table of Contents ({sections.length} Sections)
           </summary>
           <nav aria-label={`${title} sections`} className="mt-4">
-            <ol className="space-y-2 border-t border-[#E7E2D4] pt-3 text-[13.5px]">
+            <ol className="space-y-2 border-t border-[#E7E2D4] pt-3 text-sm">
               {sections.map((sec) => (
                 <li key={sec.id}>
                   <a
@@ -114,11 +109,14 @@ export function LegalDocumentLayout({
           {/* Desktop Sticky Table of Contents */}
           <aside className="hidden lg:col-span-4 lg:block">
             <div className="sticky top-28 rounded-2xl border border-[#E7E2D4] bg-white p-5">
-              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0F6B52]">
+              <p className="text-[12px] font-bold tracking-[0.14em] text-[#0F6B52] uppercase">
                 On This Page
               </p>
-              <nav aria-label={`${title} table of contents`} className="mt-4 max-h-[68vh] overflow-y-auto pr-2">
-                <ol className="space-y-2 text-[13.5px]">
+              <nav
+                aria-label={`${title} table of contents`}
+                className="mt-4 max-h-[68vh] overflow-y-auto pr-2"
+              >
+                <ol className="space-y-2 text-sm">
                   {sections.map((sec) => (
                     <li key={sec.id}>
                       <a
@@ -143,18 +141,16 @@ export function LegalDocumentLayout({
                   id={sec.id}
                   className="scroll-mt-28 border-b border-[#E7E2D4] pb-8 last:border-b-0"
                 >
-                  <h2 className="text-[21px] font-bold leading-snug text-[#0A2620] sm:text-[23px]">
-                    {sec.title}
-                  </h2>
+                  <h2 className="text-2xl leading-snug font-bold text-[#0A2620]">{sec.title}</h2>
 
-                  <div className="mt-3.5 space-y-3.5 text-[15.5px] leading-[1.7] text-[#4F5D57]">
+                  <div className="mt-3.5 space-y-3.5 text-base leading-[1.7] text-[#4F5D57]">
                     {sec.paragraphs.map((p, idx) => (
                       <p key={idx}>{p}</p>
                     ))}
                   </div>
 
                   {sec.bullets && sec.bullets.length > 0 && (
-                    <ul className="mt-4 space-y-2.5 pl-5 text-[15px] leading-[1.65] text-[#3C4A44] list-disc">
+                    <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[0.9375rem] leading-[1.65] text-[#3C4A44]">
                       {sec.bullets.map((item, idx) => (
                         <li key={idx}>{item}</li>
                       ))}
@@ -162,7 +158,7 @@ export function LegalDocumentLayout({
                   )}
 
                   {sec.note && (
-                    <div className="mt-4 rounded-xl border border-[#D3E6DB] bg-[#E6F1EA] p-4 text-[13.5px] leading-[1.6] text-[#0B5440]">
+                    <div className="mt-4 rounded-xl border border-[#D3E6DB] bg-[#E6F1EA] p-4 text-[0.9375rem] leading-[1.6] text-[#0B5440]">
                       {sec.note}
                     </div>
                   )}
@@ -177,14 +173,14 @@ export function LegalDocumentLayout({
 
               {/* Verified Contact & Related Legal Pages */}
               <div className="rounded-2xl border border-[#E7E2D4] bg-[#F3EFE4] p-6">
-                <h2 className="text-[18px] font-bold text-[#0A2620]">
+                <h2 className="text-lg font-bold text-[#0A2620]">
                   Legal &amp; Compliance Enquiries
                 </h2>
-                <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4F5D57]">
+                <p className="mt-2 text-[0.9375rem] leading-[1.6] text-[#4F5D57]">
                   Questions regarding this policy may be directed to {siteConfig.name} using our
                   verified contact channels:
                 </p>
-                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#0A2620]">
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#0A2620]">
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
                     className="inline-flex items-center gap-2 text-[#0F6B52] hover:underline"
@@ -205,7 +201,7 @@ export function LegalDocumentLayout({
                 </div>
 
                 <div className="mt-5 border-t border-[#D6CFBB] pt-4">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#4F5D57]">
+                  <p className="text-[12px] font-semibold tracking-[0.12em] text-[#4F5D57] uppercase">
                     Related Legal Documents
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2.5">
@@ -216,7 +212,7 @@ export function LegalDocumentLayout({
                           key={link.href}
                           href={link.href}
                           aria-current={isCurrent ? "page" : undefined}
-                          className={`rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
+                          className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                             isCurrent
                               ? "border-[#0F6B52] bg-[#0F6B52] text-white"
                               : "border-[#D6CFBB] bg-white text-[#0A2620] hover:border-[#0F6B52] hover:text-[#0F6B52]"
@@ -233,7 +229,7 @@ export function LegalDocumentLayout({
               <div className="flex justify-end pt-2">
                 <a
                   href="#top"
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0F6B52] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6B52] hover:underline"
                 >
                   <ArrowUp className="h-4 w-4" aria-hidden="true" />
                   Back to top

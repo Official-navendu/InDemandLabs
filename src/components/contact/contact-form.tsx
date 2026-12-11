@@ -152,8 +152,21 @@ export function ContactForm() {
       method="post"
       onSubmit={(event) => void handleSubmit(onSubmit, onInvalid)(event)}
       noValidate
-      className="rounded-lg border bg-surface p-6 md:p-10"
+      className="rounded-2xl border border-[#E7E2D4] bg-surface p-6 shadow-[0_24px_60px_-40px_rgb(10_38_32/0.25)] md:p-10"
     >
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-[#E7E2D4] pb-6">
+        <div>
+          <h2 className="text-2xl font-bold">Send us a message</h2>
+          <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
+            Takes about 2 minutes. Fields marked optional can be skipped.
+          </p>
+        </div>
+        <p className="inline-flex items-center gap-2 rounded-full bg-signal-soft px-3 py-1 text-sm font-medium text-[#0B5440]">
+          <span aria-hidden className="size-2 rounded-full bg-[#0F6B52]" />
+          Reply within 1 business day
+        </p>
+      </div>
+
       {plannerProject && (
         <p className="mb-8 rounded-md bg-signal-soft px-4 py-3 text-sm text-ink">
           From the planner: <strong>{plannerProject.label}</strong>
@@ -179,6 +192,7 @@ export function ContactForm() {
           <Input
             id={id("name")}
             autoComplete="name"
+            placeholder="e.g. Priya Sharma"
             aria-invalid={!!errors.name}
             aria-describedby={describedBy(id("name"), err("name"))}
             {...register("name")}
@@ -190,13 +204,19 @@ export function ContactForm() {
             type="email"
             autoComplete="email"
             inputMode="email"
+            placeholder="you@company.com"
             aria-invalid={!!errors.email}
             aria-describedby={describedBy(id("email"), err("email"))}
             {...register("email")}
           />
         </Field>
         <Field id={id("company")} label="Company" optional error={err("company")}>
-          <Input id={id("company")} autoComplete="organization" {...register("company")} />
+          <Input
+            id={id("company")}
+            autoComplete="organization"
+            placeholder="Company name"
+            {...register("company")}
+          />
         </Field>
         <Field
           id={id("phone")}
@@ -210,6 +230,7 @@ export function ContactForm() {
             type="tel"
             autoComplete="tel"
             inputMode="tel"
+            placeholder="+91 98765 43210"
             aria-invalid={!!errors.phone}
             aria-describedby={describedBy(id("phone"), err("phone"), "hint")}
             {...register("phone")}
@@ -296,7 +317,7 @@ export function ContactForm() {
             <label
               key={o.value}
               className={cn(
-                "flex h-11 cursor-pointer items-center justify-center rounded-md border px-3 text-center text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[var(--ring)]",
+                "flex h-11 cursor-pointer items-center justify-center rounded-[0.625rem] border px-3 text-center text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-[var(--ring)]",
                 budget === o.value
                   ? "border-signal bg-signal-soft text-ink"
                   : "border-border-strong hover:border-foreground/40",
@@ -323,6 +344,7 @@ export function ContactForm() {
       >
         <Textarea
           id={id("message")}
+          placeholder="e.g. We need a client portal for ~500 customers with logins, invoices and WhatsApp alerts. We'd like to launch in 3 months."
           aria-invalid={!!errors.message}
           aria-describedby={describedBy(id("message"), err("message"), "hint")}
           {...register("message")}
@@ -347,7 +369,7 @@ export function ContactForm() {
           <span className="text-muted-foreground">
             I agree to InDemand Labs storing my details to respond to this enquiry, as described in
             the{" "}
-            <a href="/privacy" className="text-foreground underline underline-offset-4">
+            <a href="/privacy-policy" className="text-foreground underline underline-offset-4">
               privacy policy
             </a>
             .
@@ -360,8 +382,13 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg" disabled={!hydrated || isSubmitting}>
+      <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={!hydrated || isSubmitting}
+          className="w-full sm:w-auto sm:px-8"
+        >
           {isSubmitting ? (
             <>
               <Loader2 aria-hidden className="animate-spin" /> Sending…
@@ -372,7 +399,7 @@ export function ContactForm() {
             </>
           )}
         </Button>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           We reply within one business day. No spam, ever.
         </p>
       </div>

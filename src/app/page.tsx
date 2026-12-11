@@ -6,7 +6,7 @@ import { Hero } from "@/components/home/hero"
 import { HomeFaq } from "@/components/home/home-faq"
 import { IndustriesGrid } from "@/components/home/industries-grid"
 import { ProcessFlow } from "@/components/home/process-flow"
-import { WhatWeBuild } from "@/components/home/what-we-build"
+import { ServicesBento } from "@/components/home/services-bento"
 import { Voices } from "@/components/home/voices"
 import { WorkStack } from "@/components/home/work-stack"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -27,7 +27,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CapabilityRibbon />
-      <WhatWeBuild />
+      <ServicesBento />
       <AgentDemo />
       <WorkStack />
       <IndustriesGrid />

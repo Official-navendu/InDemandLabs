@@ -187,7 +187,7 @@ export function FlagshipServicePage({ data }: { data: FlagshipServicePageData })
       <RelatedServices currentSlug={data.slug} relatedSlugs={data.related} />
 
       <div className="container-page pt-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7E2D4] bg-white px-6 py-4 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7E2D4] bg-white px-6 py-4 text-[0.9375rem]">
           <span className="text-[#4F5D57]">
             Want to learn how our engineering team works or explore our portfolio?
           </span>

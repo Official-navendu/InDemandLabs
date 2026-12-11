@@ -3,7 +3,7 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
 export const controlClass =
-  "w-full rounded-md border border-border-strong bg-surface px-3.5 text-[0.95rem] text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-foreground/40 focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-1 aria-[invalid=true]:border-[#b42318] disabled:opacity-60"
+  "w-full rounded-[0.625rem] border border-border-strong bg-surface px-4 text-base text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-foreground/40 focus-visible:border-[var(--signal)] focus-visible:outline-2 focus-visible:outline-offset-1 aria-[invalid=true]:border-[#b42318] disabled:opacity-60"
 
 type FieldProps = {
   id: string
@@ -27,7 +27,7 @@ export function Field({ id, label, error, hint, optional, className, children }:
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}
@@ -45,13 +45,13 @@ export const describedBy = (id: string, error?: string, hint?: string) =>
   undefined
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(controlClass, "h-11", className)} {...props} />
+  return <input className={cn(controlClass, "h-12", className)} {...props} />
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
   return (
     <textarea
-      className={cn(controlClass, "min-h-36 resize-y py-3 leading-relaxed", className)}
+      className={cn(controlClass, "min-h-40 resize-y py-3 leading-relaxed", className)}
       {...props}
     />
   )
@@ -60,7 +60,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
     <div className="relative">
-      <select className={cn(controlClass, "h-11 appearance-none pr-10", className)} {...props}>
+      <select className={cn(controlClass, "h-12 appearance-none pr-10", className)} {...props}>
         {children}
       </select>
       <svg

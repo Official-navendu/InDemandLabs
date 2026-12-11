@@ -1,4 +1,16 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+
+/** Names in the page's BreadcrumbList structured data (the trail is no longer shown visibly). */
+async function breadcrumbNames(page: Page): Promise<string[]> {
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents()
+  for (const text of blocks) {
+    const data = JSON.parse(text)
+    if (data["@type"] === "BreadcrumbList") {
+      return data.itemListElement.map((item: { name: string }) => item.name)
+    }
+  }
+  return []
+}
 
 const INDUSTRY_ROUTES = [
   {
@@ -91,10 +103,8 @@ test.describe("Eight Flagship Industry Pages & Website-Wide Linking QA", () => {
 
       // H1 & Breadcrumb
       await expect(page.locator("h1")).toContainText(route.h1Text)
-      const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" })
-      await expect(breadcrumb).toContainText("Home")
-      await expect(breadcrumb).toContainText("Industries")
-      await expect(breadcrumb).toContainText(route.name)
+      const crumbs = await breadcrumbNames(page)
+      expect(crumbs).toEqual(expect.arrayContaining(["Home", "Industries", route.name]))
 
       // Consultation & Project CTAs inside page main
       const main = page.locator("main")
@@ -118,9 +128,9 @@ test.describe("Eight Flagship Industry Pages & Website-Wide Linking QA", () => {
 
       // Related Industries: never links to itself
       const relatedIndSection = page.getByRole("region", { name: /Related Industries/i })
-      const indHrefs = await relatedIndSection.locator("a").evaluateAll((els) =>
-        els.map((el) => el.getAttribute("href")),
-      )
+      const indHrefs = await relatedIndSection
+        .locator("a")
+        .evaluateAll((els) => els.map((el) => el.getAttribute("href")))
       expect(indHrefs.length).toBeGreaterThanOrEqual(2)
       expect(indHrefs).not.toContain(route.path)
 
@@ -142,15 +152,17 @@ test.describe("Eight Flagship Industry Pages & Website-Wide Linking QA", () => {
     await page.goto("/", { waitUntil: "load" })
 
     // Header Industries mega-menu
+    // Let the page settle before hovering, as a real visitor would (very early hovers can miss the pointer-leave)
+    await page.waitForLoadState("networkidle")
     await page.getByRole("button", { name: "Industries" }).hover()
-    const menu = page.locator("header").getByRole("menu")
+    const menu = page.locator("header").locator(".mega-menu")
     await expect(menu).toBeVisible()
     for (const route of INDUSTRY_ROUTES) {
       const pattern = new RegExp(route.name.replace("E-commerce", "e-?commerce"), "i")
-      const link = menu.getByRole("menuitem", { name: pattern }).first()
+      const link = menu.getByRole("link", { name: pattern }).first()
       await expect(link).toHaveAttribute("href", route.path)
     }
-    await page.mouse.move(10, 500)
+    await page.mouse.move(10, 500, { steps: 10 })
 
     // Homepage IndustriesGrid cards
     const homeIndustries = page.getByRole("region", { name: /Domain-ready engineering/i })
@@ -165,7 +177,10 @@ test.describe("Eight Flagship Industry Pages & Website-Wide Linking QA", () => {
     // Footer Industries column
     const footer = page.locator("footer")
     for (const route of INDUSTRY_ROUTES) {
-      await expect(footer.getByRole("link", { name: route.name })).toHaveAttribute("href", route.path)
+      await expect(footer.getByRole("link", { name: route.name })).toHaveAttribute(
+        "href",
+        route.path,
+      )
     }
   })
 

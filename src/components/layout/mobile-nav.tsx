@@ -29,11 +29,7 @@ import { useState } from "react"
 
 import { Logo } from "@/components/brand/logo"
 import { buttonVariants } from "@/components/ui/button"
-import {
-  headerCompanyNav,
-  headerIndustriesNav,
-  headerServicesNav,
-} from "@/config/navigation"
+import { headerCompanyNav, headerIndustriesNav, headerServicesNav } from "@/config/navigation"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
@@ -101,7 +97,7 @@ export function MobileNav() {
         >
           <div className="container-page flex h-[4.75rem] shrink-0 items-center justify-between border-b border-[#1C4A3D]">
             <Link href="/" onClick={close} aria-label="InDemand Labs — home">
-              <Logo variant="white" className="h-8 w-auto" />
+              <Logo variant="white" className="h-11 w-auto" taglineClassName="text-[10px] tracking-[-0.015em]" />
             </Link>
             <Dialog.Close
               className={buttonVariants({

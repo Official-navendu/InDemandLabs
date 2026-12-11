@@ -21,11 +21,7 @@ const RAW_CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() ?? ""
 
 function isRealCalendlyUrl(url: string): boolean {
   if (!url) return false
-  if (
-    url.includes("your-org") ||
-    url.includes("placeholder") ||
-    url.includes("example.com")
-  ) {
+  if (url.includes("your-org") || url.includes("placeholder") || url.includes("example.com")) {
     return false
   }
   try {
@@ -85,9 +81,7 @@ export function CalendlyEmbed() {
             <p className="text-sm font-bold text-[#0A2620]">
               {iframeError ? "Unable to load live calendar" : "Consultation Scheduler Preview"}
             </p>
-            <p className="text-xs text-[#4F5D57]">
-              30-minute discovery call · Video / Google Meet
-            </p>
+            <p className="text-sm text-[#4F5D57]">30-minute discovery call · Video / Google Meet</p>
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A537]/50 bg-[#FAF8F2] px-3 py-1 font-mono text-[0.6875rem] font-semibold text-[#0B4A3A]">
@@ -103,7 +97,7 @@ export function CalendlyEmbed() {
             InDemand Labs Discovery
           </p>
           <h3 className="text-xl font-bold text-[#0A2620]">Free Technology Consultation</h3>
-          <ul className="space-y-2.5 text-sm text-[#4F5D57]">
+          <ul className="space-y-2.5 text-[0.9375rem] text-[#4F5D57]">
             <li className="flex items-center gap-2">
               <Clock aria-hidden className="size-4 text-[#0F6B52]" /> 30 minutes
             </li>
@@ -112,7 +106,7 @@ export function CalendlyEmbed() {
               Canada, India)
             </li>
           </ul>
-          <p className="rounded-xl border border-[#E7E2D4] bg-[#FAF8F2] p-3.5 text-xs leading-relaxed text-[#4F5D57]">
+          <p className="rounded-xl border border-[#E7E2D4] bg-[#FAF8F2] p-3.5 text-sm leading-relaxed text-[#4F5D57]">
             Live Calendly widget activates automatically once{" "}
             <code className="font-mono text-[#0A2620]">NEXT_PUBLIC_CALENDLY_URL</code> is set to
             your Calendly scheduling link.
@@ -167,7 +161,7 @@ export function CalendlyEmbed() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E7E2D4] pt-4">
-            <p className="text-xs text-[#4F5D57]">
+            <p className="text-sm text-[#4F5D57]">
               Selected preview:{" "}
               <span className="font-semibold text-[#0A2620]">
                 {selectedDay} at {selectedSlot}

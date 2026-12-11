@@ -18,11 +18,7 @@ import {
   LogisticsLayout,
   RetailD2CLayout,
 } from "./layouts-group-b"
-import {
-  IndustryCTA,
-  RelatedIndustries,
-  RelatedServices,
-} from "./industry-sections"
+import { IndustryCTA, RelatedIndustries, RelatedServices } from "./industry-sections"
 
 function IndustryBodyLayout({ data }: { data: FlagshipIndustryPageData }) {
   switch (data.slug) {
@@ -57,7 +53,7 @@ export function FlagshipIndustryPage({ data }: { data: FlagshipIndustryPageData 
       <RelatedIndustries currentSlug={data.slug} relatedSlugs={data.relatedIndustries} />
 
       <div className="container-page pt-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7E2D4] bg-white px-6 py-4 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7E2D4] bg-white px-6 py-4 text-[0.9375rem]">
           <span className="text-[#4F5D57]">
             Explore solution demonstrations and architecture case work in our portfolio.
           </span>

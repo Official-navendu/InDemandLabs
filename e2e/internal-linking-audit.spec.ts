@@ -1,4 +1,16 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+
+/** Names in the page's BreadcrumbList structured data (the trail is no longer shown visibly). */
+async function breadcrumbNames(page: Page): Promise<string[]> {
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents()
+  for (const text of blocks) {
+    const data = JSON.parse(text)
+    if (data["@type"] === "BreadcrumbList") {
+      return data.itemListElement.map((item: { name: string }) => item.name)
+    }
+  }
+  return []
+}
 
 const HEADER_SERVICES = [
   { label: "AI & Intelligent Automation", href: "/services/ai-automation" },
@@ -46,54 +58,64 @@ test.describe("Website-Wide Internal Linking & Navigation Audit", () => {
 
     // Header Contact Us & Book a Consultation
     const header = page.locator("header")
-    await expect(header.getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "/contact")
+    await expect(header.getByRole("link", { name: "Contact Us" })).toHaveAttribute(
+      "href",
+      "/contact",
+    )
     await expect(header.getByRole("link", { name: "Book a Consultation" })).toHaveAttribute(
       "href",
       "/book-consultation",
     )
 
     // Services dropdown
+    // Let the page settle before hovering, as a real visitor would (very early hovers can miss the pointer-leave)
+    await page.waitForLoadState("networkidle")
     await header.getByRole("button", { name: "Services" }).hover()
-    let menu = header.getByRole("menu")
+    let menu = header.locator(".mega-menu")
     await expect(menu).toBeVisible()
     for (const item of HEADER_SERVICES) {
       await expect(
-        menu.getByRole("menuitem", { name: new RegExp(item.label, "i") }).first(),
+        menu.getByRole("link", { name: new RegExp(item.label, "i") }).first(),
       ).toHaveAttribute("href", item.href)
     }
 
     // Industries dropdown
     await header.getByRole("button", { name: "Industries" }).hover()
-    menu = header.getByRole("menu")
+    menu = header.locator(".mega-menu")
     await expect(menu).toBeVisible()
     for (const item of HEADER_INDUSTRIES) {
       await expect(
-        menu.getByRole("menuitem", { name: new RegExp(item.label, "i") }).first(),
+        menu.getByRole("link", { name: new RegExp(item.label, "i") }).first(),
       ).toHaveAttribute("href", item.href)
     }
 
     // Company dropdown + nested region links
     await header.getByRole("button", { name: "Company" }).hover()
-    menu = header.getByRole("menu")
+    menu = header.locator(".mega-menu")
     await expect(menu).toBeVisible()
     for (const item of HEADER_COMPANY) {
       await expect(
-        menu.getByRole("menuitem", { name: new RegExp(item.label, "i") }).first(),
+        menu.getByRole("link", { name: new RegExp(item.label, "i") }).first(),
       ).toHaveAttribute("href", item.href)
     }
     for (const reg of REGIONS) {
       await expect(menu.locator(`a[href="${reg.href}"]`)).toHaveCount(1)
     }
-    await page.mouse.move(10, 500)
+    await page.mouse.move(10, 500, { steps: 10 })
 
     // Footer links
     const footer = page.locator("footer")
     for (const item of HEADER_SERVICES) {
-      await expect(footer.getByRole("link", { name: item.label })).toHaveAttribute("href", item.href)
+      await expect(footer.getByRole("link", { name: item.label })).toHaveAttribute(
+        "href",
+        item.href,
+      )
     }
     for (const item of HEADER_INDUSTRIES) {
       await expect(
-        footer.getByRole("link", { name: new RegExp(item.label.replace("eCommerce", "E-commerce"), "i") }),
+        footer.getByRole("link", {
+          name: new RegExp(item.label.replace("eCommerce", "E-commerce"), "i"),
+        }),
       ).toHaveAttribute("href", item.href)
     }
     for (const c of [
@@ -101,8 +123,8 @@ test.describe("Website-Wide Internal Linking & Navigation Audit", () => {
       { label: "Our Work", href: "/work" },
       { label: "Global Presence", href: "/global-presence" },
       { label: "Insights & Blogs", href: "/blog" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "/terms" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
       { label: "Cookie Policy", href: "/cookie-policy" },
     ]) {
       await expect(footer.getByRole("link", { name: c.label })).toHaveAttribute("href", c.href)
@@ -134,7 +156,7 @@ test.describe("Website-Wide Internal Linking & Navigation Audit", () => {
       const res = await page.goto(path, { waitUntil: "load" })
       expect(res?.status()).toBe(200)
 
-      await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible()
+      expect((await breadcrumbNames(page))[0]).toBe("Home")
       const hashLinks = await page.locator('a[href="#"]').count()
       expect(hashLinks).toBe(0)
 

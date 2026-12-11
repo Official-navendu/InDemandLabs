@@ -12,12 +12,15 @@ export function HomeFaq() {
   return (
     <section aria-labelledby="faq-title" className="py-20 md:py-28">
       <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5 lg:self-start xl:col-span-4 lg:sticky lg:top-32">
+        <div className="lg:col-span-5 lg:self-start xl:col-span-4">
           <Kicker className="mb-5">Frequently asked questions</Kicker>
-          <h2 id="faq-title" className="text-[1.75rem] leading-[1.2] sm:text-[2rem] lg:text-[2.5rem]">
+          <h2
+            id="faq-title"
+            className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             Questions we hear on every first call.
           </h2>
-          <p className="mt-4 max-w-md text-[0.95rem] leading-[1.65] text-[#4F5D57] md:text-[1.0625rem]">
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-[#4F5D57]">
             Answers about our services, projects, timelines, collaboration and what it&apos;s like
             to work with InDemandLabs.
           </p>

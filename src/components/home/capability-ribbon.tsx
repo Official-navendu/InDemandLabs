@@ -17,7 +17,13 @@ const rowB = [
   "Cloud & DevOps",
 ]
 
-function Track({ items, light }: { items: string[]; light?: boolean }) {
+/* Each copy repeats the list so one copy is wider than even ultra-wide screens (~4000px);
+   otherwise the end of the loop shows as an empty gap before it restarts. */
+const REPEAT = 3
+
+/** Seconds for one pass of the original 6-item list; scaled by REPEAT to keep the same speed */
+function Track({ items, light, seconds }: { items: string[]; light?: boolean; seconds: number }) {
+  const looped = Array.from({ length: REPEAT }, () => items).flat()
   // Two identical lists; the CSS slides each by its own width so the loop is seamless
   return (
     <div className="marquee flex overflow-hidden">
@@ -26,10 +32,11 @@ function Track({ items, light }: { items: string[]; light?: boolean }) {
           key={copy}
           aria-hidden={copy === 1 || undefined}
           className="marquee-track flex shrink-0 items-center gap-8 pr-8"
+          style={{ animationDuration: `${seconds * REPEAT}s` }}
         >
-          {items.map((label) => (
+          {looped.map((label, i) => (
             <li
-              key={label}
+              key={`${label}-${i}`}
               className="flex items-center gap-8 text-base font-bold tracking-tight whitespace-nowrap md:text-lg"
             >
               {label}
@@ -54,10 +61,10 @@ export function CapabilityRibbon() {
     <section aria-label="What we build" className="relative overflow-x-clip py-8 sm:py-10 lg:py-12">
       <div className="space-y-2.5 sm:space-y-3">
         <div className={`bg-brand-gradient ${ribbon}`}>
-          <Track items={rowA} light />
+          <Track items={rowA} light seconds={40} />
         </div>
         <div className={`marquee-reverse bg-[var(--ink)] ${ribbon}`}>
-          <Track items={rowB} />
+          <Track items={rowB} seconds={48} />
         </div>
       </div>
     </section>

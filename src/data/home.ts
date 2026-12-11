@@ -8,34 +8,47 @@ export const proofPoints = [
   { label: "3–4 hours of overlap", detail: "Live time daily with US, UK, EU & AU" },
 ]
 
+/** Hero stats: promises, not past results. Keep each one true. */
+export const heroStats = [
+  { value: "Free", label: "First consultation" },
+  { value: "< 24h", label: "Reply from a senior engineer" },
+  { value: "10 days", label: "To your first working demo" },
+  { value: "100%", label: "Code and IP ownership, yours" },
+]
+
 export const processSteps = [
   {
     name: "Discover",
     duration: "1–2 weeks",
+    receive: "A discovery report: where time and money are lost, ranked",
     summary: "Workshops to understand your users, goals and constraints.",
     outputs: ["Scope & user stories", "Architecture plan", "Fixed quote or team plan"],
   },
   {
     name: "Design",
     duration: "2–4 weeks",
+    receive: "A clickable prototype your team can try before we build",
     summary: "UX flows and UI designed in Figma, tested before we build.",
     outputs: ["User flows", "UI design system", "Clickable prototype"],
   },
   {
     name: "Build",
     duration: "4–12 weeks",
+    receive: "A working demo every week on a live staging link",
     summary: "Two-week sprints with a demo every week and a live staging link.",
     outputs: ["Sprint demos", "Staging environment", "Automated tests"],
   },
   {
     name: "Launch",
     duration: "1 week",
+    receive: "Your live product, plus code, docs and a handover session",
     summary: "Security, performance and accessibility checks, then go-live.",
     outputs: ["QA sign-off", "Production deploy", "Handover docs"],
   },
   {
     name: "Grow",
     duration: "Ongoing",
+    receive: "A monthly report and a roadmap of improvements",
     summary: "Monitoring, support and a roadmap of improvements.",
     outputs: ["Uptime monitoring", "Monthly releases", "Analytics reviews"],
   },

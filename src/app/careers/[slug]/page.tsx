@@ -64,9 +64,9 @@ export default async function RolePage({ params }: PageProps<"/careers/[slug]">)
                 { name: role.title, path },
               ]}
             />
-            <div className="mt-12 max-w-4xl md:mt-16">
+            <div className="max-w-4xl">
               <p className="eyebrow mb-5">{role.department}</p>
-              <h1 className="text-[2rem] leading-[1.15] sm:text-[2.5rem] lg:text-[3rem]">
+              <h1 className="text-[2.125rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3.25rem]">
                 {role.title}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">

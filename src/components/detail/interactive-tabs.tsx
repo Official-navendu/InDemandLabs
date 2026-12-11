@@ -46,10 +46,13 @@ export function InteractiveSolutionTabs({
       <div className="container-page">
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 id={`${uid}-heading`} className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">
+          <h2
+            id={`${uid}-heading`}
+            className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {title}
           </h2>
-          {intro && <p className="mt-3 text-base leading-relaxed text-[#4F5D57]">{intro}</p>}
+          {intro && <p className="mt-3 text-lg leading-relaxed text-[#4F5D57]">{intro}</p>}
         </div>
 
         {/* Interactive Tab Selector */}
@@ -91,7 +94,7 @@ export function InteractiveSolutionTabs({
         >
           <div key={active.id} className="ticker-in lg:col-span-6">
             <h3 className="text-xl font-bold text-[#0A2620] md:text-2xl">{active.headline}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#4F5D57] md:text-base">
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#4F5D57] md:text-base">
               {active.description}
             </p>
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
@@ -100,7 +103,11 @@ export function InteractiveSolutionTabs({
                   key={b}
                   className="flex items-start gap-2 rounded-xl border border-[#E7E2D4] bg-[#FAF8F2] px-3 py-2.5 text-xs font-medium text-[#0A2620]"
                 >
-                  <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
+                  <Check
+                    aria-hidden
+                    className="mt-0.5 size-3.5 shrink-0 text-[#0F6B52]"
+                    strokeWidth={2.5}
+                  />
                   <span>{b}</span>
                 </li>
               ))}

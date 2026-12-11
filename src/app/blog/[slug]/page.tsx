@@ -73,18 +73,12 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 { name: post.title, path },
               ]}
             />
-            <div className="mt-10 grid grid-cols-1 gap-10 md:mt-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
               <div className="lg:col-span-7">
-                <Link
-                  href={`/blog/category/${category.slug}`}
-                  className="inline-flex rounded-full border border-[#E7E2D4] bg-white px-3 py-1 text-xs font-semibold tracking-wide text-[#0F6B52] transition-colors hover:border-[#0F6B52]"
-                >
-                  {category.name}
-                </Link>
-                <h1 className="mt-5 text-[1.875rem] leading-[1.15] font-semibold text-balance sm:text-[2.25rem] lg:text-[2.625rem]">
+                <h1 className="text-[2.125rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.25rem]">
                   {post.title}
                 </h1>
-                <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground md:text-lg">
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
                   {post.description}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-muted-foreground">

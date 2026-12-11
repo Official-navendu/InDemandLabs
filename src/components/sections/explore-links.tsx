@@ -28,7 +28,10 @@ export function ExploreEcosystemLinks({
       <div className="container-page space-y-12">
         <div>
           <p className="eyebrow">{eyebrow}</p>
-          <h2 id="explore-ecosystem-title" className="mt-2 text-2xl font-bold text-[#0A2620] md:text-3xl">
+          <h2
+            id="explore-ecosystem-title"
+            className="mt-2 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {title}
           </h2>
         </div>
@@ -53,7 +56,7 @@ export function ExploreEcosystemLinks({
                     <span className="mt-3 block text-base font-bold text-[#0A2620] group-hover:text-[#0F6B52]">
                       {svc.label}
                     </span>
-                    <span className="mt-1.5 block text-xs leading-relaxed text-[#4F5D57]">
+                    <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-[#4F5D57]">
                       {svc.description}
                     </span>
                   </div>

@@ -44,10 +44,34 @@ type Identity = {
 }
 
 const identities: Record<IndustrySlug, Identity> = {
-  healthcare: { icon: HeartPulse, composition: "portrait", motif: "pulse", focus: "38% 50%", frame: "emerald" },
-  "legal-services": { icon: Scale, composition: "portrait", motif: "ledger", focus: "55% 50%", frame: "gold" },
-  education: { icon: GraduationCap, composition: "arch", motif: "grid", focus: "50% 45%", frame: "emerald" },
-  "retail-d2c": { icon: ShoppingBag, composition: "arch", motif: "none", focus: "30% 50%", frame: "gold" },
+  healthcare: {
+    icon: HeartPulse,
+    composition: "portrait",
+    motif: "pulse",
+    focus: "38% 50%",
+    frame: "emerald",
+  },
+  "legal-services": {
+    icon: Scale,
+    composition: "portrait",
+    motif: "ledger",
+    focus: "55% 50%",
+    frame: "gold",
+  },
+  education: {
+    icon: GraduationCap,
+    composition: "arch",
+    motif: "grid",
+    focus: "50% 45%",
+    frame: "emerald",
+  },
+  "retail-d2c": {
+    icon: ShoppingBag,
+    composition: "arch",
+    motif: "none",
+    focus: "30% 50%",
+    frame: "gold",
+  },
   "real-estate": {
     icon: Building2,
     composition: "collage",
@@ -64,8 +88,20 @@ const identities: Record<IndustrySlug, Identity> = {
     detailFocus: "90% 80%",
     frame: "gold",
   },
-  fintech: { icon: Landmark, composition: "landscape", motif: "chart", focus: "50% 50%", frame: "gold" },
-  logistics: { icon: Truck, composition: "landscape", motif: "route", focus: "50% 55%", frame: "emerald" },
+  fintech: {
+    icon: Landmark,
+    composition: "landscape",
+    motif: "chart",
+    focus: "50% 50%",
+    frame: "gold",
+  },
+  logistics: {
+    icon: Truck,
+    composition: "landscape",
+    motif: "route",
+    focus: "50% 55%",
+    frame: "emerald",
+  },
 }
 
 /** Entrance: the site's existing `step-in` keyframes, staggered; off for reduced motion. */
@@ -76,7 +112,6 @@ export function IndustryHero({ data }: { data: FlagshipIndustryPageData }) {
   const slug = data.slug as IndustrySlug
   const ed = industryEditorialConfigs[slug]
   const id = identities[slug]
-  const Icon = id.icon
 
   return (
     <section
@@ -89,7 +124,7 @@ export function IndustryHero({ data }: { data: FlagshipIndustryPageData }) {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60rem_34rem_at_88%_-8%,rgb(15_107_82/0.10),transparent_65%),radial-gradient(40rem_26rem_at_-6%_108%,rgb(212_165_55/0.08),transparent_70%)]"
       />
 
-      <div className="container-page pt-8 pb-16 md:pt-12 md:pb-20 lg:pb-24">
+      <div className="container-page pt-14 pb-16 md:pt-20 md:pb-20 lg:pb-24">
         <Breadcrumbs
           items={[
             { name: "Industries", path: "/industries" },
@@ -97,26 +132,14 @@ export function IndustryHero({ data }: { data: FlagshipIndustryPageData }) {
           ]}
         />
 
-        <div className="mt-10 grid grid-cols-1 items-center gap-12 md:mt-12 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-16">
           {/* ── Copy ── */}
           <div className="lg:col-span-6 xl:col-span-6">
-            <p
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-[#D6CFBB] bg-white/80 py-1.5 pr-3.5 pl-1.5 text-xs font-semibold tracking-[0.12em] text-[#0B4A3A] uppercase",
-                enter,
-              )}
-            >
-              <span className="grid size-6 place-items-center rounded-full bg-[#0F6B52] text-white">
-                <Icon aria-hidden className="size-3.5" strokeWidth={2.25} />
-              </span>
-              {data.name}
-            </p>
-
             <h1
               id="industry-hero-title"
               style={delay(80)}
               className={cn(
-                "mt-6 max-w-[16ch] text-[2.125rem] leading-[1.1] font-extrabold tracking-tight text-balance text-[#0A2620] sm:text-[2.75rem] lg:text-[3rem] xl:text-[3.25rem]",
+                "max-w-[16ch] text-[2.125rem] leading-[1.08] font-bold text-balance text-[#0A2620] sm:text-[2.75rem] lg:text-[3.25rem]",
                 enter,
               )}
             >
@@ -126,7 +149,7 @@ export function IndustryHero({ data }: { data: FlagshipIndustryPageData }) {
             <p
               style={delay(160)}
               className={cn(
-                "mt-6 max-w-[34rem] text-[1.0625rem] leading-[1.7] text-[#4F5D57] sm:text-lg",
+                "mt-6 max-w-[34rem] text-lg leading-relaxed text-[#4F5D57] md:text-xl",
                 enter,
               )}
             >
@@ -162,7 +185,11 @@ export function IndustryHero({ data }: { data: FlagshipIndustryPageData }) {
             >
               {ed.heroHighlights.slice(0, 3).map((h) => (
                 <li key={h} className="flex items-start gap-2 leading-snug">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
+                  <Check
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0 text-[#0F6B52]"
+                    strokeWidth={2.5}
+                  />
                   {h}
                 </li>
               ))}
@@ -171,8 +198,11 @@ export function IndustryHero({ data }: { data: FlagshipIndustryPageData }) {
 
           {/* ── Visual ── */}
           <div style={delay(200)} className={cn("lg:col-span-6 xl:col-span-6", enter)}>
-            <HeroVisual identity={id} src={ed.imageSrc} alt={ed.imageAlt} label={data.name} icon={Icon}>
-              <MockupSurface card={ed.heroMockup} className="shadow-[0_24px_50px_-28px_rgb(10_38_32/0.45)]" />
+            <HeroVisual identity={id} src={ed.imageSrc} alt={ed.imageAlt}>
+              <MockupSurface
+                card={ed.heroMockup}
+                className="shadow-[0_24px_50px_-28px_rgb(10_38_32/0.45)]"
+              />
             </HeroVisual>
           </div>
         </div>
@@ -187,19 +217,19 @@ function HeroVisual({
   identity,
   src,
   alt,
-  label,
-  icon: Icon,
   children,
 }: {
   identity: Identity
   src: string
   alt: string
-  label: string
-  icon: LucideIcon
   children: ReactNode
 }) {
   const frameColor = identity.frame === "gold" ? "border-[#D4A537]/55" : "border-[#0F6B52]/35"
-  const photo = (className: string, focus = identity.focus, sizes = "(min-width: 1024px) 40vw, 92vw") => (
+  const photo = (
+    className: string,
+    focus = identity.focus,
+    sizes = "(min-width: 1024px) 40vw, 92vw",
+  ) => (
     <div className={cn("relative overflow-hidden bg-[#E7E2D4]", className)}>
       <Image
         src={src}
@@ -213,12 +243,6 @@ function HeroVisual({
       />
     </div>
   )
-  const chip = (
-    <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#0B4A3A] shadow-sm">
-      <Icon aria-hidden className="size-3.5 text-[#0F6B52]" />
-      {label}
-    </span>
-  )
   const card = <div className="w-full max-w-[23.5rem]">{children}</div>
 
   switch (identity.composition) {
@@ -226,13 +250,23 @@ function HeroVisual({
     case "portrait":
       return (
         <div className="relative mx-auto max-w-[34rem] sm:pb-16 lg:mr-0 lg:pl-10">
-          <div aria-hidden className={cn("absolute top-6 right-0 bottom-28 left-16 hidden rounded-[2rem] border sm:block sm:bottom-20 lg:left-24", frameColor, "translate-x-4 -translate-y-4")} />
+          <div
+            aria-hidden
+            className={cn(
+              "absolute top-6 right-0 bottom-28 left-16 hidden rounded-[2rem] border sm:bottom-20 sm:block lg:left-24",
+              frameColor,
+              "translate-x-4 -translate-y-4",
+            )}
+          />
           <div className="relative">
-            {photo("aspect-[4/5] rounded-[2rem] shadow-[0_30px_60px_-36px_rgb(10_38_32/0.55)] sm:aspect-[5/6]")}
-            {chip}
+            {photo(
+              "aspect-[4/5] rounded-[2rem] shadow-[0_30px_60px_-36px_rgb(10_38_32/0.55)] sm:aspect-[5/6]",
+            )}
             <Motif motif={identity.motif} className="absolute right-5 bottom-5 hidden sm:block" />
           </div>
-          <div className="relative mx-4 -mt-12 sm:absolute sm:bottom-0 sm:-left-2 sm:mx-0 sm:mt-0 lg:-left-6">{card}</div>
+          <div className="relative mx-4 -mt-12 sm:absolute sm:bottom-0 sm:-left-2 sm:mx-0 sm:mt-0 lg:-left-6">
+            {card}
+          </div>
         </div>
       )
 
@@ -240,14 +274,24 @@ function HeroVisual({
     case "arch":
       return (
         <div className="relative mx-auto max-w-[34rem] sm:pb-14 lg:mr-0">
-          <div aria-hidden className={cn("absolute -top-3 left-6 hidden h-full w-[78%] rounded-t-full border sm:block", frameColor)} />
+          <div
+            aria-hidden
+            className={cn(
+              "absolute -top-3 left-6 hidden h-full w-[78%] rounded-t-full border sm:block",
+              frameColor,
+            )}
+          />
           <div className="relative w-[88%] sm:w-[78%]">
-            {photo("aspect-[4/5] rounded-t-full rounded-b-[1.75rem] shadow-[0_30px_60px_-36px_rgb(10_38_32/0.55)]")}
+            {photo(
+              "aspect-[4/5] rounded-t-full rounded-b-[1.75rem] shadow-[0_30px_60px_-36px_rgb(10_38_32/0.55)]",
+            )}
             {identity.motif !== "none" && (
               <Motif motif={identity.motif} className="absolute bottom-5 left-5 hidden sm:block" />
             )}
           </div>
-          <div className="relative -mt-12 ml-6 flex justify-end sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:ml-0">{card}</div>
+          <div className="relative -mt-12 ml-6 flex justify-end sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:ml-0">
+            {card}
+          </div>
         </div>
       )
 
@@ -257,13 +301,20 @@ function HeroVisual({
         <div className="relative mx-auto max-w-[36rem] sm:pb-36 lg:mr-0">
           <div className="relative">
             {photo("aspect-[5/4] rounded-[1.75rem] shadow-[0_30px_60px_-36px_rgb(10_38_32/0.55)]")}
-            {chip}
           </div>
           <div className="absolute -top-6 -right-3 hidden w-[34%] rounded-[1.25rem] border-4 border-[#FAF8F2] shadow-[0_20px_40px_-24px_rgb(10_38_32/0.5)] sm:block lg:-right-6">
             {photo("aspect-square rounded-[1rem]", identity.detailFocus, "14rem")}
           </div>
-          <div aria-hidden className={cn("absolute -bottom-0 -left-4 hidden h-28 w-28 rounded-full border sm:block", frameColor)} />
-          <div className="relative mx-4 -mt-12 sm:absolute sm:bottom-0 sm:left-6 sm:mx-0 sm:mt-0">{card}</div>
+          <div
+            aria-hidden
+            className={cn(
+              "absolute -bottom-0 -left-4 hidden h-28 w-28 rounded-full border sm:block",
+              frameColor,
+            )}
+          />
+          <div className="relative mx-4 -mt-12 sm:absolute sm:bottom-0 sm:left-6 sm:mx-0 sm:mt-0">
+            {card}
+          </div>
         </div>
       )
 
@@ -271,10 +322,15 @@ function HeroVisual({
     case "landscape":
       return (
         <div className="relative mx-auto max-w-[36rem] lg:mr-0">
-          <div aria-hidden className={cn("absolute -top-4 -right-4 bottom-24 left-12 hidden rounded-[2rem] border sm:block", frameColor)} />
+          <div
+            aria-hidden
+            className={cn(
+              "absolute -top-4 -right-4 bottom-24 left-12 hidden rounded-[2rem] border sm:block",
+              frameColor,
+            )}
+          />
           <div className="relative">
             {photo("aspect-[4/3] rounded-[1.75rem] shadow-[0_30px_60px_-36px_rgb(10_38_32/0.55)]")}
-            {chip}
             <Motif motif={identity.motif} className="absolute top-4 right-4 hidden sm:block" />
           </div>
           <div className="relative -mt-16 flex justify-end px-4 sm:px-6">{card}</div>
@@ -319,7 +375,10 @@ function Motif({ motif, className }: { motif: Motif; className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn("rounded-2xl bg-white/95 p-2.5 shadow-[0_10px_24px_-14px_rgb(10_38_32/0.5)]", className)}
+      className={cn(
+        "rounded-2xl bg-white/95 p-2.5 shadow-[0_10px_24px_-14px_rgb(10_38_32/0.5)]",
+        className,
+      )}
     >
       <svg
         viewBox="0 0 60 42"

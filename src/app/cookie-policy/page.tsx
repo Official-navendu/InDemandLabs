@@ -32,17 +32,19 @@ export default function CookiePolicyPage() {
       bottomActions={
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-[16px] font-bold text-[#0A2620]">
-              Update Your Consent Preferences
-            </h3>
-            <p className="mt-1 text-[14px] text-[#4F5D57]">
+            <h3 className="text-base font-bold text-[#0A2620]">Update Your Consent Preferences</h3>
+            <p className="mt-1 text-[0.9375rem] text-[#4F5D57]">
               Open the Cookie Preferences panel at any time to accept, reject, or customize optional
               categories.
             </p>
           </div>
           <CookieSettingsButton
             label="Manage Cookie Preferences"
-            className={buttonVariants({ variant: "outline", size: "sm", className: "cursor-pointer shrink-0" })}
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "shrink-0 cursor-pointer",
+            })}
           />
         </div>
       }

@@ -61,7 +61,7 @@ test.describe("keyboard & accessibility", () => {
     const trigger = page.getByRole("button", { name: "Services" })
     await trigger.focus()
     await page.keyboard.press("Enter")
-    await expect(page.getByRole("link", { name: /Web Apps & SaaS/ }).first()).toBeVisible()
+    await expect(page.getByRole("link", { name: /AI & Intelligent Automation/ }).first()).toBeVisible()
     await page.keyboard.press("Escape")
     await expect(trigger).toBeFocused()
     await expect(trigger).toHaveAttribute("aria-expanded", "false")
@@ -110,7 +110,8 @@ test.describe("keyboard & accessibility", () => {
 
 test.describe("interactions", () => {
   test("project planner updates the timeline", async ({ page }) => {
-    await page.goto("/")
+    // The planner lives on the Contact page
+    await page.goto("/contact")
     const planner = page.locator("#planner")
     await planner.getByText("Marketing website", { exact: true }).click()
     await expect(planner.getByText("Marketing website", { exact: true }).nth(1)).toBeVisible()

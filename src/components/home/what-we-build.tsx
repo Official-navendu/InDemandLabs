@@ -55,7 +55,7 @@ function CategoryShowcase({
       {/* Subtle architectural grid */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,#1C4A3D_1px,transparent_1px),linear-gradient(to_bottom,#1C4A3D_1px,transparent_1px)] [background-size:36px_36px] [mask-image:radial-gradient(ellipse_at_top_right,black_30%,transparent_80%)]"
+        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,#1C4A3D_1px,transparent_1px),linear-gradient(to_bottom,#1C4A3D_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_top_right,black_30%,transparent_80%)] [background-size:36px_36px] opacity-20"
       />
 
       {/* Top chrome bar */}
@@ -87,7 +87,9 @@ function CategoryShowcase({
             Active Capability
           </p>
           <h4 className="mt-1 text-lg font-bold text-[#F7F5EE] sm:text-xl">{feature.title}</h4>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#B4C4BC]">{feature.description}</p>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+            {feature.description}
+          </p>
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {feature.highlights.map((h) => (
               <li
@@ -405,7 +407,10 @@ export function WhatWeBuild() {
                   >
                     <Icon
                       aria-hidden
-                      className={cn("size-4 shrink-0", isActive ? "text-[#F0C75E]" : "text-[#0F6B52]")}
+                      className={cn(
+                        "size-4 shrink-0",
+                        isActive ? "text-[#F0C75E]" : "text-[#0F6B52]",
+                      )}
                     />
                     <span className="truncate">{cat.label}</span>
                   </button>
@@ -413,118 +418,118 @@ export function WhatWeBuild() {
               })}
             </div>
 
-          {/* 2-Column Content Panel */}
-          <div
-            id={`${uid}-panel`}
-            role="tabpanel"
-            aria-labelledby={`${uid}-tab-${activeCategory.id}`}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="mt-4 grid items-start gap-6 rounded-[1.5rem] border border-[#E7E2D4] bg-[#F3EFE4]/55 p-5 lg:grid-cols-12 xl:p-6"
-          >
-            {/* Left Column (~33%): Service Overview + CTAs + Mini Widget */}
+            {/* 2-Column Content Panel */}
             <div
-              key={activeCategory.id}
-              className="ticker-in flex flex-col justify-between lg:col-span-4"
+              id={`${uid}-panel`}
+              role="tabpanel"
+              aria-labelledby={`${uid}-tab-${activeCategory.id}`}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              className="mt-4 grid items-start gap-6 rounded-[1.5rem] border border-[#E7E2D4] bg-[#F3EFE4]/55 p-5 lg:grid-cols-12 xl:p-6"
             >
-              <div>
-                <span className="grid size-10 place-items-center rounded-full border border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52]">
-                  <ActiveIcon aria-hidden className="size-4.5" strokeWidth={2} />
-                </span>
-                <h3 className="mt-3.5 text-xl font-bold text-[#0A2620] xl:text-2xl">
-                  {activeCategory.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">
-                  {activeCategory.description}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Link
-                    href={activeCategory.exploreHref}
-                    className={buttonVariants({ size: "sm" })}
-                  >
-                    Explore Solutions <ArrowUpRight aria-hidden />
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className={buttonVariants({ variant: "outline", size: "sm" })}
-                  >
-                    Book Appointment
-                  </Link>
-                </div>
-              </div>
-
-              {/* Small illustrative UI widget */}
-              <div className="mt-5 rounded-xl border border-[#1C4A3D] bg-[#0A2620] p-3.5 text-[#F7F5EE]">
-                <div className="flex items-center justify-between border-b border-[#1C4A3D] pb-2">
-                  <span className="font-mono text-[0.6875rem] text-[#B4C4BC]">
-                    {activeCategory.miniWidget.label}
+              {/* Left Column (~33%): Service Overview + CTAs + Mini Widget */}
+              <div
+                key={activeCategory.id}
+                className="ticker-in flex flex-col justify-between lg:col-span-4"
+              >
+                <div>
+                  <span className="grid size-10 place-items-center rounded-full border border-[#D3E6DB] bg-[#E6F1EA] text-[#0F6B52]">
+                    <ActiveIcon aria-hidden className="size-4.5" strokeWidth={2} />
                   </span>
-                  <span className="text-[0.6875rem] font-semibold text-[#F0C75E]">
-                    {activeCategory.miniWidget.status}
-                  </span>
-                </div>
-                <div className="mt-2.5 space-y-1.5">
-                  {activeCategory.miniWidget.rows.map(([k, v]) => (
-                    <div
-                      key={k}
-                      className="flex items-center justify-between rounded-lg bg-[#0F3329] px-2.5 py-1.5 text-xs"
-                    >
-                      <span className="text-[#B4C4BC]">{k}</span>
-                      <span className="font-mono font-semibold text-[#8FE0BF]">{v}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+                  <h3 className="mt-3.5 text-xl font-bold text-[#0A2620] xl:text-2xl">
+                    {activeCategory.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                    {activeCategory.description}
+                  </p>
 
-            {/* Right Column (~67%): Large Visual + 4-Item Feature Grid */}
-            <div className="lg:col-span-8">
-              <CategoryShowcase category={activeCategory} feature={activeFeature} />
-
-              <div className="mt-3.5 grid grid-cols-2 gap-2.5 xl:grid-cols-4">
-                {activeCategory.features.map((feat, idx) => {
-                  const isSelected = idx === activeFeatureIdx
-                  return (
-                    <button
-                      key={feat.id}
-                      type="button"
-                      onClick={() => selectFeature(idx)}
-                      className={cn(
-                        "group flex cursor-pointer flex-col rounded-xl border p-3 text-left transition-all duration-200",
-                        isSelected
-                          ? "border-[#0F6B52]/40 bg-white opacity-100 shadow-sm"
-                          : "border-[#E7E2D4]/70 bg-white/55 opacity-60 hover:bg-white/90 hover:opacity-90",
-                      )}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link
+                      href={activeCategory.exploreHref}
+                      className={buttonVariants({ size: "sm" })}
                     >
-                      {/* Thin horizontal progress bar */}
-                      <div className="mb-2 h-[3px] w-full overflow-hidden rounded-full bg-[#E7E2D4]">
-                        {isSelected && (
-                          <div
-                            style={{ transform: `scaleX(${progress / 100})` }}
-                            className="h-full w-full origin-left bg-[linear-gradient(90deg,#0F6B52_0%,#D4A537_100%)] transition-transform duration-75 ease-linear motion-reduce:!scale-x-100"
-                          />
-                        )}
+                      Explore Solutions <ArrowUpRight aria-hidden />
+                    </Link>
+                    <Link
+                      href="/contact"
+                      className={buttonVariants({ variant: "outline", size: "sm" })}
+                    >
+                      Book Appointment
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Small illustrative UI widget */}
+                <div className="mt-5 rounded-xl border border-[#1C4A3D] bg-[#0A2620] p-3.5 text-[#F7F5EE]">
+                  <div className="flex items-center justify-between border-b border-[#1C4A3D] pb-2">
+                    <span className="font-mono text-[0.6875rem] text-[#B4C4BC]">
+                      {activeCategory.miniWidget.label}
+                    </span>
+                    <span className="text-[0.6875rem] font-semibold text-[#F0C75E]">
+                      {activeCategory.miniWidget.status}
+                    </span>
+                  </div>
+                  <div className="mt-2.5 space-y-1.5">
+                    {activeCategory.miniWidget.rows.map(([k, v]) => (
+                      <div
+                        key={k}
+                        className="flex items-center justify-between rounded-lg bg-[#0F3329] px-2.5 py-1.5 text-xs"
+                      >
+                        <span className="text-[#B4C4BC]">{k}</span>
+                        <span className="font-mono font-semibold text-[#8FE0BF]">{v}</span>
                       </div>
-                      <span
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column (~67%): Large Visual + 4-Item Feature Grid */}
+              <div className="lg:col-span-8">
+                <CategoryShowcase category={activeCategory} feature={activeFeature} />
+
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5 xl:grid-cols-4">
+                  {activeCategory.features.map((feat, idx) => {
+                    const isSelected = idx === activeFeatureIdx
+                    return (
+                      <button
+                        key={feat.id}
+                        type="button"
+                        onClick={() => selectFeature(idx)}
                         className={cn(
-                          "text-sm leading-snug font-bold transition-colors",
+                          "group flex cursor-pointer flex-col rounded-xl border p-3 text-left transition-all duration-200",
                           isSelected
-                            ? "text-[#0F6B52]"
-                            : "text-[#0A2620] group-hover:text-[#0F6B52]",
+                            ? "border-[#0F6B52]/40 bg-white opacity-100 shadow-sm"
+                            : "border-[#E7E2D4]/70 bg-white/55 opacity-60 hover:bg-white/90 hover:opacity-90",
                         )}
                       >
-                        {feat.title}
-                      </span>
-                      <span className="mt-1 line-clamp-2 block text-[0.75rem] leading-snug text-[#4F5D57]">
-                        {feat.description}
-                      </span>
-                    </button>
-                  )
-                })}
+                        {/* Thin horizontal progress bar */}
+                        <div className="mb-2 h-[3px] w-full overflow-hidden rounded-full bg-[#E7E2D4]">
+                          {isSelected && (
+                            <div
+                              style={{ transform: `scaleX(${progress / 100})` }}
+                              className="h-full w-full origin-left bg-[linear-gradient(90deg,#0F6B52_0%,#D4A537_100%)] transition-transform duration-75 ease-linear motion-reduce:!scale-x-100"
+                            />
+                          )}
+                        </div>
+                        <span
+                          className={cn(
+                            "text-sm leading-snug font-bold transition-colors",
+                            isSelected
+                              ? "text-[#0F6B52]"
+                              : "text-[#0A2620] group-hover:text-[#0F6B52]",
+                          )}
+                        >
+                          {feat.title}
+                        </span>
+                        <span className="mt-1 line-clamp-2 block text-[0.75rem] leading-snug text-[#4F5D57]">
+                          {feat.description}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             </div>
-          </div>
           </div>
         </div>
 
@@ -585,7 +590,9 @@ export function WhatWeBuild() {
                     onMouseEnter={() => setIsPaused(true)}
                     onMouseLeave={() => setIsPaused(false)}
                   >
-                    <p className="text-sm leading-relaxed text-[#4F5D57]">{cat.description}</p>
+                    <p className="text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                      {cat.description}
+                    </p>
 
                     <div className="flex flex-wrap gap-2">
                       <Link href={cat.exploreHref} className={buttonVariants({ size: "sm" })}>

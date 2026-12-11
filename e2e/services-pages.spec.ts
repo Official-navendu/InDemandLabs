@@ -1,4 +1,16 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+
+/** Names in the page's BreadcrumbList structured data (the trail is no longer shown visibly). */
+async function breadcrumbNames(page: Page): Promise<string[]> {
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents()
+  for (const text of blocks) {
+    const data = JSON.parse(text)
+    if (data["@type"] === "BreadcrumbList") {
+      return data.itemListElement.map((item: { name: string }) => item.name)
+    }
+  }
+  return []
+}
 
 const ROUTES = [
   {
@@ -49,7 +61,7 @@ test.describe("Four Flagship Service Pages & Internal Linking QA", () => {
       // H1 & Breadcrumb
       const h1 = page.locator("h1")
       await expect(h1).toContainText(route.h1Text)
-      await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText(route.name)
+      expect(await breadcrumbNames(page)).toContain(route.name)
 
       // SEO canonical & description
       const canonical = await page.locator('link[rel="canonical"]').getAttribute("href")
@@ -89,45 +101,41 @@ test.describe("Four Flagship Service Pages & Internal Linking QA", () => {
     expect(errors).toEqual([])
   })
 
-  test("homepage header dropdown, What We Build CTAs, and footer link to all 4 service pages", async ({
+  test("homepage header dropdown, What We Build cards, and footer link to all 4 service pages", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "load" })
 
     // Header Services mega-menu opens on hover and links to all 4 service pages
+    // Let the page settle before hovering, as a real visitor would (very early hovers can miss the pointer-leave)
+    await page.waitForLoadState("networkidle")
     await page.getByRole("button", { name: "Services" }).hover()
-    const menu = page.locator("header").getByRole("menu")
+    const menu = page.locator("header").locator(".mega-menu")
     await expect(menu).toBeVisible()
     for (const route of ROUTES) {
-      const headerLink = menu.getByRole("menuitem", { name: new RegExp(route.name, "i") }).first()
+      const headerLink = menu.getByRole("link", { name: new RegExp(route.name, "i") }).first()
       await expect(headerLink).toHaveAttribute("href", route.path)
     }
-    await page.mouse.move(10, 500)
+    // Glide away like a real pointer (an instant jump never leaves the trigger)
+    await page.mouse.move(10, 500, { steps: 10 })
     await expect(menu).toBeHidden()
 
-    // What We Build Explore Solutions CTA updates per tab
-    const track = page.locator("[data-what-we-build-track]")
-    await track.evaluate((el) => {
-      const y = window.scrollY + el.getBoundingClientRect().top - 85
-      window.scrollTo({ top: y, behavior: "instant" })
-    })
-    await page.waitForTimeout(80)
-    const tabs = track.getByRole("tab")
-    const panel = track.getByRole("tabpanel")
-    for (let i = 0; i < ROUTES.length; i++) {
-      const box = await tabs.nth(i).boundingBox()
-      expect(box).not.toBeNull()
-      await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
-      await expect(panel.getByRole("link", { name: /Explore Solutions/i })).toHaveAttribute(
+    // "What we build" service cards on the homepage link to each service page
+    const bento = page.getByRole("region", { name: /AI at the core/i })
+    for (const route of ROUTES) {
+      await expect(bento.getByRole("link", { name: route.name, exact: true })).toHaveAttribute(
         "href",
-        ROUTES[i].path,
+        route.path,
       )
     }
 
     // Footer Services column
     const footer = page.locator("footer")
     for (const route of ROUTES) {
-      await expect(footer.getByRole("link", { name: route.name })).toHaveAttribute("href", route.path)
+      await expect(footer.getByRole("link", { name: route.name })).toHaveAttribute(
+        "href",
+        route.path,
+      )
     }
   })
 

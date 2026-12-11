@@ -40,7 +40,10 @@ export function BeforeAfter({ study }: { study: CaseStudy }) {
     <section aria-labelledby="ba-title" className="bg-sunken py-16 md:py-24">
       <div className="container-page">
         <p className="eyebrow mb-4">What changed</p>
-        <h2 id="ba-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+        <h2
+          id="ba-title"
+          className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]"
+        >
           Before and after.
         </h2>
         <div className="mt-12 overflow-hidden rounded-lg border bg-surface">
@@ -84,7 +87,10 @@ export function DeliveryTimeline({ study }: { study: CaseStudy }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow mb-4">How it was delivered</p>
-          <h2 id="timeline-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+          <h2
+            id="timeline-title"
+            className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {total} weeks, start to launch.
           </h2>
         </div>

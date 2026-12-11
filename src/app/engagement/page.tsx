@@ -52,7 +52,7 @@ export default function EngagementPage() {
                 <div className="grid gap-10 lg:grid-cols-12">
                   <div className="lg:col-span-5">
                     <p className="font-mono text-sm text-accent-text">0{i + 1}</p>
-                    <h2 className="mt-3 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+                    <h2 className="mt-3 text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]">
                       {m.name}
                     </h2>
                     <p className="mt-4 leading-relaxed text-muted-foreground">{d.description}</p>
@@ -69,7 +69,7 @@ export default function EngagementPage() {
                     <h3 className="eyebrow mb-4 font-mono tracking-[0.08em]">How it works</h3>
                     <ol className="space-y-3">
                       {d.howItWorks.map((step, j) => (
-                        <li key={step} className="flex gap-3 text-sm">
+                        <li key={step} className="flex gap-3 text-[0.9375rem]">
                           <span className="font-mono text-xs leading-5 text-muted-foreground">
                             {j + 1}.
                           </span>
@@ -88,7 +88,7 @@ export default function EngagementPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-5 flex gap-2.5 border-t pt-4 text-sm text-muted-foreground">
+                    <p className="mt-5 flex gap-2.5 border-t pt-4 text-[0.9375rem] text-muted-foreground">
                       <Minus aria-hidden className="mt-0.5 size-4 shrink-0" />
                       <span>
                         <span className="sr-only">Not ideal for: </span>
@@ -157,7 +157,10 @@ export default function EngagementPage() {
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-5">Pricing FAQ</p>
-            <h2 id="faq-title" className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+            <h2
+              id="faq-title"
+              className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               Money questions, answered plainly.
             </h2>
           </div>

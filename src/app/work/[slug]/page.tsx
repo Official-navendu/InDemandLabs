@@ -77,10 +77,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 { name: study.client, path },
               ]}
             />
-            <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12">
+            <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <p className="eyebrow mb-6">Case study{study.sample && " · Sample content"}</p>
-                <h1 className="text-[2rem] leading-[1.15] sm:text-[2.5rem] lg:text-[3rem]">
+                <h1 className="text-[2.125rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3.25rem]">
                   {study.title}
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">

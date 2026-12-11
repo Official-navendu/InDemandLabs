@@ -79,11 +79,17 @@ export default function AboutPage() {
       </PageHero>
 
       {/* 2. About InDemandLabs */}
-      <section aria-labelledby="about-intro-title" className="border-y border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-22">
+      <section
+        aria-labelledby="about-intro-title"
+        className="border-y border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-22"
+      >
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <p className="eyebrow">{aboutIntroData.eyebrow}</p>
-            <h2 id="about-intro-title" className="mt-3 text-2xl font-bold text-[#0A2620] md:text-3xl">
+            <h2
+              id="about-intro-title"
+              className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               {aboutIntroData.title}
             </h2>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D3E6DB] bg-[#E6F1EA] px-3.5 py-1 font-mono text-xs font-semibold text-[#0B4A3A]">
@@ -109,9 +115,14 @@ export default function AboutPage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {whoWeAreData.pillars.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
+              <article
+                key={item.title}
+                className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+              >
                 <h3 className="text-base font-bold text-[#0A2620]">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {item.detail}
+                </p>
               </article>
             ))}
           </div>
@@ -123,7 +134,10 @@ export default function AboutPage() {
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">{ourStoryData.eyebrow}</p>
-            <h2 id="our-story-title" className="mt-3 text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
+            <h2
+              id="our-story-title"
+              className="mt-3 text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               {ourStoryData.title}
             </h2>
             <LogoMark title={null} className="mt-8 hidden size-20 lg:block" />
@@ -132,7 +146,9 @@ export default function AboutPage() {
             {ourStoryData.paragraphs.map((p, idx) => (
               <p
                 key={p}
-                className={idx === 0 ? "text-lg font-medium leading-relaxed text-[#0A2620]" : undefined}
+                className={
+                  idx === 0 ? "text-lg leading-relaxed font-medium text-[#0A2620]" : undefined
+                }
               >
                 {p}
               </p>
@@ -155,7 +171,7 @@ export default function AboutPage() {
               <p className="mt-5 font-mono text-xs font-semibold tracking-wider text-[#F0C75E] uppercase">
                 {missionVisionData.mission.eyebrow}
               </p>
-              <p className="mt-3 text-xl font-bold leading-snug text-[#F7F5EE] md:text-2xl">
+              <p className="mt-3 text-xl leading-snug font-bold text-[#F7F5EE] md:text-2xl">
                 {missionVisionData.mission.text}
               </p>
             </article>
@@ -167,7 +183,7 @@ export default function AboutPage() {
               <p className="mt-5 font-mono text-xs font-semibold tracking-wider text-[#0F6B52] uppercase">
                 {missionVisionData.vision.eyebrow}
               </p>
-              <p className="mt-3 text-xl font-bold leading-snug text-[#0A2620] md:text-2xl">
+              <p className="mt-3 text-xl leading-snug font-bold text-[#0A2620] md:text-2xl">
                 {missionVisionData.vision.text}
               </p>
             </article>
@@ -192,7 +208,9 @@ export default function AboutPage() {
                     <Icon aria-hidden className="size-4.5" />
                   </span>
                   <h3 className="mt-4 text-lg font-bold text-[#0A2620]">{val.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{val.description}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                    {val.description}
+                  </p>
                 </article>
               )
             })}
@@ -250,7 +268,7 @@ export default function AboutPage() {
                     </h3>
                     <p
                       className={cn(
-                        "mt-2.5 text-sm leading-relaxed",
+                        "mt-2.5 text-[0.9375rem] leading-relaxed",
                         svc.flagship ? "text-[#B4C4BC]" : "text-[#4F5D57]",
                       )}
                     >
@@ -261,7 +279,7 @@ export default function AboutPage() {
                   <Link
                     href={svc.href}
                     className={cn(
-                      "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold after:absolute after:inset-0 group-hover:underline",
+                      "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold group-hover:underline after:absolute after:inset-0",
                       svc.flagship ? "text-[#F0C75E]" : "text-[#0F6B52]",
                     )}
                   >
@@ -289,7 +307,7 @@ export default function AboutPage() {
                   <Check aria-hidden className="size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
                   <h3 className="text-base font-bold text-[#0A2620]">{pt.title}</h3>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{pt.detail}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{pt.detail}</p>
               </div>
             ))}
           </div>
@@ -311,7 +329,9 @@ export default function AboutPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 text-base font-bold text-[#0A2620]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.detail}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {item.detail}
+                </p>
               </div>
             ))}
           </div>
@@ -344,7 +364,7 @@ export default function AboutPage() {
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-sm font-bold text-[#0A2620]">{step.name}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4F5D57]">{step.detail}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{step.detail}</p>
               </li>
             ))}
           </ol>
@@ -372,11 +392,13 @@ export default function AboutPage() {
                       <Icon aria-hidden className="size-4" />
                     </span>
                     <h3 className="mt-4 text-base font-bold text-[#0A2620]">{ind.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{ind.blurb}</p>
+                    <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                      {ind.blurb}
+                    </p>
                   </div>
                   <Link
                     href={`/industries/${ind.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F6B52] after:absolute after:inset-0 group-hover:underline"
+                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F6B52] group-hover:underline after:absolute after:inset-0"
                   >
                     Explore Industry <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
@@ -439,7 +461,7 @@ export default function AboutPage() {
                   <Globe2 aria-hidden className="size-4 text-[#0F6B52]" />
                   {m.country}
                 </span>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{m.detail}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{m.detail}</p>
               </article>
             ))}
           </div>
@@ -456,14 +478,19 @@ export default function AboutPage() {
                 Our Commitment
               </p>
             </div>
-            <h2 id="commitment-title" className="mt-2 text-2xl font-bold text-[#F7F5EE] md:text-3xl">
+            <h2
+              id="commitment-title"
+              className="mt-2 text-[1.875rem] leading-[1.1] font-bold text-[#F7F5EE] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               Dependable execution before, during, and after launch.
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {commitmentPoints.map((c) => (
                 <div key={c.title} className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-4">
                   <h3 className="text-sm font-bold text-[#F7F5EE]">{c.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B4C4BC]">{c.detail}</p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+                    {c.detail}
+                  </p>
                 </div>
               ))}
             </div>
@@ -476,10 +503,13 @@ export default function AboutPage() {
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-4">FAQ</p>
-            <h2 id="about-faq-title" className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
+            <h2
+              id="about-faq-title"
+              className="text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+            >
               Questions about InDemandLabs
             </h2>
-            <p className="mt-4 text-sm text-[#4F5D57]">
+            <p className="mt-4 text-[0.9375rem] text-[#4F5D57]">
               Looking for engineering guides and perspectives?{" "}
               <Link href="/blog" className="font-semibold text-[#0F6B52] hover:underline">
                 Read our Insights &amp; Blogs →

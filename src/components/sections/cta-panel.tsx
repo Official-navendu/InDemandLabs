@@ -34,10 +34,10 @@ export function CtaPanel({
         <div className="pointer-events-none absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -right-20 -bottom-28 -z-10 size-80 rounded-full bg-[#D4A537]/25 blur-3xl" />
 
-        <h2 className="mx-auto max-w-3xl text-[1.75rem] leading-[1.18] text-[#F7F5EE] sm:text-[2.125rem] lg:text-[2.625rem] [&_em]:!bg-none [&_em]:!text-[#F0C75E] [&_em]:underline [&_em]:decoration-[#F0C75E]/40 [&_em]:decoration-4 [&_em]:underline-offset-[0.18em]">
+        <h2 className="mx-auto max-w-3xl text-[2rem] leading-[1.08] text-[#F7F5EE] md:text-5xl [&_em]:!bg-none [&_em]:!text-[#F0C75E] [&_em]:underline [&_em]:decoration-[#F0C75E]/40 [&_em]:decoration-4 [&_em]:underline-offset-[0.18em]">
           {title}
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-[1.65] text-[#F7F5EE]/85 md:text-[1.0625rem]">{text}</p>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-[#F7F5EE]/85">{text}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
             href={primary.href}

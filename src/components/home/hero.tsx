@@ -1,6 +1,10 @@
 import { ArrowUpRight, Check } from "lucide-react"
 import Link from "next/link"
 
+import { CountUp } from "@/components/brand/count-up"
+import { heroStats } from "@/data/home"
+import { cn } from "@/lib/utils"
+
 import { HeroDashboard } from "./hero-dashboard"
 
 export function Hero() {
@@ -17,11 +21,11 @@ export function Hero() {
         className="pointer-events-none absolute top-0 -right-40 size-[32rem] rounded-full bg-[#D4A537]/10 blur-3xl"
       />
 
-      <div className="container-page relative grid items-center gap-14 pt-12 pb-20 md:pt-16 lg:pb-24 min-[1180px]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] min-[1180px]:gap-10">
+      <div className="container-page relative grid items-center gap-14 pt-12 pb-16 min-[1180px]:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] min-[1180px]:gap-10 md:pt-16 lg:pb-20">
         <div>
           <h1
             id="hero-title"
-            className="text-[2.5rem] leading-[1.06] tracking-[-0.035em] sm:max-[1179px]:text-[3.25rem] min-[1180px]:text-[clamp(3.25rem,4.6vw,3.85rem)]"
+            className="text-[2.25rem] leading-[1.05] sm:text-5xl lg:text-[3.5rem] xl:text-[3.75rem]"
           >
             <span className="line-mask">
               <span className="line-rise">
@@ -34,7 +38,7 @@ export function Hero() {
               </span>
             </span>
           </h1>
-          <p className="mt-6 max-w-[36rem] text-[1.0625rem] leading-[1.65] text-[#4F5D57] md:text-[1.25rem]">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#4F5D57] md:text-xl">
             We build the software and{" "}
             <strong className="font-bold text-[#0A2620]">AI agents</strong> your business runs on,
             so your team spends less time on manual work and more time growing.
@@ -62,6 +66,31 @@ export function Hero() {
         </div>
 
         <HeroDashboard className="mx-auto w-full max-w-[38rem] min-[1180px]:max-w-none" />
+      </div>
+
+      {/* Promises, under the hero: count up as they scroll into view */}
+      <div className="container-page relative pb-16 lg:pb-20">
+        <ul className="grid grid-cols-2 gap-y-8 border-t border-[var(--border-strong)] pt-10 lg:grid-cols-4">
+          {heroStats.map((s, i) => (
+            <li
+              key={s.label}
+              className={cn(
+                "flex flex-col items-center px-4 text-center",
+                i % 2 === 1 && "border-l border-[var(--border-strong)]",
+                i === 2 && "lg:border-l",
+              )}
+            >
+              <span className="text-gradient text-4xl font-bold tracking-[-0.04em] md:text-5xl">
+                <CountUp value={s.value} />
+              </span>
+              <span
+                aria-hidden
+                className="accent-bar bg-brand-gradient mt-3 h-1 w-8 rounded-full"
+              />
+              <span className="mt-2 text-sm text-muted-foreground">{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

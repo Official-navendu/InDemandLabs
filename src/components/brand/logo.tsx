@@ -50,27 +50,52 @@ export function LogoMark({
   )
 }
 
+/**
+ * Full logo: icon + "InDemand Labs" wordmark + tagline.
+ *
+ * The tagline is drawn as real text rather than as part of the image: inside the
+ * image it scaled down to ~6px at header size and couldn't be read. As text it keeps
+ * the same place under the wordmark but stays legible (size it with `taglineClassName`).
+ */
 export function Logo({
   className,
+  taglineClassName,
   variant = "default",
   priority = false,
 }: {
+  /** Sizes the logo image, e.g. "h-12 w-auto" */
   className?: string
+  /** Sizes the tagline text, e.g. "text-[10px] lg:text-[11px]" */
+  taglineClassName?: string
   variant?: "default" | "white"
   priority?: boolean
 }) {
   const isWhite = variant === "white"
   return (
-    <Image
-      src={isWhite ? "/logo-footer.svg" : "/logo-header.svg"}
-      alt="InDemand Labs"
-      width={isWhite ? 1332 : 1962}
-      height={isWhite ? 272 : 401}
-      priority={priority}
-      // Vector file: serve it as-is so the browser rasterises it at the drawn size
-      // (never re-encoded or resampled by the image optimiser)
-      unoptimized
-      className={cn("h-8 w-auto shrink-0 object-contain sm:h-9", className)}
-    />
+    <span className="relative inline-block shrink-0 leading-none">
+      <Image
+        src={isWhite ? "/logo-footer-mark.svg" : "/logo-header-mark.svg"}
+        alt="InDemand Labs"
+        width={isWhite ? 1296 : 1910}
+        height={isWhite ? 272 : 401}
+        priority={priority}
+        // Vector file: serve it as-is so the browser rasterises it at the drawn size
+        // (never re-encoded or resampled by the image optimiser)
+        unoptimized
+        className={cn("block h-9 w-auto object-contain", className)}
+      />
+      {/* Same spot as the tagline in the original artwork: starts under the "I" of the
+          wordmark (its left edge sits at ~19.2% of the trimmed artwork's width) */}
+      <span
+        aria-hidden
+        className={cn(
+          "absolute top-[69%] left-[19.2%] font-medium whitespace-nowrap",
+          isWhite ? "text-[#F7F5EE]" : "text-[#02281B]",
+          taglineClassName ?? "text-[10px]",
+        )}
+      >
+        Building Intelligence. Creating Impact.
+      </span>
+    </span>
   )
 }

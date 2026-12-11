@@ -53,7 +53,8 @@ const nextSteps = [
   },
   {
     title: "We discuss potential solutions.",
-    detail: "Explore practical AI automation, web, mobile, or digital growth options suited to your stage.",
+    detail:
+      "Explore practical AI automation, web, mobile, or digital growth options suited to your stage.",
   },
   {
     title: "We outline the next steps.",
@@ -115,7 +116,10 @@ export default function BookConsultationPage() {
             <a href="#schedule" className={buttonVariants({ size: "lg" })}>
               Schedule Your Consultation <ArrowRight aria-hidden />
             </a>
-            <Link href="/contact?intent=project" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <Link
+              href="/contact?intent=project"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
               Send Project Details
             </Link>
           </div>
@@ -123,7 +127,10 @@ export default function BookConsultationPage() {
       </PageHero>
 
       {/* Consultation Benefits */}
-      <section aria-labelledby="benefits-title" className="border-y border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-22">
+      <section
+        aria-labelledby="benefits-title"
+        className="border-y border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-22"
+      >
         <div className="container-page">
           <SectionHeader
             id="benefits-title"
@@ -142,7 +149,9 @@ export default function BookConsultationPage() {
                     <Icon aria-hidden className="size-5" />
                   </span>
                   <h3 className="mt-4 text-lg font-bold text-[#0A2620]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.description}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                    {item.description}
+                  </p>
                 </article>
               )
             })}
@@ -151,7 +160,11 @@ export default function BookConsultationPage() {
       </section>
 
       {/* Calendly Integration Section */}
-      <section id="schedule" aria-labelledby="schedule-title" className="bg-[#FAF8F2] py-16 md:py-24 scroll-mt-24">
+      <section
+        id="schedule"
+        aria-labelledby="schedule-title"
+        className="scroll-mt-24 bg-[#FAF8F2] py-16 md:py-24"
+      >
         <div className="container-page">
           <SectionHeader
             id="schedule-title"
@@ -166,7 +179,10 @@ export default function BookConsultationPage() {
       </section>
 
       {/* What Happens Next */}
-      <section aria-labelledby="next-steps-title" className="border-t border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-24">
+      <section
+        aria-labelledby="next-steps-title"
+        className="border-t border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-24"
+      >
         <div className="container-page">
           <SectionHeader
             id="next-steps-title"
@@ -183,7 +199,9 @@ export default function BookConsultationPage() {
                   {i + 1}
                 </span>
                 <h3 className="mt-4 text-base font-bold text-[#0A2620]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{step.detail}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {step.detail}
+                </p>
               </li>
             ))}
           </ol>
@@ -197,7 +215,7 @@ export default function BookConsultationPage() {
             <p className="eyebrow mb-4">FAQ</p>
             <h2
               id="consultation-faq-title"
-              className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl"
+              className="text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
             >
               Consultation questions
             </h2>

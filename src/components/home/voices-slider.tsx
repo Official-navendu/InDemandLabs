@@ -118,7 +118,8 @@ export function VoicesSlider({ items }: { items: Testimonial[] }) {
   const trackStyle: CSSProperties = {
     gap: GAP_PX,
     transform: `translate3d(calc(${step} * ${-index}), 0, 0)`,
-    transition: animate && !reducedMotion ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
+    transition:
+      animate && !reducedMotion ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
   }
 
   return (
@@ -173,24 +174,35 @@ export function VoicesSlider({ items }: { items: Testimonial[] }) {
                 inert={!isVisible}
                 style={{ flex: `0 0 calc((100% - ${GAP_PX * (perView - 1)}px) / ${perView})` }}
                 className={cn(
-                  "reveal relative flex flex-col rounded-[1.75rem] border border-border bg-surface p-7 shadow-[0_24px_60px_-40px_rgb(10_38_32/0.2)] transition-[border-color,translate] duration-700 ease-out hover:border-[var(--signal)]",
-                  perView === 3 && slot === 1 && "md:translate-y-8",
+                  "group/card reveal relative flex flex-col rounded-[1.75rem] border border-border bg-surface p-7 shadow-[0_24px_60px_-40px_rgb(10_38_32/0.2)] transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out",
+                  // Hovered (or keyboard-focused) card turns deep emerald and lifts slightly
+                  "hover:-translate-y-1 hover:border-[#1C4A3D] hover:bg-[#0A2620] hover:shadow-[0_32px_70px_-36px_rgb(10_38_32/0.7)] has-[:focus-visible]:-translate-y-1 has-[:focus-visible]:border-[#1C4A3D] has-[:focus-visible]:bg-[#0A2620]",
+                  perView === 3 &&
+                    slot === 1 &&
+                    "md:translate-y-8 md:hover:translate-y-7 md:has-[:focus-visible]:translate-y-7",
                 )}
               >
-                <Quote aria-hidden className="size-8 fill-[#E6F1EA] text-[#0F6B52]" />
-                <blockquote className="mt-5 text-base leading-[1.65]">{t.quote}</blockquote>
+                <Quote
+                  aria-hidden
+                  className="size-8 fill-[#E6F1EA] text-[#0F6B52] transition-colors duration-300 group-hover/card:fill-[#F0C75E]/15 group-hover/card:text-[#F0C75E] group-has-[:focus-visible]/card:fill-[#F0C75E]/15 group-has-[:focus-visible]/card:text-[#F0C75E]"
+                />
+                <blockquote className="mt-5 text-base leading-[1.65] transition-colors duration-300 group-hover/card:text-[#F7F5EE] group-has-[:focus-visible]/card:text-[#F7F5EE]">
+                  {t.quote}
+                </blockquote>
                 <figcaption className="mt-auto flex items-center gap-3 pt-7">
                   <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-full text-sm font-bold text-white">
                     {initials(t.company)}
                   </span>
                   <span className="min-w-0 text-sm">
-                    <span className="block font-bold">{t.name}</span>
-                    <span className="block text-muted-foreground">
+                    <span className="block font-bold transition-colors duration-300 group-hover/card:text-[#F7F5EE] group-has-[:focus-visible]/card:text-[#F7F5EE]">
+                      {t.name}
+                    </span>
+                    <span className="block text-muted-foreground transition-colors duration-300 group-hover/card:text-[#B4C4BC] group-has-[:focus-visible]/card:text-[#B4C4BC]">
                       {t.role}, {t.company}
                     </span>
                   </span>
                   {t.sample && (
-                    <span className="ml-auto rounded-full border px-2 py-0.5 font-mono text-[0.7rem] text-muted-foreground uppercase">
+                    <span className="ml-auto rounded-full border px-2 py-0.5 font-mono text-[0.7rem] text-muted-foreground uppercase transition-colors duration-300 group-hover/card:border-[#2A5E4E] group-hover/card:text-[#B4C4BC] group-has-[:focus-visible]/card:border-[#2A5E4E] group-has-[:focus-visible]/card:text-[#B4C4BC]">
                       Sample
                     </span>
                   )}
@@ -198,7 +210,7 @@ export function VoicesSlider({ items }: { items: Testimonial[] }) {
                 {t.caseStudy && (
                   <Link
                     href={`/work/${t.caseStudy}`}
-                    className="mt-4 text-sm font-semibold text-accent-text hover:underline"
+                    className="mt-4 text-sm font-semibold text-accent-text transition-colors duration-300 group-hover/card:text-[#F0C75E] group-has-[:focus-visible]/card:text-[#F0C75E] hover:underline"
                   >
                     Read the case study →
                   </Link>

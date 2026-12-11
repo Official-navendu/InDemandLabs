@@ -162,13 +162,13 @@ export default function BrandPage() {
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="flex aspect-[4/3] items-center justify-center rounded-lg border bg-surface p-6">
-            <Logo className="h-9 w-auto" />
+            <Logo className="h-12 w-auto" />
           </div>
           <div className="theme-ink flex aspect-[4/3] items-center justify-center rounded-lg p-6">
-            <Logo variant="white" className="h-9 w-auto" />
+            <Logo variant="white" className="h-12 w-auto" />
           </div>
           <div className="flex aspect-[4/3] items-center justify-center rounded-lg border border-[#D3E6DB] bg-[#E6F1EA] p-6">
-            <Logo className="h-9 w-auto" />
+            <Logo className="h-12 w-auto" />
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-end gap-8 rounded-lg border p-6">
@@ -250,25 +250,25 @@ export default function BrandPage() {
       <Section n="03" title="Typography">
         <div className="space-y-10">
           <div>
-            <p className="eyebrow mb-3">Brand Font — Manrope (Weights 400, 500, 600, 700, 800)</p>
+            <p className="eyebrow mb-3">Brand Font — Plus Jakarta Sans</p>
             <p className="font-display text-5xl leading-[1.05] font-extrabold tracking-[-0.025em] md:text-7xl">
               Built to be <em>in demand.</em>
             </p>
             <p className="mt-4 font-display text-3xl font-bold tracking-[-0.02em]">
-              Subheading at 30px — Manrope Bold 700.
+              Subheading at 30px — Plus Jakarta Sans Bold 700.
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-2">
             <div>
-              <p className="eyebrow mb-3">Body — Manrope Regular 400</p>
+              <p className="eyebrow mb-3">Body — Plus Jakarta Sans Regular 400</p>
               <p className="text-lg leading-relaxed">
                 Clear, geometric and highly legible at every size. Used for body copy, navigation
                 (600), buttons (600), taglines (500) and UI.
               </p>
             </div>
             <div>
-              <p className="eyebrow mb-3">Data &amp; labels — Manrope Medium 500</p>
-              <p className="text-sm font-medium leading-relaxed">
+              <p className="eyebrow mb-3">Data &amp; labels — Plus Jakarta Sans Medium 500</p>
+              <p className="text-sm leading-relaxed font-medium">
                 01 — Discovery · wk 1–2
                 <br />
                 ₹4,00,000 – ₹12,00,000 · $5k–$15k

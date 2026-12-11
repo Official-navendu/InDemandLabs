@@ -1,4 +1,12 @@
-import { ArrowRight, ArrowUpRight, Check, Layers, ShieldCheck, Sparkles, Workflow } from "lucide-react"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+} from "lucide-react"
 import Link from "next/link"
 
 import { CtaPanel } from "@/components/sections/cta-panel"
@@ -75,7 +83,7 @@ export function ServiceIntro({
       <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0A2620] md:text-3xl">
+          <h2 className="mt-3 text-[1.875rem] leading-[1.1] font-bold tracking-tight text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]">
             {title}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#4F5D57]">{description}</p>
@@ -87,7 +95,7 @@ export function ServiceIntro({
               className="rounded-2xl border border-[#E7E2D4] bg-white p-5 shadow-[0_12px_32px_-24px_rgb(10_38_32/0.18)]"
             >
               <h3 className="text-base font-bold text-[#0A2620]">{pt.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{pt.detail}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{pt.detail}</p>
             </div>
           ))}
         </div>
@@ -115,10 +123,7 @@ export function ProblemSolutionSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -129,11 +134,11 @@ export function ProblemSolutionSection({
               className="flex flex-col justify-between rounded-2xl border border-[#E7E2D4] bg-white p-6"
             >
               <div>
-                <span className="font-mono text-xs font-semibold text-[#0F6B52]">
-                  0{idx + 1}
-                </span>
+                <span className="font-mono text-xs font-semibold text-[#0F6B52]">0{idx + 1}</span>
                 <h3 className="mt-2 text-lg font-bold text-[#0A2620]">{item.problem}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.impact}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {item.impact}
+                </p>
               </div>
               {item.solution && (
                 <p className="mt-4 border-t border-[#E7E2D4] pt-3 text-xs font-medium text-[#0B4A3A]">
@@ -169,10 +174,7 @@ export function CapabilitiesGrid({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -198,7 +200,9 @@ export function CapabilitiesGrid({
                 )}
               </div>
               <h3 className="mt-4 text-lg font-bold text-[#0A2620]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.description}</p>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                {item.description}
+              </p>
               {item.scenario && (
                 <p className="mt-auto pt-4 text-xs leading-relaxed text-[#0B4A3A]">
                   <span className="font-semibold">Scenario:</span> {item.scenario}
@@ -233,25 +237,21 @@ export function FeatureSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         {items && (
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[#E7E2D4] bg-white p-5"
-              >
+              <div key={item.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
                 <div className="flex items-center gap-2.5">
                   <Check aria-hidden className="size-4 shrink-0 text-[#0F6B52]" strokeWidth={2.5} />
                   <h3 className="text-base font-bold text-[#0A2620]">{item.title}</h3>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{item.description}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
@@ -259,25 +259,22 @@ export function FeatureSection({
         {workflows && (
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {workflows.map((wf) => (
-              <article
-                key={wf.title}
-                className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
-              >
+              <article key={wf.title} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
                 <div className="flex items-center gap-2.5">
                   <span className="grid size-8 place-items-center rounded-lg bg-[#E6F1EA] text-[#0F6B52]">
                     <Workflow aria-hidden className="size-4" />
                   </span>
                   <h3 className="text-base font-bold text-[#0A2620]">{wf.title}</h3>
                 </div>
-                <dl className="mt-4 space-y-2.5 text-sm">
+                <dl className="mt-4 space-y-2.5 text-[0.9375rem] leading-relaxed">
                   <div className="rounded-lg bg-[#FAF8F2] px-3 py-2">
-                    <dt className="font-mono text-[0.6875rem] font-semibold text-[#0F6B52] uppercase">
+                    <dt className="font-mono text-xs font-semibold tracking-wide text-[#0F6B52] uppercase">
                       Trigger
                     </dt>
                     <dd className="mt-0.5 text-[#0A2620]">{wf.trigger}</dd>
                   </div>
                   <div className="rounded-lg bg-[#FAF8F2] px-3 py-2">
-                    <dt className="font-mono text-[0.6875rem] font-semibold text-[#0F6B52] uppercase">
+                    <dt className="font-mono text-xs font-semibold tracking-wide text-[#0F6B52] uppercase">
                       Action
                     </dt>
                     <dd className="mt-0.5 text-[#4F5D57]">{wf.action}</dd>
@@ -317,10 +314,7 @@ export function UseCasesSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -328,27 +322,27 @@ export function UseCasesSection({
           {cases.map((uc) => (
             <article
               key={uc.title}
-              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
+              className="rounded-2xl border border-[#E7E2D4] bg-white p-6 md:p-8"
             >
-              <h3 className="text-lg font-bold text-[#0A2620]">{uc.title}</h3>
-              <div className="mt-4 space-y-3 text-sm">
+              <h3 className="text-xl font-bold text-[#0A2620] md:text-[1.375rem]">{uc.title}</h3>
+              <div className="mt-5 space-y-4 text-base leading-relaxed">
                 <div>
-                  <span className="font-mono text-[0.6875rem] font-semibold text-[#4F5D57] uppercase">
+                  <span className="font-mono text-xs font-semibold tracking-wide text-[#4F5D57] uppercase">
                     Problem
                   </span>
-                  <p className="mt-0.5 text-[#4F5D57]">{uc.problem}</p>
+                  <p className="mt-1 text-[#4F5D57]">{uc.problem}</p>
                 </div>
                 <div>
-                  <span className="font-mono text-[0.6875rem] font-semibold text-[#0F6B52] uppercase">
+                  <span className="font-mono text-xs font-semibold tracking-wide text-[#0F6B52] uppercase">
                     Solution
                   </span>
-                  <p className="mt-0.5 text-[#0A2620]">{uc.solution}</p>
+                  <p className="mt-1 text-[#0A2620]">{uc.solution}</p>
                 </div>
-                <div className="border-t border-[#E7E2D4] pt-2.5">
-                  <span className="font-mono text-[0.6875rem] font-semibold text-[#0B4A3A] uppercase">
+                <div className="border-t border-[#E7E2D4] pt-4">
+                  <span className="font-mono text-xs font-semibold tracking-wide text-[#0B4A3A] uppercase">
                     Business Benefit
                   </span>
-                  <p className="mt-0.5 text-[#0A2620]">{uc.benefit}</p>
+                  <p className="mt-1 text-[#0A2620]">{uc.benefit}</p>
                 </div>
               </div>
             </article>
@@ -378,10 +372,7 @@ export function IndustriesSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -393,7 +384,9 @@ export function IndustriesSection({
             >
               <div>
                 <h3 className="text-base font-bold text-[#0A2620]">{ind.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{ind.description}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                  {ind.description}
+                </p>
               </div>
               {ind.href && (
                 <Link
@@ -443,7 +436,9 @@ export function ProcessSection({
               <h3 className="text-lg font-bold text-[#0A2620] md:col-span-4 md:text-xl">
                 {step.name}
               </h3>
-              <p className="text-sm leading-relaxed text-[#4F5D57] md:col-span-7">{step.detail}</p>
+              <p className="text-[0.9375rem] leading-relaxed text-[#4F5D57] md:col-span-7">
+                {step.detail}
+              </p>
             </li>
           ))}
         </ol>
@@ -485,19 +480,13 @@ export function TechnologySection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((grp) => (
-            <div
-              key={grp.category}
-              className="rounded-2xl border border-[#E7E2D4] bg-white p-6"
-            >
+            <div key={grp.category} className="rounded-2xl border border-[#E7E2D4] bg-white p-6">
               <h3 className="text-base font-bold text-[#0A2620]">{grp.category}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {grp.items.map((tech) => (
@@ -542,21 +531,15 @@ export function IntegrationsSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it) => (
-            <div
-              key={it.name}
-              className="rounded-2xl border border-[#E7E2D4] bg-white p-5"
-            >
+            <div key={it.name} className="rounded-2xl border border-[#E7E2D4] bg-white p-5">
               <h3 className="text-sm font-bold text-[#0A2620]">{it.name}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">{it.detail}</p>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{it.detail}</p>
             </div>
           ))}
         </div>
@@ -579,7 +562,9 @@ export function IntegrationsSection({
                   className="rounded-xl border border-[#1C4A3D] bg-[#0F3329] p-4"
                 >
                   <h4 className="text-sm font-bold text-[#F7F5EE]">{sec.title}</h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B4C4BC]">{sec.detail}</p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#B4C4BC]">
+                    {sec.detail}
+                  </p>
                 </div>
               ))}
             </div>
@@ -614,10 +599,7 @@ export function CaseStudiesSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn(
-        "py-16 md:py-24",
-        surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]",
-      )}
+      className={cn("py-16 md:py-24", surface === "sand" ? "bg-[#F3EFE4]" : "bg-[#FAF8F2]")}
     >
       <div className="container-page">
         <SectionHeader id={id} eyebrow={eyebrow} title={title} intro={intro} />
@@ -633,7 +615,7 @@ export function CaseStudiesSection({
                   {c.badge}
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-[#0A2620]">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{c.summary}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">{c.summary}</p>
               </div>
               <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-[#E7E2D4] pt-4">
                 {c.architecture.map((tag) => (
@@ -670,7 +652,10 @@ export function FAQSection({
       <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="eyebrow mb-4">{eyebrow}</p>
-          <h2 id={id} className="text-2xl font-bold leading-snug text-[#0A2620] md:text-3xl">
+          <h2
+            id={id}
+            className="text-[1.875rem] leading-[1.1] font-bold text-[#0A2620] md:text-[2.25rem] lg:text-[2.625rem]"
+          >
             {title}
           </h2>
         </div>
@@ -701,10 +686,7 @@ export function RelatedServices({
           return (
             <li
               key={slug}
-              className={cn(
-                "border-b border-[#E7E2D4] md:pr-8",
-                i > 0 && "md:border-l md:pl-8",
-              )}
+              className={cn("border-b border-[#E7E2D4] md:pr-8", i > 0 && "md:border-l md:pl-8")}
             >
               <Link href={`/services/${slug}`} className="group block py-6">
                 <span className="flex items-center justify-between font-display text-xl font-bold text-[#0A2620] transition-colors group-hover:text-[#0F6B52] md:text-2xl">
@@ -714,7 +696,7 @@ export function RelatedServices({
                     className="size-4 text-[#0F6B52] transition-transform group-hover:translate-x-1"
                   />
                 </span>
-                <span className="mt-2 block text-sm leading-relaxed text-[#4F5D57]">
+                <span className="mt-2 block text-[0.9375rem] leading-relaxed text-[#4F5D57]">
                   {rel.blurb}
                 </span>
               </Link>

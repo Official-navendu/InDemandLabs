@@ -49,7 +49,7 @@ export default function WorkPage() {
             <div className="absolute -right-24 -bottom-24 -z-10 size-96 rounded-full bg-[#0F6B52]/20 blur-3xl" />
             <div className="lg:col-span-6">
               <p className="eyebrow mb-5">Case studies</p>
-              <h2 className="text-[1.75rem] leading-[1.2] md:text-[2.25rem]">
+              <h2 className="text-[1.875rem] leading-[1.1] md:text-[2.25rem] lg:text-[2.625rem]">
                 Detailed write-ups are on their way.
               </h2>
               <p className="mt-5 max-w-md text-muted-foreground">

@@ -45,9 +45,7 @@ function Toggle({
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors",
         disabled ? "cursor-not-allowed opacity-75" : "cursor-pointer",
-        checked
-          ? "border-[#0F6B52] bg-[#0F6B52]"
-          : "border-[#D6CFBB] bg-[#E7E2D4]",
+        checked ? "border-[#0F6B52] bg-[#0F6B52]" : "border-[#D6CFBB] bg-[#E7E2D4]",
       )}
     >
       <span
@@ -66,11 +64,7 @@ function Toggle({
  * never load until explicit consent is granted.
  */
 export function CookieBanner() {
-  const snapshot = useSyncExternalStore(
-    subscribeConsent,
-    readClientSnapshot,
-    () => SERVER_SNAPSHOT,
-  )
+  const snapshot = useSyncExternalStore(subscribeConsent, readClientSnapshot, () => SERVER_SNAPSHOT)
   const [modalOpen, setModalOpen] = useState(false)
   const [analytics, setAnalytics] = useState(false)
   const [marketing, setMarketing] = useState(false)
@@ -143,7 +137,7 @@ export function CookieBanner() {
             </span>
             <div>
               <h2 className="text-base font-bold text-[#0A2620]">Your Privacy Matters</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4F5D57] sm:text-[0.8125rem]">
+              <p className="mt-1.5 text-sm leading-relaxed text-[#4F5D57]">
                 We use cookies to improve your browsing experience, understand website usage and
                 support essential website functionality. You can accept all cookies, reject optional
                 cookies or customize your preferences.{" "}

@@ -60,7 +60,9 @@ export default function CareersPage() {
             {perks.map((p) => (
               <li key={p.title} className="bg-surface p-6 md:p-7">
                 <h3 className="text-2xl font-medium">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.detail}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                  {p.detail}
+                </p>
               </li>
             ))}
           </ul>

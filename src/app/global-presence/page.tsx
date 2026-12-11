@@ -35,7 +35,8 @@ export default function GlobalPresencePage() {
         eyebrow="Global Presence"
         title={
           <>
-            Delivering intelligent technology across <em className="font-normal">four core markets</em>.
+            Delivering intelligent technology across{" "}
+            <em className="font-normal">four core markets</em>.
           </>
         }
         intro="Operating from our engineering hub in India, we partner remotely with startups, growing businesses, and established organizations across the United States, United Kingdom, Canada, and India."
@@ -48,7 +49,10 @@ export default function GlobalPresencePage() {
         </Link>
       </PageHero>
 
-      <section aria-labelledby="markets-title" className="border-t border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-24">
+      <section
+        aria-labelledby="markets-title"
+        className="border-t border-[#E7E2D4] bg-[#F3EFE4] py-16 md:py-24"
+      >
         <div className="container-page">
           <SectionHeader
             id="markets-title"
@@ -70,11 +74,13 @@ export default function GlobalPresencePage() {
                       <Globe2 aria-hidden className="size-4.5" />
                     </span>
                     <h2 className="mt-4 text-lg font-bold text-[#0A2620]">{m.country}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4F5D57]">{m.detail}</p>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#4F5D57]">
+                      {m.detail}
+                    </p>
                   </div>
                   <Link
                     href={href}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] after:absolute after:inset-0 group-hover:underline"
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B52] group-hover:underline after:absolute after:inset-0"
                   >
                     Connect ({m.country}) <ArrowRight aria-hidden className="size-3.5" />
                   </Link>

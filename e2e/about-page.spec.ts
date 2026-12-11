@@ -30,10 +30,12 @@ test.describe("About Us Page & Global Presence QA", () => {
 
     // Navigate from homepage via Company -> About Us
     await page.goto("/", { waitUntil: "load" })
+    // Let the page settle before hovering, as a real visitor would (very early hovers can miss the pointer-leave)
+    await page.waitForLoadState("networkidle")
     await page.getByRole("button", { name: "Company" }).hover()
-    const menu = page.locator("header").getByRole("menu")
+    const menu = page.locator("header").locator(".mega-menu")
     await expect(menu).toBeVisible()
-    await menu.getByRole("menuitem", { name: /About Us/i }).click()
+    await menu.getByRole("link", { name: /About Us/i }).click()
     await page.waitForURL("**/about")
 
     // Also test direct reload
@@ -41,7 +43,9 @@ test.describe("About Us Page & Global Presence QA", () => {
     expect(reloadRes?.status()).toBe(200)
 
     // Hero & SEO
-    await expect(page.locator("h1")).toContainText("Building Intelligent Solutions for a Smarter Future")
+    await expect(page.locator("h1")).toContainText(
+      "Building Intelligent Solutions for a Smarter Future",
+    )
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href")
     expect(canonical).toContain("/about")
     const metaDesc = await page.locator('meta[name="description"]').getAttribute("content")
@@ -49,7 +53,10 @@ test.describe("About Us Page & Global Presence QA", () => {
 
     // Hero & Final CTAs
     await expect(
-      page.locator("main").getByRole("link", { name: /Book a Consultation/i }).first(),
+      page
+        .locator("main")
+        .getByRole("link", { name: /Book a Consultation/i })
+        .first(),
     ).toHaveAttribute("href", "/book-consultation")
     await expect(page.getByRole("link", { name: /Explore Our Services/i })).toHaveAttribute(
       "href",
@@ -90,9 +97,7 @@ test.describe("About Us Page & Global Presence QA", () => {
     // Global Presence link resolves cleanly
     await page.getByRole("link", { name: /Explore Global Presence/i }).click()
     await page.waitForURL("**/global-presence")
-    await expect(
-      page.getByRole("heading", { level: 1, name: /four core markets/i }),
-    ).toBeVisible()
+    await expect(page.getByRole("heading", { level: 1, name: /four core markets/i })).toBeVisible()
 
     expect(errors).toEqual([])
   })
